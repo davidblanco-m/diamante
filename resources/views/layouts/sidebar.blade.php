@@ -6,7 +6,7 @@
       dark
     >
     <v-list dense>
-
+        
         <v-list-tile @click="window.location.href = 'marcas';">
             <v-list-tile-action><v-icon>loyalty</v-icon></v-list-tile-action>
             <v-list-tile-content>

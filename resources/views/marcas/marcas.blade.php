@@ -21,7 +21,7 @@
       item-text="text"
       item-value="value"
       v-model="currentStatus"
-      v-change="getMarcaList()"
+      @change="getMarcaList()"
       label="Estado"
     ></v-select>
 	
@@ -84,6 +84,7 @@
                                 label="Código" 
                             ></v-text-field>
                         </v-flex>
+
                         <v-flex xs12 sm6>
                             <v-text-field 
                                 v-model="marca.nombre_responsable" 
@@ -94,6 +95,7 @@
                         <v-flex xs12 sm6>
                             <v-switch v-model="marca.status" label="Estado"></v-switch>
                         </v-flex>
+
                         <v-flex xs12 sm6>
                             <v-dialog
                                 v-model="datepickerDialog"
@@ -118,7 +120,7 @@
                                     scrollable
                                 >
                                     <v-spacer></v-spacer>
-                                    <v-btn flat color="primary" @click="datepickerDialog = false">Cancel</v-btn>
+                                    <v-btn flat color="primary" @click="datepickerDialog = false">Cancelar</v-btn>
                                     <v-btn flat color="primary" @click="datepickerDialog = false">OK</v-btn>
                                 </v-date-picker>
                             </v-dialog>
@@ -130,6 +132,7 @@
                                 label="Lugar de Nacimiento" 
                             ></v-text-field>
                         </v-flex>
+                        
                         <v-flex xs12 sm6>
                             <v-text-field 
                                 v-model="marca.celular" 
@@ -151,26 +154,11 @@
 
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn flat color="primary" @click="marcaDialog = false; marca = {}">Cancel</v-btn>
-                <v-btn flat @click="saveMarca()">Save</v-btn>
+                <v-btn flat color="primary" @click="marcaDialog = false;">Cancelar</v-btn>
+                <v-btn flat @click="saveMarca()">Guardar</v-btn>
             </v-card-actions>
       </v-card>
     </v-dialog>
-
-<!--
-/* ====================================================================== *
-        MESSAGE
- * ====================================================================== */
--->
-
-    <v-snackbar
-        v-model="showMessage"
-        :color="messageColor"
-        :timeout="'6000'"
-    >
-        @{{ message }}
-        <v-btn dark flat @click="showMessage = false">Cerrar</v-btn>
-    </v-snackbar>
 
     @push('bottom_scripts')
 	    <script src="{{ asset('js/marcas.js') }}"></script>

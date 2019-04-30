@@ -7,3 +7,40 @@ if (token) {
 } else {
     console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token');
 }
+
+/* GLOBAL MESSAGE */
+
+ Vue.mixin({
+   	data: function() {
+      	return {
+       		message_visibility 	: false,
+       		message_color 		: '',
+       		message_text 		: '',
+    	}
+   	},
+   	methods: {
+   		show_message : function(color, text){
+            this.message_visibility    	= true;
+            this.message_color   		= color;
+            this.message_text        	= text;
+        },
+   	}
+ });
+
+ /* BLOCK UI */
+ 
+ Vue.mixin({
+ 	data: function() {
+      	return {
+       		block_ui_visiblity	: false,
+    	}
+   	},
+   	methods: {
+   		block_ui : function(){
+            this.block_ui_visiblity = true;
+        },
+        unblock_ui : function(){
+            this.block_ui_visiblity = false;
+        },
+   	}
+ });

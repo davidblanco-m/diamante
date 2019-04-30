@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Marca;
+use App\Tipoproducto;
 use App\Producto;
+use App\ProductoStock;
 use Illuminate\Http\Request;
 
 class ProductosController extends Controller{
@@ -16,12 +18,29 @@ class ProductosController extends Controller{
         return view('productos.productos');
     }
 
-    public function getMarcaList(){
-        return Marca::orderBy('marca', 'DESC')->get();
+/* ====================================================================== *
+        GET DATA
+ * ====================================================================== */    
+    
+    public function getData(){
+        return [
+            'marcaList'         => Marca::orderBy('marca', 'DESC')->get(),
+            'tipoproductoList'  => Tipoproducto::orderBy('nombre')->get()
+        ];
     }
 
+/* ====================================================================== *
+        PRODUCTS (LIST, NEW, EDIT, DELETE)
+ * ====================================================================== */
+
     public function getProductoList(){
-    	return Producto::where('id_marca', request('id_marca'))->orderBy('nombre', 'DESC')->get();
+    	return Producto::
+            where('id_marca', request('id_marca'))
+            ->where('status', request('status'))
+            ->with('tipoproducto')
+            ->with('producto_stock_list')
+            ->orderBy('nombre', 'DESC')
+            ->get();
     }
     
     public function insertProducto(){
@@ -36,8 +55,28 @@ class ProductosController extends Controller{
         return Producto::where('id_producto', request('producto')['id_producto'])->update(request('producto'));
     }
 
-    public function deleteMarca(){
+    public function deleteProducto(){
         return Producto::where('id_producto', request('id_producto'))->delete();
+    }
+
+/* ====================================================================== *
+        STOCK OF A PRODUCT
+ * ====================================================================== */    
+
+    public function getProductoStockList(){
+        return ProductoStock::
+            where('id_producto', request('id_producto'))
+            ->get();
+    }
+
+    public function saveProductoStockList(){
+        ProductoStock::where('id_producto', request('id_producto'))->delete();
+
+        foreach (request('productoStockList') as $row) {
+            $row['id_producto_stock'] = null;
+
+            ProductoStock::create($row);
+        }
     }
 
 }

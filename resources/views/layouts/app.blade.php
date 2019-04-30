@@ -15,7 +15,7 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/vue@2.6.10/dist/vue.min.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vuetify/dist/vuetify.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vuetify/dist/vuetify.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.4.0.min.js"></script>
     
     <!-- Styles -->
@@ -27,10 +27,14 @@
     <div id="app">
         <v-app> <!-- dark -->
             
+            <!-- NAVBAR AND SIDEBAR -->
+
             @auth
                 @include('layouts.sidebar')
                 @include('layouts.navbar')
             @endauth
+
+            <!-- CONTENT -->
 
             <v-content>
                 <v-container fluid>
@@ -39,6 +43,23 @@
                     </v-layout>
                 </v-container>
             </v-content>
+
+            <!-- GLOBAL MESSAGE -->
+
+            <v-snackbar
+                v-model="message_visibility"
+                :color="message_color"
+                :timeout="6000"
+            >
+                @{{ message_text }}
+                <v-btn dark flat @click="message_visibility = false">Cerrar</v-btn>
+            </v-snackbar>
+
+            <!-- BLOCK UI -->
+
+            <div class="spinner-container" :class="[block_ui_visiblity ? 'show-spinner' : '']">
+                <span class="spinner"></span>
+            </div>
 
         </v-app>
     </div>

@@ -31,9 +31,12 @@ Route::post('marcas/deleteMarca', 'MarcasController@deleteMarca');
 /* PRODUCTOS ROUTES */
 
 Route::get('productos', 'ProductosController@productos')->name('productos');
-Route::post('productos/getMarcaList', 'ProductosController@getMarcaList');
+Route::post('productos/getData', 'ProductosController@getData');
 Route::post('productos/getProductoList', 'ProductosController@getProductoList');
 Route::post('productos/insertProducto', 'ProductosController@insertProducto');
 Route::post('productos/getProducto', 'ProductosController@getProducto');
 Route::post('productos/updateProducto', 'ProductosController@updateProducto');
 Route::post('productos/deleteProducto', 'ProductosController@deleteProducto');
+
+Route::post('productos/getProductoStockList', 'ProductosController@getProductoStockList');
+Route::post('productos/saveProductoStockList', 'ProductosController@saveProductoStockList');
