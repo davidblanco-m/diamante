@@ -7,6 +7,8 @@ use App\Tipoproducto;
 use App\Producto;
 use App\ProductoStock;
 use Illuminate\Http\Request;
+use File;
+use Excel;
 
 class ProductosController extends Controller{
     
@@ -24,8 +26,8 @@ class ProductosController extends Controller{
     
     public function getData(){
         return [
-            'marcaList'         => Marca::orderBy('marca', 'DESC')->get(),
-            'tipoproductoList'  => Tipoproducto::orderBy('nombre')->get()
+            'marcaList'         => Marca::where('status', true)->orderBy('marca', 'DESC')->get(),
+            'tipoproductoList'  => Tipoproducto::where('status', true)->orderBy('nombre')->get()
         ];
     }
 
@@ -56,6 +58,19 @@ class ProductosController extends Controller{
     }
 
     public function deleteProducto(){
+
+        /* Remove current image of the product */
+
+        $producto   = Producto::find(request('id_producto'));
+        $path       = public_path().'/img/productos/';
+        if( File::exists($path) ){
+            if ($producto->imagen_url!= '' && File::exists($path.$producto->imagen_url)){
+                unlink($path.$producto->imagen_url);
+            }
+        }
+
+        /* Delete product */
+
         return Producto::where('id_producto', request('id_producto'))->delete();
     }
 
@@ -76,6 +91,60 @@ class ProductosController extends Controller{
             $row['id_producto_stock'] = null;
 
             ProductoStock::create($row);
+        }
+    }
+
+/* ====================================================================== *
+        IMAGE OF A PRODUCT
+ * ====================================================================== */        
+
+    public function saveProductoImagen(){
+        $path       = public_path().'/img/productos/';
+        $imagen     = request('imagen');
+        if( File::exists($path) && $imagen!=null && $imagen->isValid() ){
+
+            /* Get producto */
+
+            $producto = Producto::find(request('id_producto'));
+
+            /* Remove current image of the product */
+
+            if ($producto->imagen_url!= '' && File::exists($path.$producto->imagen_url)){
+                unlink($path.$producto->imagen_url);
+            }
+
+            /* Upload new image to a folder */
+
+            $imagen_url = request('id_producto').'.'.$imagen->extension();
+            $imagen->move($path, $imagen_url);
+
+            /* Save new image_url in the DB */
+
+            $producto->imagen_url = $imagen_url;
+            $producto->save();
+        }
+    }
+
+/* ====================================================================== *
+        SAVE PRODUCTO LIST FROM EXCEL
+ * ====================================================================== */            
+
+    public function saveProductolistFromExcel(){        
+        $path = request('excel')->getRealPath();
+        $data = Excel::load($path)->get();
+
+         if($data->count()){
+            foreach ($data as $row) {
+                $new_producto                   = [];
+                $new_producto['id_tipoproducto']= $row->id_tipoproducto;
+                $new_producto['id_marca']       = request('id_marca');
+                $new_producto['nombre']         = $row->nombre;
+                $new_producto['descripcion']    = $row->descripcion;
+                $new_producto['precio']         = $row->precio;
+                $new_producto['status']         = true;
+
+                Producto::create($new_producto);
+            }
         }
     }
 

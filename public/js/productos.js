@@ -2,21 +2,34 @@ new Vue({
     el: '#app',
 
     data: {
-        showSidebar             : false,
         currentMarca            : '',
         currentStatus           : 1,
         marcaList               : [],
         tipoproductoList        : [],
+
+        /* Producto (list/add/edito/delete) */
+
         searchProduct           : '',
         productoList            : [],
         productoDialog          : false,
         producto                : { status : true },
         saveProductoUrl         : '',
+
+        /* Producto Stock */
+
         productoStockDialog     : false,
         currentIdProducto       : '',
         currentIdProductoStock  : 1,
         currentCBarra           : '',
         productoStockList       : [],
+
+        /* Producto Imagen */
+
+        productoImagenDialog    : false,
+
+        /* Import Producto List */
+
+        importProductoListDialog : false,
 
         /* Form Rules */
 
@@ -70,6 +83,8 @@ new Vue({
             this.producto           = { status : true, id_marca: this.currentMarca.id_marca };
             this.productoDialog     = true;
             this.saveProductoUrl   = 'productos/insertProducto';
+
+            setTimeout(()=>{ $(this.$refs.productoNombre.$el).find('input').focus(); }, 200)
         },
 
         editProducto : function(id_producto){
@@ -82,6 +97,8 @@ new Vue({
             }).then(response => {
                 this.producto           = response.data;
                 this.productoDialog     = true;
+
+                setTimeout(()=>{ $(this.$refs.productoNombre.$el).find('input').focus(); }, 200)
             }).catch(error => {
                 this.show_message('error', 'Oops! Algo salió mal');
             }).then(() => {
@@ -138,6 +155,8 @@ new Vue({
             }).then(response => {
                 this.productoStockList          = response.data;
                 this.productoStockDialog        = true;
+
+                setTimeout(()=>{ $(this.$refs.currentCBarra.$el).find('input').focus(); }, 200)
             }).catch(error => {
                 this.show_message('error', 'Oops! Algo salió mal');
             }).then(() => {
@@ -176,6 +195,81 @@ new Vue({
                 this.unblock_ui();
             });
         },
+
+    /* ====================================================================== *
+            IMAGE OF A PRODUCT
+     * ====================================================================== */    
+
+        uploadProductoImagen : function(id_producto){
+            this.currentIdProducto      = id_producto;
+            this.productoImagenDialog   = true;
+
+            /* Reset file input */
+            
+            this.$refs.imagen.type      = 'text';
+            this.$refs.imagen.type      = 'file';
+        },
+
+        saveProductoImagen : function(){
+            var formData = new FormData();
+            formData.append('id_producto', this.currentIdProducto)
+            formData.append('imagen', this.$refs.imagen.files[0]);
+
+            this.block_ui();
+            axios.post('productos/saveProductoImagen', 
+                formData,
+                { headers: { 'Content-Type': 'multipart/form-data' } },
+            ).then(response => {
+                this.productoImagenDialog = false;
+                this.getProductoList();
+
+                this.show_message('success', 'La imagen del producto fue guardada correctamente');
+            }).catch(error => {
+                this.show_message('error', 'Oops! Algo salió mal');
+            }).then(() => {
+                this.unblock_ui();
+            });        
+        },
+
+    /* ====================================================================== *
+            IMPORT PRODUCTO LIST FROM EXCEL
+     * ====================================================================== */  
+
+        importProductoList : function(){
+            this.importProductoListDialog = true;
+
+            /* Reset file input */
+            
+            this.$refs.excel.type      = 'text';
+            this.$refs.excel.type      = 'file';
+        },
+
+        saveProductolistFromExcel : function(){
+            if(!confirm('¿Estás seguro?')){
+                return;
+            }
+
+            var formData = new FormData();
+            formData.append('id_marca', this.currentMarca.id_marca)
+            formData.append('excel', this.$refs.excel.files[0]);
+
+            this.block_ui();
+            axios.post('productos/saveProductolistFromExcel', 
+                formData,
+                { headers: { 'Content-Type': 'multipart/form-data' } },
+            ).then(response => {
+                this.importProductoListDialog = false;
+                this.getProductoList();
+
+                console.log(response);
+
+                this.show_message('success', 'Los productos fueron importados correctamente');
+            }).catch(error => {
+                this.show_message('error', 'Oops! Algo salió mal');
+            }).then(() => {
+                this.unblock_ui();
+            });        
+        },  
 
     }
 });

@@ -16,6 +16,7 @@ class CreateTipoproductoTable extends Migration
         Schema::create('tipoproducto', function (Blueprint $table) {
             $table->bigIncrements('id_tipoproducto');
             $table->string('nombre');
+            $table->tinyInteger('status')->default('1');
             $table->timestamps();
         });
     }

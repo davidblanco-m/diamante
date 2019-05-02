@@ -28,6 +28,15 @@ Route::post('marcas/getMarca', 'MarcasController@getMarca');
 Route::post('marcas/updateMarca', 'MarcasController@updateMarca');
 Route::post('marcas/deleteMarca', 'MarcasController@deleteMarca');
 
+/* TIPOS DE PRODUCTOS */
+
+Route::get('tiposproductos', 'TiposproductosController@tiposproductos')->name('tiposproductos');
+Route::post('tiposproductos/getTipoproductoList', 'TiposproductosController@getTipoproductoList');
+Route::post('tiposproductos/insertTipoproducto', 'TiposproductosController@insertTipoproducto');
+Route::post('tiposproductos/getTipoproducto', 'TiposproductosController@getTipoproducto');
+Route::post('tiposproductos/updateTipoproducto', 'TiposproductosController@updateTipoproducto');
+Route::post('tiposproductos/deleteTipoproducto', 'TiposproductosController@deleteTipoproducto');
+
 /* PRODUCTOS ROUTES */
 
 Route::get('productos', 'ProductosController@productos')->name('productos');
@@ -40,3 +49,7 @@ Route::post('productos/deleteProducto', 'ProductosController@deleteProducto');
 
 Route::post('productos/getProductoStockList', 'ProductosController@getProductoStockList');
 Route::post('productos/saveProductoStockList', 'ProductosController@saveProductoStockList');
+
+Route::post('productos/saveProductoImagen', 'ProductosController@saveProductoImagen');
+
+Route::post('productos/saveProductolistFromExcel', 'ProductosController@saveProductolistFromExcel');

@@ -8,6 +8,16 @@ if (token) {
     console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token');
 }
 
+/* SIDEBAR */
+
+Vue.mixin({
+    data : function(){
+        return {
+            showSidebar : false,
+        }
+    }
+});
+
 /* GLOBAL MESSAGE */
 
  Vue.mixin({

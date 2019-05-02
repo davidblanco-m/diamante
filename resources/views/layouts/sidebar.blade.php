@@ -7,14 +7,21 @@
     >
     <v-list dense>
         
-        <v-list-tile @click="window.location.href = 'marcas';">
+        <v-list-tile onclick="window.location.href = 'marcas';" @click="">
             <v-list-tile-action><v-icon>loyalty</v-icon></v-list-tile-action>
             <v-list-tile-content>
                 <v-list-tile-title>Marcas</v-list-tile-title>
             </v-list-tile-content>
         </v-list-tile>
 
-        <v-list-tile @click="window.location.href = 'productos';">
+        <v-list-tile onclick="window.location.href = 'tiposproductos';" @click="">
+            <v-list-tile-action><v-icon>brush</v-icon></v-list-tile-action>
+            <v-list-tile-content>
+                <v-list-tile-title>Tipos de Productos</v-list-tile-title>
+            </v-list-tile-content>
+        </v-list-tile>
+
+        <v-list-tile onclick="window.location.href = 'productos';" @click="">
             <v-list-tile-action><v-icon>storage</v-icon></v-list-tile-action>
             <v-list-tile-content>
                 <v-list-tile-title>Productos</v-list-tile-title>

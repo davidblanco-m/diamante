@@ -16,5 +16,6 @@ mix
 	.scripts('resources/js/views/login.js', 'public/js/login.js')
 	.scripts('resources/js/views/index.js', 'public/js/index.js')
 	.scripts('resources/js/views/marcas.js', 'public/js/marcas.js')
+	.scripts('resources/js/views/tiposproductos.js', 'public/js/tiposproductos.js')
 	.scripts('resources/js/views/productos.js', 'public/js/productos.js')
    	.styles('resources/css/app.css', 'public/css/app.css');

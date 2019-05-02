@@ -20,7 +20,7 @@ class CreateProductoTable extends Migration
             $table->string('nombre');
             $table->string('descripcion');
             $table->decimal('precio', 20, 6);
-            $table->binary('image')->nullable();
+            $table->string('imagen_url')->nullable();
             $table->tinyInteger('status')->default('0');
             $table->timestamps();
         });

@@ -3,6 +3,7 @@
     "/js/login.js": "/js/login.js",
     "/js/index.js": "/js/index.js",
     "/js/marcas.js": "/js/marcas.js",
+    "/js/tiposproductos.js": "/js/tiposproductos.js",
     "/js/productos.js": "/js/productos.js",
     "/css/app.css": "/css/app.css"
 }

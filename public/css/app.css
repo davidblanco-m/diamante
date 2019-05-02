@@ -5,6 +5,29 @@
 	background-size: cover !important;
 }
 
+.body_login .v-card__text{
+    padding: 90px 50px 50px 50px !important;
+}
+
+ .body_login .v-card__text .v-btn--absolute{
+    left: 50%;
+    top: -45px;
+    margin-left: -45px;
+    height: 90px;
+    width: 90px;
+ }
+
+.body_login .v-card__text h2{
+    text-align: center;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.body_login .v-card__text img{
+    margin-top: 5px;
+    display: block;
+}
+
 /* BLOCK UI */
 
 .spinner-container{

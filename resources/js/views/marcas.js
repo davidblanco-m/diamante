@@ -2,16 +2,12 @@ new Vue({
     el: '#app',
 
     data: {
-        showSidebar        : false,
         marcaDialog        : false,
         datepickerDialog   : false,
         currentStatus      : 1,
         marcaList          : [],
         marca              : {},
         saveMarcaUrl       : '',
-        showMessage        : false,
-        messageColor       : 'success',
-        message            : '',
 
         /* Form Rules */
 

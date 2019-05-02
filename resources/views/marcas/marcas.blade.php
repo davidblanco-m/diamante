@@ -35,6 +35,7 @@
             { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
         ]"
         :items="marcaList"
+        :rows-per-page-items="[50, 80, 100]"
     >
         <template v-slot:items="props">
             <td>@{{ props.item.codigo }}</td>
@@ -43,12 +44,23 @@
             <td>@{{ props.item.celular }}</td>
             <td>@{{ props.item.email }}</td>
             <td class="justify-center layout">
-                <v-btn icon @click="editMarca(props.item.id_marca)" class="mr-0 ml-0">
-                    <v-icon small>edit</v-icon>
-                </v-btn>
-                <v-btn icon @click="deleteMarca(props.item.id_marca)" class="mr-0 ml-0">
-                    <v-icon small>delete</v-icon>
-                </v-btn>
+                <v-tooltip top>
+                    <template v-slot:activator="{ on }">
+                        <v-btn icon @click="editMarca(props.item.id_marca)" class="mr-0 ml-0" v-on="on">
+                            <v-icon small>edit</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>Editar marca</span>
+                </v-tooltip>
+
+                <v-tooltip top>
+                    <template v-slot:activator="{ on }">
+                        <v-btn icon @click="deleteMarca(props.item.id_marca)" class="mr-0 ml-0" v-on="on">
+                            <v-icon small>delete</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>Eliminar marca</span>
+                </v-tooltip>
             </td>
         </template>
     </v-data-table>
@@ -75,6 +87,7 @@
                                 v-model="marca.marca" 
                                 :rules="[required, maxChars]" 
                                 label="Marca" 
+                                ref="marcaNombre"
                             ></v-text-field>
                         </v-flex>
                         <v-flex xs12 sm6>

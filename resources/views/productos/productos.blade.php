@@ -19,7 +19,7 @@
                 v-model="currentMarca" 
                 :items="marcaList" 
                 item-text="marca" 
-                label="Selecciona una marca" 
+                label="Marca" 
                 prepend-icon="loyalty"
                 @change="getProductoList()"
             >
@@ -38,6 +38,10 @@
             </v-select>
         </v-flex>
     </v-layout>
+
+    <v-alert :value="true" color="info" icon="info" outline v-if="currentMarca=='' || currentMarca==null">
+        Selecciona una marca
+    </v-alert>
 	
     <v-card v-show="currentMarca!='' && currentMarca!=null">
         <v-card-title>
@@ -52,10 +56,10 @@
         </v-card-title>
         <v-data-table
             :headers="[
+                { text: 'Imagen', value: 'imagen', sortable: false },
                 { text: 'Nombre', value: 'nombre' },
                 { text: 'Descripción', value: 'descripcion' },
                 { text: 'Precio', value: 'precio' },
-                { text: 'Status', value: 'status' },
                 { text: 'Tipo de Producto', value: 'tipoproducto' },
                 { text: 'Existencia', value: 'existencia', align: 'center' },
                 { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
@@ -65,26 +69,67 @@
             :rows-per-page-items="[50, 80, 100]"
         >
             <template v-slot:items="props">
+                <td>
+                    <img 
+                        :src="'img/productos/'+(props.item.imagen_url)" 
+                        height="50px" 
+                        v-if="props.item.imagen_url!='' && props.item.imagen_url!=null" 
+                        style="display: block;"
+                    />
+                </td>
                 <td>@{{ props.item.nombre }}</td>
                 <td>@{{ props.item.descripcion }}</td>
                 <td>@{{ props.item.precio }}</td>
-                <td>@{{ props.item.status }}</td>
                 <td>@{{ props.item.tipoproducto.nombre }}</td>
                 <td class="text-xs-center">@{{ props.item.producto_stock_list.length }}</td>
                 <td class="justify-center layout">
-                    <v-btn icon @click="productoStock(props.item.id_producto)" class="mr-0 ml-0">
-                        <v-icon small>list_alt</v-icon>
-                    </v-btn>
-                    <v-btn icon @click="editProducto(props.item.id_producto)" class="mr-0 ml-0">
-                        <v-icon small>edit</v-icon>
-                    </v-btn>
-                    <v-btn icon @click="deleteProducto(props.item.id_producto)" class="mr-0 ml-0">
-                        <v-icon small>delete</v-icon>
-                    </v-btn>
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <v-btn icon @click="uploadProductoImagen(props.item.id_producto)" class="mr-0 ml-0" v-on="on"> 
+                                <v-icon small>add_photo_alternate</v-icon>
+                            </v-btn>
+                        </template>
+                        <span>Subir imagen</span>
+                    </v-tooltip>
+
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <v-btn icon @click="productoStock(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
+                                <v-icon small>list_alt</v-icon>
+                            </v-btn>
+                        </template>
+                        <span>Ajustar existencia</span>
+                    </v-tooltip>
+
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <v-btn icon @click="editProducto(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
+                                <v-icon small>edit</v-icon>
+                            </v-btn>
+                        </template>
+                        <span>Editar producto</span>
+                    </v-tooltip>
+                        
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <v-btn icon @click="deleteProducto(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
+                                <v-icon small>delete</v-icon>
+                            </v-btn>
+                            </template>
+                        <span>Eliminar producto</span>
+                    </v-tooltip>
                 </td>
             </template>
         </v-data-table>
     </v-card>
+
+    <div class="text-xs-right" v-show="currentMarca!='' && currentMarca!=null">
+        <br>
+        <v-btn @click="importProductoList()" color="info ma-0" small text-right>
+            <v-icon left dark>cloud_upload</v-icon> 
+            Importar Productos Nuevos
+        </v-btn>
+    </div>
 
 <!--
 /* ====================================================================== *
@@ -105,10 +150,10 @@
                     <v-layout row wrap>
                         <v-flex xs12 sm6>
                             <v-text-field 
-                                autofocus
                                 v-model="producto.nombre" 
                                 :rules="[required, maxChars]" 
                                 label="Nombre" 
+                                ref="productoNombre"
                             ></v-text-field>
                         </v-flex>
                         <v-flex xs12 sm6>
@@ -141,16 +186,6 @@
                         <v-flex xs12 sm12>
                             <v-switch v-model="producto.status" label="Status"></v-switch>
                         </v-flex>
-
-                        <!--
-                        <v-flex xs12>
-                            <v-btn color="success" @click="$refs.inputUpload.click()">Success</v-btn>
-                            <input v-show="false" ref="inputUpload" type="file" @change="" >
-                            <!-- https://stackoverflow.com/questions/44989162/file-upload-in-vuetify -->
-                            <!-- UPLOAD FILE VIA AXIOS https://stackoverflow.com/questions/44850820/uploading-files-with-vuejs-axios-and-laravel -->
-                            <!--
-                        </v-flex>
-                        -->
                     </v-layout>
                 </v-container>
             </v-form>
@@ -176,7 +211,7 @@
             <v-container>
                 <v-layout row wrap>
                     <v-flex xs12>
-                        <v-text-field autofocus v-model="currentCBarra" label="Código de Barra" @keyup.enter="addProductoStock()">
+                        <v-text-field ref="currentCBarra" v-model="currentCBarra" label="Código de Barra" @keyup.enter="addProductoStock()">
                         </v-text-field>
                     </v-flex>
                     <v-flex xs12>
@@ -201,8 +236,60 @@
                 <v-btn flat color="primary" @click="productoStockDialog = false;">Cancelar</v-btn>
                 <v-btn flat @click="saveProductoStockList()">Guardar</v-btn>
             </v-card-actions>
-      </v-card>
+         </v-card>
+    </v-dialog>   
+
+<!--
+/* ====================================================================== *
+        EDIT PRODUCTO IMAGEN
+ * ====================================================================== */
+-->
+
+    <v-dialog v-model="productoImagenDialog" width="500px">
+        <v-card>
+            <v-card-title class="grey lighten-4 py-4 title">Subir Imagen</v-card-title>
+            
+            <v-container>
+                <v-layout row wrap>
+                    <v-flex xs12>
+                        <input type="file" ref="imagen" accept="image/*" />
+                    </v-flex>
+                </v-layout>
+            </v-container>
+
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn flat color="primary" @click="productoImagenDialog = false;">Cancelar</v-btn>
+                <v-btn flat @click="saveProductoImagen()">Guardar</v-btn>
+            </v-card-actions>
+        </v-card>
     </v-dialog>    
+
+<!--
+/* ====================================================================== *
+        IMPORT PRODUCTO LIST
+ * ====================================================================== */
+-->
+
+    <v-dialog v-model="importProductoListDialog" width="500px">
+        <v-card>
+            <v-card-title class="grey lighten-4 py-4 title">Subir Excel</v-card-title>
+            
+            <v-container>
+                <v-layout row wrap>
+                    <v-flex xs12>
+                        <input type="file" ref="excel" accept=".xlsx, .xls, .csv" />
+                    </v-flex>
+                </v-layout>
+            </v-container>
+
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn flat color="primary" @click="importProductoListDialog = false;">Cancelar</v-btn>
+                <v-btn flat @click="saveProductolistFromExcel()">Guardar</v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>           
 
     @push('bottom_scripts')
 	    <script src="{{ asset('js/productos.js') }}"></script>
