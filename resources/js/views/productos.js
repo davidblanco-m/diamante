@@ -65,17 +65,19 @@ new Vue({
      * ====================================================================== */
 
         getProductoList : function(){
-            this.block_ui();
-            axios.post('productos/getProductoList', {
-                'id_marca'  : this.currentMarca.id_marca,
-                'status'    : this.currentStatus
-            }).then(response => {
-                this.productoList   = response.data;
-            }).catch(error => {
-                this.show_message('error', 'Oops! Algo salió mal');
-            }).then(() => {
-                this.unblock_ui();
-            });
+            if(this.currentMarca != '' && this.currentMarca != null){
+                this.block_ui();
+                axios.post('productos/getProductoList', {
+                    'id_marca'  : this.currentMarca.id_marca,
+                    'status'    : this.currentStatus
+                }).then(response => {
+                    this.productoList   = response.data;
+                }).catch(error => {
+                    this.show_message('error', 'Oops! Algo salió mal');
+                }).then(() => {
+                    this.unblock_ui();
+                });
+            }
         },
 
         newProducto : function(){
@@ -260,8 +262,6 @@ new Vue({
             ).then(response => {
                 this.importProductoListDialog = false;
                 this.getProductoList();
-
-                console.log(response);
 
                 this.show_message('success', 'Los productos fueron importados correctamente');
             }).catch(error => {

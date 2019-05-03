@@ -159,7 +159,6 @@
                         <v-flex xs12 sm6>
                             <v-text-field 
                                 v-model="producto.descripcion" 
-                                :rules="[required, maxChars]" 
                                 label="Descripción" 
                             ></v-text-field>
                         </v-flex>

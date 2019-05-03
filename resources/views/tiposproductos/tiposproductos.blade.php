@@ -27,6 +27,7 @@
 	
     <v-data-table
         :headers="[
+            { text: 'Id', value: 'id', sortable: false },
             { text: 'Nombre', value: 'nombre' },
             { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
         ]"
@@ -34,6 +35,7 @@
         :rows-per-page-items="[50, 80, 100]"
     >
         <template v-slot:items="props">
+            <td>@{{ props.item.id_tipoproducto }}</td>
             <td>@{{ props.item.nombre }}</td>
             <td class="justify-center layout">
                 <v-tooltip top>
@@ -42,7 +44,7 @@
                             <v-icon small>edit</v-icon>
                         </v-btn>
                     </template>
-                    <span>Editar producto</span>
+                    <span>Editar tipo de producto</span>
                 </v-tooltip>
 
                 <v-tooltip top>
@@ -51,7 +53,7 @@
                             <v-icon small>delete</v-icon>
                         </v-btn>
                     </template>
-                    <span>Eliminar producto</span>
+                    <span>Eliminar tipo de producto</span>
                 </v-tooltip>
             </td>
         </template>

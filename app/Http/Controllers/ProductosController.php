@@ -9,6 +9,8 @@ use App\ProductoStock;
 use Illuminate\Http\Request;
 use File;
 use Excel;
+use DB;
+use Image;
 
 class ProductosController extends Controller{
     
@@ -58,20 +60,28 @@ class ProductosController extends Controller{
     }
 
     public function deleteProducto(){
+        try{
+            DB::beginTransaction();
 
-        /* Remove current image of the product */
+            /* Remove current image of the product */
 
-        $producto   = Producto::find(request('id_producto'));
-        $path       = public_path().'/img/productos/';
-        if( File::exists($path) ){
-            if ($producto->imagen_url!= '' && File::exists($path.$producto->imagen_url)){
-                unlink($path.$producto->imagen_url);
+            $producto   = Producto::find(request('id_producto'));
+            $path       = public_path().'/img/productos/';
+            if( File::exists($path) ){
+                if ($producto->imagen_url!= '' && File::exists($path.$producto->imagen_url)){
+                    unlink($path.$producto->imagen_url);
+                }
             }
+
+            /* Delete product */
+
+            Producto::where('id_producto', request('id_producto'))->delete();
+
+            DB::commit();
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
         }
-
-        /* Delete product */
-
-        return Producto::where('id_producto', request('id_producto'))->delete();
     }
 
 /* ====================================================================== *
@@ -85,12 +95,21 @@ class ProductosController extends Controller{
     }
 
     public function saveProductoStockList(){
-        ProductoStock::where('id_producto', request('id_producto'))->delete();
+        try{
+            DB::beginTransaction();
 
-        foreach (request('productoStockList') as $row) {
-            $row['id_producto_stock'] = null;
+            ProductoStock::where('id_producto', request('id_producto'))->delete();
 
-            ProductoStock::create($row);
+            foreach (request('productoStockList') as $row) {
+                $row['id_producto_stock'] = null;
+
+                ProductoStock::create($row);
+            }
+
+            DB::commit();
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
         }
     }
 
@@ -99,29 +118,38 @@ class ProductosController extends Controller{
  * ====================================================================== */        
 
     public function saveProductoImagen(){
-        $path       = public_path().'/img/productos/';
-        $imagen     = request('imagen');
-        if( File::exists($path) && $imagen!=null && $imagen->isValid() ){
+        try{
+            DB::beginTransaction();
 
-            /* Get producto */
+            $path       = public_path().'/img/productos/';
+            $imagen     = request('imagen');
+            if( File::exists($path) && $imagen!=null && $imagen->isValid() ){
 
-            $producto = Producto::find(request('id_producto'));
+                /* Get producto */
 
-            /* Remove current image of the product */
+                $producto = Producto::find(request('id_producto'));
 
-            if ($producto->imagen_url!= '' && File::exists($path.$producto->imagen_url)){
-                unlink($path.$producto->imagen_url);
+                /* Remove current image of the product */
+
+                if ($producto->imagen_url!= '' && File::exists($path.$producto->imagen_url)){
+                    unlink($path.$producto->imagen_url);
+                }
+
+                /* Upload new image to a folder */
+
+                $imagen_url = request('id_producto').'.'.$imagen->extension();
+                Image::make($imagen)->save($path.$imagen_url);
+
+                /* Save new image_url in the DB */
+
+                $producto->imagen_url = $imagen_url;
+                $producto->save();
             }
 
-            /* Upload new image to a folder */
-
-            $imagen_url = request('id_producto').'.'.$imagen->extension();
-            $imagen->move($path, $imagen_url);
-
-            /* Save new image_url in the DB */
-
-            $producto->imagen_url = $imagen_url;
-            $producto->save();
+            DB::commit();
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
         }
     }
 
@@ -129,22 +157,33 @@ class ProductosController extends Controller{
         SAVE PRODUCTO LIST FROM EXCEL
  * ====================================================================== */            
 
-    public function saveProductolistFromExcel(){        
-        $path = request('excel')->getRealPath();
-        $data = Excel::load($path)->get();
+    public function saveProductolistFromExcel(){      
+        try{
+            DB::beginTransaction();
 
-         if($data->count()){
-            foreach ($data as $row) {
-                $new_producto                   = [];
-                $new_producto['id_tipoproducto']= $row->id_tipoproducto;
-                $new_producto['id_marca']       = request('id_marca');
-                $new_producto['nombre']         = $row->nombre;
-                $new_producto['descripcion']    = $row->descripcion;
-                $new_producto['precio']         = $row->precio;
-                $new_producto['status']         = true;
+            $path = request('excel')->getRealPath();
+            $data = Excel::load($path)->get();
 
-                Producto::create($new_producto);
+            if($data->count()){
+                foreach ($data as $row) {
+                    if($row->nombre != null){
+                        $new_producto                   = [];
+                        $new_producto['id_tipoproducto']= $row->id_tipoproducto;
+                        $new_producto['id_marca']       = request('id_marca');
+                        $new_producto['nombre']         = $row->nombre;
+                        $new_producto['descripcion']    = $row->descripcion;
+                        $new_producto['precio']         = $row->precio;
+                        $new_producto['status']         = true;
+
+                        Producto::create($new_producto);
+                    }
+                }
             }
+
+            DB::commit();
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
         }
     }
 
