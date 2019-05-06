@@ -53,3 +53,6 @@ Route::post('productos/saveProductoStockList', 'ProductosController@saveProducto
 Route::post('productos/saveProductoImagen', 'ProductosController@saveProductoImagen');
 
 Route::post('productos/saveProductolistFromExcel', 'ProductosController@saveProductolistFromExcel');
+
+/* VENTAS */
+Route::get('ventas', 'VentasController@ventas')->name('ventas');

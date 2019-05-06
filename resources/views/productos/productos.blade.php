@@ -70,11 +70,12 @@
         >
             <template v-slot:items="props">
                 <td>
-                    <img 
-                        :src="'img/productos/'+(props.item.imagen_url)" 
-                        height="50px" 
+                    <img
                         v-if="props.item.imagen_url!='' && props.item.imagen_url!=null" 
+                        height="40px"
                         style="display: block;"
+                        :src="'img/productos/'+(props.item.imagen_url)" 
+                        class="grey lighten-2"
                     />
                 </td>
                 <td>@{{ props.item.nombre }}</td>
@@ -83,41 +84,26 @@
                 <td>@{{ props.item.tipoproducto.nombre }}</td>
                 <td class="text-xs-center">@{{ props.item.producto_stock_list.length }}</td>
                 <td class="justify-center layout">
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="uploadProductoImagen(props.item.id_producto)" class="mr-0 ml-0" v-on="on"> 
-                                <v-icon small>add_photo_alternate</v-icon>
-                            </v-btn>
-                        </template>
-                        <span>Subir imagen</span>
-                    </v-tooltip>
-
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="productoStock(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
-                                <v-icon small>list_alt</v-icon>
-                            </v-btn>
-                        </template>
-                        <span>Ajustar existencia</span>
-                    </v-tooltip>
-
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="editProducto(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
-                                <v-icon small>edit</v-icon>
-                            </v-btn>
-                        </template>
-                        <span>Editar producto</span>
-                    </v-tooltip>
-                        
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="deleteProducto(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
-                                <v-icon small>delete</v-icon>
-                            </v-btn>
-                            </template>
-                        <span>Eliminar producto</span>
-                    </v-tooltip>
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="uploadProductoImagen(props.item.id_producto)">
+                        <div class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">add_photo_alternate</i>
+                        </div>
+                    </button>
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="productoStock(props.item.id_producto)">
+                        <div class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">list_alt</i>
+                        </div>
+                    </button>
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="editProducto(props.item.id_producto)">
+                        <div class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">edit</i>
+                        </div>
+                    </button>
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="deleteProducto(props.item.id_producto)">
+                        <div class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">delete</i>
+                        </div>
+                    </button>
                 </td>
             </template>
         </v-data-table>

@@ -38,23 +38,16 @@
             <td>@{{ props.item.id_tipoproducto }}</td>
             <td>@{{ props.item.nombre }}</td>
             <td class="justify-center layout">
-                <v-tooltip top>
-                    <template v-slot:activator="{ on }">
-                        <v-btn icon @click="editTipoproducto(props.item.id_tipoproducto)" class="mr-0 ml-0" v-on="on">
-                            <v-icon small>edit</v-icon>
-                        </v-btn>
-                    </template>
-                    <span>Editar tipo de producto</span>
-                </v-tooltip>
-
-                <v-tooltip top>
-                    <template v-slot:activator="{ on }">
-                        <v-btn icon @click="deleteTipoproducto(props.item.id_tipoproducto)" class="mr-0 ml-0" v-on="on">
-                            <v-icon small>delete</v-icon>
-                        </v-btn>
-                    </template>
-                    <span>Eliminar tipo de producto</span>
-                </v-tooltip>
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="editTipoproducto(props.item.id_tipoproducto)">
+                    <div class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">edit</i>
+                    </div>
+                </button>
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="deleteTipoproducto(props.item.id_tipoproducto)">
+                    <div class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">delete</i>
+                    </div>
+                </button>
             </td>
         </template>
     </v-data-table>

@@ -44,23 +44,16 @@
             <td>@{{ props.item.celular }}</td>
             <td>@{{ props.item.email }}</td>
             <td class="justify-center layout">
-                <v-tooltip top>
-                    <template v-slot:activator="{ on }">
-                        <v-btn icon @click="editMarca(props.item.id_marca)" class="mr-0 ml-0" v-on="on">
-                            <v-icon small>edit</v-icon>
-                        </v-btn>
-                    </template>
-                    <span>Editar marca</span>
-                </v-tooltip>
-
-                <v-tooltip top>
-                    <template v-slot:activator="{ on }">
-                        <v-btn icon @click="deleteMarca(props.item.id_marca)" class="mr-0 ml-0" v-on="on">
-                            <v-icon small>delete</v-icon>
-                        </v-btn>
-                    </template>
-                    <span>Eliminar marca</span>
-                </v-tooltip>
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="editMarca(props.item.id_marca)">
+                    <div class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">edit</i>
+                    </div>
+                </button>
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="deleteMarca(props.item.id_marca)">
+                    <div class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">delete</i>
+                    </div>
+                </button>
             </td>
         </template>
     </v-data-table>

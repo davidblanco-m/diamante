@@ -28,5 +28,12 @@
             </v-list-tile-content>
         </v-list-tile>
 
+        <v-list-tile onclick="window.location.href = 'ventas';" @click="">
+            <v-list-tile-action><v-icon>shopping_cart</v-icon></v-list-tile-action>
+            <v-list-tile-content>
+                <v-list-tile-title>Ventas</v-list-tile-title>
+            </v-list-tile-content>
+        </v-list-tile>
+
     </v-list>
 </v-navigation-drawer>
