@@ -1,0 +1,182 @@
+<template>
+<div>
+	
+	<v-btn fab bottom right dark fixed @click.stop="newMarca()">
+        <v-icon>add</v-icon>
+    </v-btn>
+
+    <v-dialog v-model="dialog" width="800px">
+        <v-card>
+            <v-card-title class="grey lighten-4 py-4 title">Marca</v-card-title>
+            
+            <v-form ref="marcaForm">
+                <v-container>
+                    <v-layout row wrap>
+                        <v-flex xs12 sm6>
+                            <v-text-field 
+                                v-model="marca.marca" 
+                                :rules="[required, maxChars]" 
+                                label="Marca" 
+                                ref="marcaNombre"
+                            ></v-text-field>
+                        </v-flex>
+                        <v-flex xs12 sm6>
+                            <v-text-field 
+                                v-model="marca.codigo" 
+                                :rules="[required, maxChars]" 
+                                label="Código" 
+                            ></v-text-field>
+                        </v-flex>
+
+                        <v-flex xs12 sm6>
+                            <v-text-field 
+                                v-model="marca.nombre_responsable" 
+                                :rules="[required, maxChars]" 
+                                label="Nombre del Responsable" 
+                            ></v-text-field>
+                        </v-flex>
+                        <v-flex xs12 sm6>
+                            <v-switch v-model="marca.status" label="Estado"></v-switch>
+                        </v-flex>
+
+                        <v-flex xs12 sm6>
+                            <v-dialog
+                                v-model="datepickerDialog"
+                                full-width
+                                width="290px"
+                            >
+                                <template v-slot:activator="{ on }">
+                                    <v-text-field
+                                        v-model="marca.fecha_nacimiento"
+                                        label="Fecha de Nacimiento"
+                                        prepend-icon="event"
+                                        readonly
+                                        v-on="on"
+                                    ></v-text-field>
+                                </template>
+                                <v-date-picker 
+                                    ref="datepicker" 
+                                    v-model="marca.fecha_nacimiento" 
+                                    :max="new Date().toISOString().substr(0, 10)"
+                                    min="1950-01-01"
+                                    @change="datepickerDialog = false"
+                                    scrollable
+                                >
+                                    <v-spacer></v-spacer>
+                                    <v-btn flat color="primary" @click="datepickerDialog = false">Cancelar</v-btn>
+                                    <v-btn flat color="primary" @click="datepickerDialog = false">OK</v-btn>
+                                </v-date-picker>
+                            </v-dialog>
+                        </v-flex>
+                        <v-flex xs12 sm6>
+                            <v-text-field 
+                                v-model="marca.lugar_nacimiento" 
+                                :rules="[required, maxChars]" 
+                                label="Lugar de Nacimiento" 
+                            ></v-text-field>
+                        </v-flex>
+                        
+                        <v-flex xs12 sm6>
+                            <v-text-field 
+                                v-model="marca.celular" 
+                                :rules="[required, maxChars]" 
+                                label="Celular" 
+                                :mask="'phone'"
+                            ></v-text-field>
+                        </v-flex>
+                        <v-flex xs12 sm6>
+                            <v-text-field 
+                                v-model="marca.email" 
+                                :rules="[required, maxChars, email]" 
+                                label="Email" 
+                            ></v-text-field>
+                        </v-flex>
+                    </v-layout>
+                </v-container>
+            </v-form>
+
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn flat color="primary" @click="dialog = false;">Cancelar</v-btn>
+                <v-btn flat @click="saveMarca()">Guardar</v-btn>
+            </v-card-actions>
+      	</v-card>
+    </v-dialog>
+
+</div>
+</template>
+
+<script>
+    export default {
+        data(){
+            return {
+                dialog        		: false,
+		        datepickerDialog   	: false,
+		        marca              	: {},
+		        saveUrl       		: '',
+
+		        /* Form Rules */
+
+		        required            : v => !!v || 'Este campo es obligatorio',
+		        maxChars            : v => !!v && v.length <= 255 || 'Debes escribir menos de 255 caracteres',
+		        email               : v => !!v && /.+@.+/.test(v) || 'El e-mail debe ser válido',
+            }
+        },
+
+        mounted() {
+            Global.$on('editMarca', (id_marca) => {
+            	this.editMarca(id_marca);
+            });
+        },
+
+        watch: {
+	        datepickerDialog (val) { // set datepicker to open in year
+	            val && setTimeout(() => (this.$refs.datepicker.activePicker = 'YEAR'))
+	        }
+	    },
+
+        methods: {
+            newMarca : function(){
+	            this.$refs.marcaForm.resetValidation();
+	            this.marca     = { status : true, };
+	            this.dialog    = true;
+	            this.saveUrl   = 'marcas/insertMarca';
+	        },
+
+	        editMarca : function(id_marca){
+	            this.$refs.marcaForm.resetValidation();
+	            this.saveUrl   = 'marcas/updateMarca';
+	            
+	            this.$root.block_ui();
+	            axios.post('marcas/getMarca', {
+	                id_marca : id_marca
+	            }).then(response => {
+	                this.marca          = response.data;
+	                this.dialog    = true;
+	            }).catch(error => {
+	                this.$root.show_message('error', 'Oops! Algo salió mal');
+	            }).then(() => {
+	                this.$root.unblock_ui();
+	            });
+	        },
+
+	        saveMarca : function(){
+	            if (this.$refs.marcaForm.validate()) {
+	                this.$root.block_ui();
+	                axios.post(this.saveUrl, {
+	                    'marca' : this.marca
+	                }).then(response => {
+	                    this.dialog    = false;
+	                    Global.$emit('getMarcaList');
+
+	                    this.$root.show_message('success', 'La marca fue guardada correctamente');
+	                }).catch(error => {
+	                    this.$root.show_message('error', 'Oops! Algo salió mal');
+	                }).then(() => {
+	                    this.$root.unblock_ui();
+	                });
+	            }
+	        },
+        },
+    }
+</script>

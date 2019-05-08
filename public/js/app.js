@@ -1,5 +1,5 @@
 /* SET CSRF TOKEN IN AXIOS AJAX REQUEST */
-
+/*
 let token = document.head.querySelector('meta[name="csrf-token"]');
 
 if (token) {
@@ -7,9 +7,10 @@ if (token) {
 } else {
     console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token');
 }
+*/
 
 /* SIDEBAR */
-
+/*
 Vue.mixin({
     data : function(){
         return {
@@ -19,7 +20,7 @@ Vue.mixin({
 });
 
 /* GLOBAL MESSAGE */
-
+/*
  Vue.mixin({
    	data: function() {
       	return {
@@ -38,7 +39,7 @@ Vue.mixin({
  });
 
  /* BLOCK UI */
- 
+ /*
  Vue.mixin({
  	data: function() {
       	return {

@@ -1,7 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
+
+    @push('bottom_scripts')
+        <script src="{{ asset('js/tiposproductos.js') }}"></script>
+    @endpush
 
     <h1>Tipos de Producto</h1>
 
@@ -13,44 +16,7 @@
  * ====================================================================== */
 -->
 
-    <v-select
-      :items="[
-        { value: 1, text: 'Activos' },
-        { value: 0, text: 'Inactivaos' },
-      ]"
-      item-text="text"
-      item-value="value"
-      v-model="currentStatus"
-      @change="getTipoproductoList()"
-      label="Estado"
-    ></v-select>
-	
-    <v-data-table
-        :headers="[
-            { text: 'Id', value: 'id', sortable: false },
-            { text: 'Nombre', value: 'nombre' },
-            { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
-        ]"
-        :items="tipoproductoList"
-        :rows-per-page-items="[50, 80, 100]"
-    >
-        <template v-slot:items="props">
-            <td>@{{ props.item.id_tipoproducto }}</td>
-            <td>@{{ props.item.nombre }}</td>
-            <td class="justify-center layout">
-                <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="editTipoproducto(props.item.id_tipoproducto)">
-                    <div class="v-btn__content">
-                        <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">edit</i>
-                    </div>
-                </button>
-                <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="deleteTipoproducto(props.item.id_tipoproducto)">
-                    <div class="v-btn__content">
-                        <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">delete</i>
-                    </div>
-                </button>
-            </td>
-        </template>
-    </v-data-table>
+    <tipoproducto-list></tipoproducto-list>
 
 <!--
 /* ====================================================================== *
@@ -58,41 +24,6 @@
  * ====================================================================== */
 -->
 
-    <v-btn fab bottom right dark fixed @click.stop="newTipoproducto()">
-        <v-icon>add</v-icon>
-    </v-btn>
+    <save-tipoproducto></save-tipoproducto>
 
-    <v-dialog v-model="tipoproductoDialog" width="800px">
-        <v-card>
-            <v-card-title class="grey lighten-4 py-4 title">Tipo de Producto</v-card-title>
-            
-            <v-form ref="tipoproductoForm">
-                <v-container>
-                    <v-layout row wrap>
-                        <v-flex xs12 sm8>
-                            <v-text-field 
-                                v-model="tipoproducto.nombre" 
-                                :rules="[required, maxChars]" 
-                                label="Nombre" 
-                            ></v-text-field>
-                        </v-flex>
-                        <v-flex xs12 sm4>
-                            <v-switch v-model="tipoproducto.status" label="Estado"></v-switch>
-                        </v-flex>
-                    </v-layout>
-                </v-container>
-            </v-form>
-
-            <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn flat color="primary" @click="tipoproductoDialog = false;">Cancelar</v-btn>
-                <v-btn flat @click="saveTipoproducto()">Guardar</v-btn>
-            </v-card-actions>
-      </v-card>
-    </v-dialog>
-
-    @push('bottom_scripts')
-	    <script src="{{ asset('js/tiposproductos.js') }}"></script>
-	@endpush
-</div>
 @endsection

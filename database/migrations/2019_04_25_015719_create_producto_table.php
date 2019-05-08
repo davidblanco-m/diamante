@@ -19,7 +19,7 @@ class CreateProductoTable extends Migration
             $table->unsignedBigInteger('id_marca');
             $table->string('nombre');
             $table->string('descripcion');
-            $table->decimal('precio', 20, 6);
+            $table->decimal('precio', 20, 2);
             $table->string('imagen_url')->nullable();
             $table->tinyInteger('status')->default('0');
             $table->timestamps();

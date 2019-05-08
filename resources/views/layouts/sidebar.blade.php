@@ -28,6 +28,20 @@
             </v-list-tile-content>
         </v-list-tile>
 
+        <v-list-tile onclick="window.location.href = 'cajas';" @click="">
+            <v-list-tile-action><v-icon>business_center</v-icon></v-list-tile-action>
+            <v-list-tile-content>
+                <v-list-tile-title>Cajas</v-list-tile-title>
+            </v-list-tile-content>
+        </v-list-tile>
+
+        <v-list-tile onclick="window.location.href = 'corte';" @click="">
+            <v-list-tile-action><v-icon>attach_money</v-icon></v-list-tile-action>
+            <v-list-tile-content>
+                <v-list-tile-title>Corte</v-list-tile-title>
+            </v-list-tile-content>
+        </v-list-tile>
+
         <v-list-tile onclick="window.location.href = 'ventas';" @click="">
             <v-list-tile-action><v-icon>shopping_cart</v-icon></v-list-tile-action>
             <v-list-tile-content>

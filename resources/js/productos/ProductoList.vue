@@ -1,0 +1,170 @@
+<template>
+<div>
+
+	<v-card>
+        <v-card-title class="pa-0">
+
+        	<v-layout row wrap>
+                <v-flex xs12 sm8 class="pa-2">
+                    <v-text-field
+		                v-model.lazy="search"
+		                append-icon="search"
+		                label="Buscar"
+		                single-line
+		                hide-details
+		                box
+		            ></v-text-field>
+                </v-flex>
+                <v-flex xs12 sm4 class="pa-2">
+                	<v-select
+                		hide-details
+		                v-model="status"
+		                :items="[{value: 1, text: 'Activo'}, {value: 0, text: 'Inactivo'}]"
+		                item-text="text" 
+		                item-value="value" 
+		                label="Status"
+		                box
+		                @change="getProductoList()"
+		            >
+		            </v-select>
+                </v-flex>
+            </v-layout>
+
+        </v-card-title>
+        <v-data-table
+            :headers="[
+                { text: 'Imagen', value: 'imagen', sortable: false },
+                { text: 'Nombre', value: 'nombre' },
+                { text: 'Descripción', value: 'descripcion' },
+                { text: 'Precio', value: 'precio' },
+                { text: 'Tipo de Producto', value: 'tipoproducto' },
+                { text: 'Existencia', value: 'existencia', align: 'center' },
+                { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
+            ]"
+            :items="productoList"
+            :search="search"
+            :rows-per-page-items="[50, 80, 100]"
+        >
+            <template v-slot:items="props">
+                <td>
+                    <img
+                        v-if="props.item.imagen_url!='' && props.item.imagen_url!=null" 
+                        height="40px"
+                        style="display: block;"
+                        :src="'img/productos/'+(props.item.imagen_url)" 
+                        class="grey lighten-2"
+                    />
+                </td>
+                <td>{{ props.item.nombre }}</td>
+                <td>{{ props.item.descripcion }}</td>
+                <td>{{ props.item.precio }}</td>
+                <td>{{ props.item.tipoproducto.nombre }}</td>
+                <td class="text-xs-center">{{ props.item.producto_stock_list.length }}</td>
+                <td class="justify-center layout">
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <v-btn icon @click="uploadProductoImagen(props.item.id_producto)" class="mr-0 ml-0" v-on="on"> 
+                                <v-icon small>add_photo_alternate</v-icon>
+                            </v-btn>
+                        </template>
+                        <span>Subir imagen</span>
+                    </v-tooltip>
+
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <v-btn icon @click="productoStock(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
+                                <v-icon small>list_alt</v-icon>
+                            </v-btn>
+                        </template>
+                        <span>Ajustar existencia</span>
+                    </v-tooltip>
+
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <v-btn icon @click="editProducto(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
+                                <v-icon small>edit</v-icon>
+                            </v-btn>
+                        </template>
+                        <span>Editar producto</span>
+                    </v-tooltip>
+                        
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <v-btn icon @click="deleteProducto(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
+                                <v-icon small>delete</v-icon>
+                            </v-btn>
+                            </template>
+                        <span>Eliminar producto</span>
+                    </v-tooltip>
+                </td>
+            </template>
+        </v-data-table>
+    </v-card>
+
+</div>
+</template>
+
+<script>
+    export default {
+        data(){
+            return {
+            	status       	: 1,
+                search          : '',
+		        productoList    : [],
+            }
+        },
+
+        mounted() {
+            Global.$on('getProductoList', () => {
+            	this.getProductoList();
+            });
+        },
+
+        methods: {
+            uploadProductoImagen : function(id_producto){
+                Global.$emit('uploadProductoImagen', id_producto);
+            },
+
+            productoStock : function(id_producto){
+                Global.$emit('productoStock', id_producto);
+            },
+
+        	editProducto : function(id_producto){
+				Global.$emit('editProducto', id_producto);
+        	},
+
+        	deleteProducto : function(id_producto){
+	            if(confirm("¿Estás seguro?")){
+	                this.$root.block_ui();
+	                axios.post('productos/deleteProducto', {
+	                    id_producto : id_producto
+	                }).then(response => {
+	                    this.getProductoList();
+	                    
+	                    this.$root.show_message('success', 'El producto fue eliminado correctamente');
+	                }).catch(error => {
+	                    this.$root.show_message('error', 'Oops! Algo salió mal');
+	                }).then(() => {
+	                    this.$root.unblock_ui();
+	                });
+	            }
+	        },
+
+	        getProductoList : function(){
+	            if(this.$root.currentMarca != '' && this.$root.currentMarca != null){
+	                this.$root.block_ui();
+	                axios.post('productos/getProductoList', {
+	                    'id_marca'  : this.$root.currentMarca.id_marca,
+	                    'status'    : this.status
+	                }).then(response => {
+	                    this.productoList   = response.data;
+	                }).catch(error => {
+	                    this.$root.show_message('error', 'Oops! Algo salió mal');
+	                }).then(() => {
+	                    this.$root.unblock_ui();
+	                });
+	            }
+	        },
+	    },
+    }
+</script>

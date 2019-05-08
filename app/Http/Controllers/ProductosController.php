@@ -100,13 +100,25 @@ class ProductosController extends Controller{
 
             ProductoStock::where('id_producto', request('id_producto'))->delete();
 
+            $cbarra_found = false;
             foreach (request('productoStockList') as $row) {
                 $row['id_producto_stock'] = null;
+
+                $test = ProductoStock::where('id_producto', '!=', request('id_producto'))->where('cbarra', $row['cbarra'])->first();
+                if($test){ // check if cbarra already exists in another product
+                    $cbarra_found = $row['cbarra'];
+                    break;
+                }
 
                 ProductoStock::create($row);
             }
 
-            DB::commit();
+            if($cbarra_found){
+                DB::rollback();
+                return "El codigo de barra $cbarra_found ya lo tiene otro producto diferente";
+            }else{
+                DB::commit();
+            }
         }catch(\Exception $e){       
             DB::rollback();
             abort(500, $e->getMessage());

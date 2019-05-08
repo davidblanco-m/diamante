@@ -54,5 +54,24 @@ Route::post('productos/saveProductoImagen', 'ProductosController@saveProductoIma
 
 Route::post('productos/saveProductolistFromExcel', 'ProductosController@saveProductolistFromExcel');
 
+/* CAJAS */
+
+Route::get('cajas', 'CajasController@cajas')->name('cajas');
+Route::post('cajas/getCajaList', 'CajasController@getCajaList');
+Route::post('cajas/insertCaja', 'CajasController@insertCaja');
+Route::post('cajas/getCaja', 'CajasController@getCaja');
+Route::post('cajas/updateCaja', 'CajasController@updateCaja');
+Route::post('cajas/deleteCaja', 'CajasController@deleteCaja');
+
+/* CORTE */
+
+Route::get('corte', 'CorteController@corte')->name('corte');
+Route::post('corte/getCorte', 'CorteController@getCorte');
+Route::post('corte/getCajaList', 'CorteController@getCajaList');
+Route::post('corte/insertCorte', 'CorteController@insertCorte');
+
 /* VENTAS */
+
 Route::get('ventas', 'VentasController@ventas')->name('ventas');
+Route::post('ventas/getProductoStock', 'VentasController@getProductoStock');
+Route::post('ventas/saveVenta', 'VentasController@saveVenta');

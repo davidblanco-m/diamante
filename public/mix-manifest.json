@@ -1,10 +1,12 @@
 {
-    "/js/app.js": "/js/app.js",
-    "/js/login.js": "/js/login.js",
+    "/js/bootstrap.js": "/js/bootstrap.js",
+    "/js/cajas.js": "/js/cajas.js",
+    "/js/corte.js": "/js/corte.js",
     "/js/index.js": "/js/index.js",
+    "/js/login.js": "/js/login.js",
     "/js/marcas.js": "/js/marcas.js",
-    "/js/tiposproductos.js": "/js/tiposproductos.js",
     "/js/productos.js": "/js/productos.js",
+    "/js/tiposproductos.js": "/js/tiposproductos.js",
     "/js/ventas.js": "/js/ventas.js",
     "/css/app.css": "/css/app.css"
 }
