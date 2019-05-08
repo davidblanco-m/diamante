@@ -19,7 +19,7 @@ class CreateCorteTable extends Migration
             $table->unsignedBigInteger('id_user');
             $table->timestamp('fecha_abrir')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->timestamp('fecha_cerrar')->nullable();
-            $table->decimal('cantidad_inicial', 20, 6)->nullable();
+            $table->decimal('cantidad_inicial', 20, 2)->nullable();
             $table->timestamps();
         });
 

@@ -66,12 +66,14 @@ Route::post('cajas/deleteCaja', 'CajasController@deleteCaja');
 /* CORTE */
 
 Route::get('corte', 'CorteController@corte')->name('corte');
-Route::post('corte/getCorte', 'CorteController@getCorte');
+Route::post('corte/getData', 'CorteController@getData');
 Route::post('corte/getCajaList', 'CorteController@getCajaList');
 Route::post('corte/insertCorte', 'CorteController@insertCorte');
+Route::post('corte/cerrarCorte', 'CorteController@cerrarCorte');
 
 /* VENTAS */
 
 Route::get('ventas', 'VentasController@ventas')->name('ventas');
+Route::post('ventas/getCorte', 'VentasController@getCorte');
 Route::post('ventas/getProductoStock', 'VentasController@getProductoStock');
 Route::post('ventas/saveVenta', 'VentasController@saveVenta');

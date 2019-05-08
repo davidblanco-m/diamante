@@ -16,6 +16,7 @@ class CreateVentaAbonoTable extends Migration
         Schema::create('venta_abono', function (Blueprint $table) {
             $table->bigIncrements('id_venta_abono');
             $table->unsignedBigInteger('id_venta');
+            $table->string('descripcion')->nullable();
             $table->string('tipo');
             $table->decimal('importe', 20, 2);
             $table->string('naturaleza');

@@ -10,6 +10,7 @@ use App\VentaCargo;
 use App\VentaAbono;
 use Illuminate\Http\Request;
 use Auth;
+use DB;
 
 class VentasController extends Controller{
     
@@ -19,6 +20,10 @@ class VentasController extends Controller{
     
     public function ventas(){
         return view('ventas.ventas');
+    }
+
+    public function getCorte(){
+        return Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
     }
 
     public function getProductoStock(){
@@ -39,14 +44,46 @@ class VentasController extends Controller{
     }
 
     public function saveVenta(){
-        $corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+        try{
+            DB::beginTransaction();
 
-        $venta = Venta::create([
-            'id_user'   => Auth::id(),
-            'id_corte'  => $corte->id_corte,
-        ]);
+            /* GET CORTE */
 
-        $venta->venta_cargo_list()->createMany(request('ventaCargoList'));
+            $corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+
+            /* VENTA */
+
+            $venta = Venta::create([
+                'id_user'   => Auth::id(),
+                'id_corte'  => $corte->id_corte,
+            ]);
+
+            $venta->venta_cargo_list()->createMany(request('ventaCargoList'));
+            $venta->venta_abono_list()->createMany(request('ventaAbonoList'));
+
+            /* DISMINUIR EXISTENCIA */
+
+            $msg = '';
+            foreach (request('ventaCargoList') as $row) {
+                $found      = ProductoStock::where('cbarra', $row['cbarra'])->with('producto')->first();
+                if($found){
+                    $found->delete();
+                }else{
+                    $msg = 'No se encontró existencia de: '.$row['cbarra'];
+                    break;
+                }
+            }
+
+            if($msg != ''){
+                DB::rollback();
+                return $msg;
+            }
+
+            DB::commit();
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
+        }
     }
 
 }

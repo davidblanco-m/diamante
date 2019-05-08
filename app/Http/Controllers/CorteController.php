@@ -4,7 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Caja;
 use App\Corte;
+use App\Venta;
+use App\VentaCargo;
+use App\VentaAbono;
 use Auth;
+use DateTime;
 use Illuminate\Http\Request;
 
 class CorteController extends Controller{
@@ -17,11 +21,24 @@ class CorteController extends Controller{
         return view('corte.corte');
     }
 
-    public function getCorte(){
-        return Corte::
-            where('id_user', Auth::id())
-            ->whereNull('fecha_cerrar')
-            ->first();
+    public function getData(){
+        $corte      = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+        $id_corte   = $corte ? $corte->id_corte : '';
+
+        return [
+            'corte'             => $corte,
+            'ventaCargoList'    => VentaCargo
+                                    ::whereHas('venta', function($q) use($id_corte) { 
+                                        $q->where('id_corte', '=', $id_corte); 
+                                    })
+                                    ->with('producto.marca')
+                                    ->get(),
+            'ventaAbonoList'    => VentaAbono
+                                    ::whereHas('venta', function($q) use($id_corte) { 
+                                        $q->where('id_corte', '=', $id_corte); 
+                                    })
+                                    ->get()
+        ];
     }
 
     public function getCajaList(){
@@ -29,9 +46,21 @@ class CorteController extends Controller{
     }
 
     public function insertCorte(){
-        $corte              = request('corte');
-        $corte['id_user']   = Auth::id();
-        Corte::create($corte);
+        $corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+
+        if(!$corte){
+            $corte              = request('corte');
+            $corte['id_user']   = Auth::id();
+            Corte::create($corte);
+        }
+    }
+
+    public function cerrarCorte(){
+        $corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+
+        $corte->fecha_cerrar = new DateTime();
+
+        $corte->update();
     }
 
 }

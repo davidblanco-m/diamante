@@ -265,21 +265,86 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
+      corte: '',
       cbarra: '',
       current_id_venta_cargo: 1,
       ventaCargoList: [],
       total: 0,
       efectivo: '',
       tarjeta: '',
-      tarjeta_referencia: ''
+      tarjeta_referencia: '',
+
+      /* Dialog */
+      dialog: false,
+      dialog_total: 0,
+      dialog_entregado: 0,
+      dialog_cambio: 0
     };
   },
   mounted: function mounted() {
     var _this = this;
 
+    this.getCorte();
     setTimeout(function () {
       $(_this.$refs.cbarra.$el).find('input').focus();
     }, 200);
@@ -298,13 +363,25 @@ __webpack_require__.r(__webpack_exports__);
     /* ====================================================================== *
       CARGOS
     * ====================================================================== */
+    getCorte: function getCorte() {
+      var _this3 = this;
+
+      this.$root.block_ui();
+      axios.post('ventas/getCorte').then(function (response) {
+        _this3.corte = response.data;
+      })["catch"](function (error) {
+        _this3.$root.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this3.$root.unblock_ui();
+      });
+    },
     removeProducto: function removeProducto(id_venta_cargo) {
       this.ventaCargoList = this.ventaCargoList.filter(function (obj) {
         return obj.id_venta_cargo + "" != id_venta_cargo + "";
       });
     },
     addProducto: function addProducto() {
-      var _this3 = this;
+      var _this4 = this;
 
       this.$root.block_ui();
       axios.post('ventas/getProductoStock', {
@@ -314,13 +391,13 @@ __webpack_require__.r(__webpack_exports__);
         var producto_stock = response.data;
 
         if (typeof producto_stock === 'string') {
-          _this3.$root.show_message('error', producto_stock);
+          _this4.$root.show_message('error', producto_stock);
 
-          _this3.cbarra = '';
+          _this4.cbarra = '';
         } else {
           var new_cargo = {
             'id_producto_stock': producto_stock.id_producto_stock,
-            'id_venta_cargo': _this3.current_id_venta_cargo * -1,
+            'id_venta_cargo': _this4.current_id_venta_cargo * -1,
             'id_producto': producto_stock.id_producto,
             'cbarra': producto_stock.cbarra,
             'imagen_url': producto_stock.producto.imagen_url,
@@ -331,15 +408,15 @@ __webpack_require__.r(__webpack_exports__);
             'naturaleza': 'C'
           };
 
-          _this3.ventaCargoList.push(new_cargo);
+          _this4.ventaCargoList.push(new_cargo);
 
-          _this3.current_id_venta_cargo++;
-          _this3.cbarra = '';
+          _this4.current_id_venta_cargo++;
+          _this4.cbarra = '';
         }
       })["catch"](function (error) {
-        _this3.$root.show_message('error', 'Oops! Algo salió mal');
+        _this4.$root.show_message('error', 'Oops! Algo salió mal');
       }).then(function () {
-        _this3.$root.unblock_ui();
+        _this4.$root.unblock_ui();
       });
     },
     getCurrentProductoStockList: function getCurrentProductoStockList() {
@@ -367,25 +444,83 @@ __webpack_require__.r(__webpack_exports__);
            PAGAR
     * ====================================================================== */
     pagar: function pagar() {
-      var _this4 = this;
+      var _this5 = this;
 
-      var cambio = this.efectivo - this.total > 0 ? this.efectivo - total : 0;
+      var ventaAbonoList = [];
+      var cambio = this.efectivo - this.total > 0 ? this.efectivo - this.total : 0;
+      var efectivo = this.efectivo - cambio;
+      var tarjeta = this.tarjeta;
+
+      if (this.ventaCargoList.length <= 0) {
+        this.$root.show_message('error', 'Debes agregar cargos antes de hacer una venta');
+        return;
+      }
+
+      if (efectivo + tarjeta > this.total) {
+        this.$root.show_message('error', 'No puedes pagar mas del total (Efectivo - Cambio + Tarjeta es mas que el total a pagar)');
+        return;
+      }
+
+      if (efectivo + tarjeta < this.total) {
+        this.$root.show_message('error', 'Debes agregar al menos una forma de pago');
+        return;
+      }
+
+      if (efectivo != '' && efectivo > 0) {
+        var new_abono = {
+          'descripcion': 'Cambio: $' + cambio,
+          'tipo': 'efectivo',
+          'importe': efectivo,
+          'naturaleza': 'A'
+        };
+        ventaAbonoList.push(new_abono);
+      }
+
+      if (tarjeta != '' && tarjeta > 0) {
+        var new_abono = {
+          'descripcion': this.tarjeta_referencia,
+          'tipo': 'tarjeta',
+          'importe': tarjeta,
+          'naturaleza': 'A'
+        };
+        ventaAbonoList.push(new_abono);
+      }
+
       this.$root.block_ui();
       axios.post('ventas/saveVenta', {
         'ventaCargoList': this.ventaCargoList,
-        'efectivo': this.efectivo - cambio,
-        'tarjeta': this.tarjeta,
-        'tarjeta_referencia': this.tarjeta_referencia
+        'ventaAbonoList': ventaAbonoList
       }).then(function (response) {
-        _this4.dialog = false;
-        Global.$emit('getProductoList');
+        if (response.data == '') {
+          // no errors
+          Global.$emit('getProductoList');
 
-        _this4.$root.show_message('success', 'La venta fue guardada correctamente');
+          _this5.pagado();
+        } else {
+          // errors found :(
+          _this5.$root.show_message('error', response.data);
+        }
       })["catch"](function (error) {
-        _this4.$root.show_message('error', 'Oops! Algo salió mal');
+        _this5.$root.show_message('error', 'Oops! Algo salió mal');
       }).then(function () {
-        _this4.$root.unblock_ui();
+        _this5.$root.unblock_ui();
       });
+    },
+    pagado: function pagado() {
+      /* dialog vars */
+      this.dialog_total = this.total;
+      this.dialog_entregado = this.efectivo + this.tarjeta;
+      this.dialog_cambio = this.efectivo - this.total > 0 ? this.efectivo - this.total : 0;
+      /* reset vars */
+
+      this.ventaCargoList = [];
+      this.total = 0;
+      this.efectivo = '';
+      this.tarjeta = '';
+      this.tarjeta_referencia = '';
+      /* show dialog */
+
+      this.dialog = true;
     }
   }
 });
@@ -1059,9 +1194,29 @@ var render = function() {
       _vm._v(" "),
       _c("br"),
       _vm._v(" "),
+      _vm.corte == "" || _vm.corte == null
+        ? _c(
+            "v-alert",
+            {
+              attrs: { value: true, color: "info", icon: "info", outline: "" }
+            },
+            [_vm._v("\n        No tienes un corte abierto\n    ")]
+          )
+        : _vm._e(),
+      _vm._v(" "),
       _c(
         "v-container",
-        { attrs: { fluid: "", "grid-list-xl": "", "pa-0": "" } },
+        {
+          directives: [
+            {
+              name: "show",
+              rawName: "v-show",
+              value: _vm.corte != "" && _vm.corte != null,
+              expression: "corte!='' && corte!=null"
+            }
+          ],
+          attrs: { fluid: "", "grid-list-xl": "", "pa-0": "" }
+        },
         [
           _c(
             "v-layout",
@@ -1542,6 +1697,159 @@ var render = function() {
                       )
                     ],
                     1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          attrs: { "max-width": "290" },
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c(
+                "v-container",
+                { staticClass: "text-xs-center" },
+                [
+                  _c(
+                    "v-btn",
+                    { attrs: { color: "purple", fab: "", dark: "" } },
+                    [_c("v-icon", [_vm._v("done")])],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c("br"),
+                  _c("br"),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "headline" }, [
+                    _vm._v("Pago Exitoso")
+                  ])
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-container",
+                { attrs: { "py-2": "", "px-0": "" } },
+                [
+                  _c(
+                    "v-list",
+                    { staticClass: "pa-0 ma-0 totals" },
+                    [
+                      _c(
+                        "v-list-tile",
+                        [
+                          _c(
+                            "v-list-tile-content",
+                            [
+                              _c(
+                                "v-list-tile-action-text",
+                                { staticClass: "font-weight-bold" },
+                                [_vm._v("Monto Total")]
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-list-tile-action",
+                            { staticClass: "font-weight-bold" },
+                            [
+                              _vm._v(
+                                "\n\t\t\t\t\t\t\t$" +
+                                  _vm._s(_vm.dialog_total) +
+                                  "\n\t\t\t\t\t\t"
+                              )
+                            ]
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-list-tile",
+                        { attrs: { "pa-0": "" } },
+                        [
+                          _c(
+                            "v-list-tile-content",
+                            [
+                              _c("v-list-tile-action-text", [
+                                _vm._v("Monto Entregado")
+                              ])
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c("v-list-tile-action", [
+                            _vm._v(
+                              "\n\t\t\t\t\t\t\t$" +
+                                _vm._s(_vm.dialog_entregado) +
+                                "\n\t\t\t\t\t\t"
+                            )
+                          ])
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-list-tile",
+                        [
+                          _c(
+                            "v-list-tile-content",
+                            [_c("v-list-tile-action-text", [_vm._v("Cambio")])],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c("v-list-tile-action", [
+                            _vm._v(
+                              "\n\t\t\t\t\t\t\t$" +
+                                _vm._s(_vm.dialog_cambio) +
+                                "\n\t\t\t\t\t\t"
+                            )
+                          ])
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { flat: "", color: "primary" },
+                      on: {
+                        click: function($event) {
+                          _vm.dialog = false
+                        }
+                      }
+                    },
+                    [_vm._v("Cerrar")]
                   )
                 ],
                 1
