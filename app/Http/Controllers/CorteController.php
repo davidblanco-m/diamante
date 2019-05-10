@@ -9,6 +9,7 @@ use App\VentaCargo;
 use App\VentaAbono;
 use Auth;
 use DateTime;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class CorteController extends Controller{
@@ -49,8 +50,9 @@ class CorteController extends Controller{
         $corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
 
         if(!$corte){
-            $corte              = request('corte');
-            $corte['id_user']   = Auth::id();
+            $corte                  = request('corte');
+            $corte['id_user']       = Auth::id();
+            $corte['fecha_abrir']   = Carbon::now();
             Corte::create($corte);
         }
     }
@@ -58,7 +60,7 @@ class CorteController extends Controller{
     public function cerrarCorte(){
         $corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
 
-        $corte->fecha_cerrar = new DateTime();
+        $corte->fecha_cerrar = Carbon::now();
 
         $corte->update();
     }
