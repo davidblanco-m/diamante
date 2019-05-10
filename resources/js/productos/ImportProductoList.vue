@@ -34,6 +34,8 @@
 
 <script>
     export default {
+    	props: ['marca'],
+
         data(){
             return {
             	dialog          	: false,
@@ -60,7 +62,7 @@
 	            }
 
 	            var formData = new FormData();
-	            formData.append('id_marca', this.currentMarca.id_marca)
+	            formData.append('id_marca', this.marca.id_marca)
 	            formData.append('excel', this.$refs.excel.files[0]);
 
 	            this.$root.block_ui();
@@ -69,7 +71,7 @@
 	                { headers: { 'Content-Type': 'multipart/form-data' } },
 	            ).then(response => {
 	                this.dialog = false;
-	                this.getProductoList();
+	                Global.$emit('getProductoList');
 
 	                this.$root.show_message('success', 'Los productos fueron importados correctamente');
 	            }).catch(error => {

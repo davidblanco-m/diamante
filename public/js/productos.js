@@ -130,6 +130,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['marca'],
   data: function data() {
     return {
       dialog: false
@@ -152,7 +153,7 @@ __webpack_require__.r(__webpack_exports__);
       }
 
       var formData = new FormData();
-      formData.append('id_marca', this.currentMarca.id_marca);
+      formData.append('id_marca', this.marca.id_marca);
       formData.append('excel', this.$refs.excel.files[0]);
       this.$root.block_ui();
       axios.post('productos/saveProductolistFromExcel', formData, {
@@ -161,8 +162,7 @@ __webpack_require__.r(__webpack_exports__);
         }
       }).then(function (response) {
         _this.dialog = false;
-
-        _this.getProductoList();
+        Global.$emit('getProductoList');
 
         _this.$root.show_message('success', 'Los productos fueron importados correctamente');
       })["catch"](function (error) {

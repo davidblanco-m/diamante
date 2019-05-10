@@ -42,7 +42,7 @@
 
     <producto-list v-show="currentMarca!='' && currentMarca!=null"></producto-list>
 
-    <import-producto-list v-show="currentMarca!='' && currentMarca!=null"></import-producto-list>
+    <import-producto-list v-show="currentMarca!='' && currentMarca!=null" :marca="currentMarca"></import-producto-list>
 
 <!--
 /* ====================================================================== *
