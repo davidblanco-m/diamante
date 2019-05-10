@@ -28,18 +28,18 @@
             </v-flex>
         </v-layout>
     </v-alert>
-
-<!--
-/* ====================================================================== *
-        VENTA
- * ====================================================================== */
--->
     
     <br>
 
     <v-container fluid grid-list-xl pa-0 v-show="currentCorte!='' && currentCorte!=null">
         <v-layout row wrap>
             <v-flex xs12 sm6>
+
+            <!--
+            /* ====================================================================== *
+                    VENTA
+             * ====================================================================== */
+            -->
 
                 <v-toolbar dark flat>
                     <v-toolbar-title>Venta</v-toolbar-title>
@@ -55,7 +55,9 @@
                     hide-actions
                 >
                     <template v-slot:items="props">
-                        <td>{{ props.item.marca }}</td>
+                        <td>
+                            <a @click="generateVentaDetalle(props.item.id_marca)">{{ props.item.marca }}</a>
+                        </td>
                         <td class="text-xs-right">${{ props.item.importe }}</td>
                     </template>
                     <template v-slot:footer>
@@ -68,6 +70,12 @@
 
             </v-flex>
             <v-flex xs12 sm6>
+
+            <!--
+            /* ====================================================================== *
+                    DINERO
+             * ====================================================================== */
+            -->
 
                 <v-toolbar dark flat>
                     <v-toolbar-title>Dinero</v-toolbar-title>
@@ -98,6 +106,49 @@
         </v-layout>
     </v-container>
 
+<!--
+/* ====================================================================== *
+        VER DETALLES DE VENTA
+ * ====================================================================== */
+-->        
+
+    <v-dialog v-model="dialog" width="740px">
+        <v-card>
+            <v-card-title class="grey lighten-4 py-4 title">Detalles</v-card-title>
+            
+            <v-container>
+                <v-data-table 
+                     :headers="[
+                        { text: 'Producto', value: 'producto' },
+                        { text: 'Código de Barras', value: 'cbarra' },
+                        { text: 'Importe', value: 'importe', align: 'right' },
+                    ]"
+                    :items="venta_detalle" 
+                    hide-actions
+                    flat
+                >
+                    <template v-slot:items="props">
+                        <td>{{ props.item.producto.nombre }}</td>
+                        <td>{{ props.item.cbarra }}</td>
+                        <td class="text-xs-right">${{ props.item.importe }}</td>
+                    </template>
+                    <template v-slot:footer>
+                        <td colspan="2">
+                            <strong>TOTAL</strong>
+                        </td>
+                        <td class="text-xs-right">${{total_venta_detalle}}</td>
+                    </template>
+                </v-data-table>
+            </v-container>
+
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn flat color="primary" @click="dialog = false;">Cancelar</v-btn>
+                <v-btn flat @click="insertCorte()">Guardar</v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+
 </div>
 </template>
 
@@ -112,6 +163,12 @@
                 total_venta         : 0,
                 dinero              : [],
                 total_dinero        : 0,
+
+                /* Detalles de la venta */
+
+                dialog              : false,
+                venta_detalle       : [],
+                total_venta_detalle : 0,
             }
         },
 
@@ -189,6 +246,27 @@
                     this.total_dinero += importe;
                 });
             },
+
+            generateVentaDetalle : function(id_marca){
+                this.venta_detalle          = [];
+                this.total_venta_detalle    = 0;
+                this.ventaCargoList.forEach((row) => {
+                    if(row.producto.marca.id_marca == id_marca){
+                        var importe = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
+
+                        this.venta_detalle.push({
+                            producto    : row.producto,
+                            cbarra      : row.cbarra,
+                            importe     : importe
+                        });
+
+                        this.total_venta_detalle += importe;
+                    }
+                });
+
+                this.dialog                 = true;
+            },
+
         },
     }
 </script>        

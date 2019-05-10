@@ -367,6 +367,57 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -376,7 +427,12 @@ __webpack_require__.r(__webpack_exports__);
       venta: [],
       total_venta: 0,
       dinero: [],
-      total_dinero: 0
+      total_dinero: 0,
+
+      /* Detalles de la venta */
+      dialog: false,
+      venta_detalle: [],
+      total_venta_detalle: 0
     };
   },
   mounted: function mounted() {
@@ -461,6 +517,26 @@ __webpack_require__.r(__webpack_exports__);
 
         _this4.total_dinero += importe;
       });
+    },
+    generateVentaDetalle: function generateVentaDetalle(id_marca) {
+      var _this5 = this;
+
+      this.venta_detalle = [];
+      this.total_venta_detalle = 0;
+      this.ventaCargoList.forEach(function (row) {
+        if (row.producto.marca.id_marca == id_marca) {
+          var importe = row.naturaleza == 'A' ? parseFloat(row.importe * -1) : parseFloat(row.importe);
+
+          _this5.venta_detalle.push({
+            producto: row.producto,
+            cbarra: row.cbarra,
+            importe: importe
+          });
+
+          _this5.total_venta_detalle += importe;
+        }
+      });
+      this.dialog = true;
     }
   }
 });
@@ -884,7 +960,21 @@ var render = function() {
                         key: "items",
                         fn: function(props) {
                           return [
-                            _c("td", [_vm._v(_vm._s(props.item.marca))]),
+                            _c("td", [
+                              _c(
+                                "a",
+                                {
+                                  on: {
+                                    click: function($event) {
+                                      return _vm.generateVentaDetalle(
+                                        props.item.id_marca
+                                      )
+                                    }
+                                  }
+                                },
+                                [_vm._v(_vm._s(props.item.marca))]
+                              )
+                            ]),
                             _vm._v(" "),
                             _c("td", { staticClass: "text-xs-right" }, [
                               _vm._v("$" + _vm._s(props.item.importe))
@@ -960,6 +1050,118 @@ var render = function() {
                       }
                     ])
                   })
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-dialog",
+        {
+          attrs: { width: "740px" },
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c("v-card-title", { staticClass: "grey lighten-4 py-4 title" }, [
+                _vm._v("Detalles")
+              ]),
+              _vm._v(" "),
+              _c(
+                "v-container",
+                [
+                  _c("v-data-table", {
+                    attrs: {
+                      headers: [
+                        { text: "Producto", value: "producto" },
+                        { text: "Código de Barras", value: "cbarra" },
+                        { text: "Importe", value: "importe", align: "right" }
+                      ],
+                      items: _vm.venta_detalle,
+                      "hide-actions": "",
+                      flat: ""
+                    },
+                    scopedSlots: _vm._u([
+                      {
+                        key: "items",
+                        fn: function(props) {
+                          return [
+                            _c("td", [
+                              _vm._v(_vm._s(props.item.producto.nombre))
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(props.item.cbarra))]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-xs-right" }, [
+                              _vm._v("$" + _vm._s(props.item.importe))
+                            ])
+                          ]
+                        }
+                      },
+                      {
+                        key: "footer",
+                        fn: function() {
+                          return [
+                            _c("td", { attrs: { colspan: "2" } }, [
+                              _c("strong", [_vm._v("TOTAL")])
+                            ]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-xs-right" }, [
+                              _vm._v("$" + _vm._s(_vm.total_venta_detalle))
+                            ])
+                          ]
+                        },
+                        proxy: true
+                      }
+                    ])
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { flat: "", color: "primary" },
+                      on: {
+                        click: function($event) {
+                          _vm.dialog = false
+                        }
+                      }
+                    },
+                    [_vm._v("Cancelar")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { flat: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.insertCorte()
+                        }
+                      }
+                    },
+                    [_vm._v("Guardar")]
+                  )
                 ],
                 1
               )
