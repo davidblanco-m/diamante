@@ -1,5 +1,5 @@
 
-Vue.component('marca-list', require('./MarcaList.vue').default);
+Vue.component('index', require('./Index.vue').default);
 Vue.component('save-marca', require('./SaveMarca.vue').default);
 
 new Vue({

@@ -1,5 +1,9 @@
 <template>
 <div>
+
+    <h1>Marcas</h1>
+
+    <br>
     
     <v-card>
         <v-card-title class="pa-0">
@@ -56,6 +60,8 @@
             </template>
         </v-data-table>
     </v-card>
+
+    <save-marca></save-marca>
 
 </div>
 </template>

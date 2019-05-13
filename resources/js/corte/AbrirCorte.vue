@@ -12,17 +12,6 @@
             <v-container>
                 <v-layout row wrap>
                     <v-flex xs12 sm12>
-                        <v-select 
-                            v-model="corte.id_caja"
-                            :items="cajaList" 
-                            item-text="nombre" 
-                            item-value="id_caja" 
-                            label="Caja"
-                            :rules="[required]" 
-                        >
-                        </v-select>
-                    </v-flex>
-                    <v-flex xs12 sm12>
                         <v-text-field 
                             v-model="corte.cantidad_inicial" 
                             label="Cantidad Inicial" 
@@ -47,7 +36,6 @@
         data(){
             return {
                 dialog    	: false,
-				cajaList    : [],
 				corte       : {},
 
 		        /* Form Rules */
@@ -62,16 +50,8 @@
 
         methods: {
             newCorte : function(){
-	            this.$root.block_ui();
-	            axios.post('corte/getCajaList').then(response => {
-	                this.cajaList   = response.data;
-	                this.corte      = { id_caja : this.cajaList[0].id_caja };
-	                this.dialog   	= true;
-	            }).catch(error => {
-	                this.$root.show_message('error', 'Oops! Algo salió mal');
-	            }).then(() => {
-	                this.$root.unblock_ui();
-	            });
+	            this.corte      = {};
+                this.dialog     = true;
 	        },
 
 	        insertCorte : function(){

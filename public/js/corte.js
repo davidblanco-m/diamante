@@ -128,22 +128,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
       dialog: false,
-      cajaList: [],
       corte: {},
 
       /* Form Rules */
@@ -155,36 +143,24 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {},
   methods: {
     newCorte: function newCorte() {
-      var _this = this;
-
-      this.$root.block_ui();
-      axios.post('corte/getCajaList').then(function (response) {
-        _this.cajaList = response.data;
-        _this.corte = {
-          id_caja: _this.cajaList[0].id_caja
-        };
-        _this.dialog = true;
-      })["catch"](function (error) {
-        _this.$root.show_message('error', 'Oops! Algo salió mal');
-      }).then(function () {
-        _this.$root.unblock_ui();
-      });
+      this.corte = {};
+      this.dialog = true;
     },
     insertCorte: function insertCorte() {
-      var _this2 = this;
+      var _this = this;
 
       this.$root.block_ui();
       axios.post('corte/insertCorte', {
         'corte': this.corte
       }).then(function (response) {
-        _this2.dialog = false;
+        _this.dialog = false;
         Global.$emit('getCorte');
 
-        _this2.$root.show_message('success', 'El corte fue guardado correctamente');
+        _this.$root.show_message('success', 'El corte fue guardado correctamente');
       })["catch"](function (error) {
-        _this2.$root.show_message('error', 'Oops! Algo salió mal');
+        _this.$root.show_message('error', 'Oops! Algo salió mal');
       }).then(function () {
-        _this2.$root.unblock_ui();
+        _this.$root.unblock_ui();
       });
     }
   }
@@ -603,30 +579,6 @@ var render = function() {
                     "v-layout",
                     { attrs: { row: "", wrap: "" } },
                     [
-                      _c(
-                        "v-flex",
-                        { attrs: { xs12: "", sm12: "" } },
-                        [
-                          _c("v-select", {
-                            attrs: {
-                              items: _vm.cajaList,
-                              "item-text": "nombre",
-                              "item-value": "id_caja",
-                              label: "Caja",
-                              rules: [_vm.required]
-                            },
-                            model: {
-                              value: _vm.corte.id_caja,
-                              callback: function($$v) {
-                                _vm.$set(_vm.corte, "id_caja", $$v)
-                              },
-                              expression: "corte.id_caja"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
                       _c(
                         "v-flex",
                         { attrs: { xs12: "", sm12: "" } },

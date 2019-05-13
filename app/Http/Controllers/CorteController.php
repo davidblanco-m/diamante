@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Caja;
 use App\Corte;
 use App\Venta;
 use App\VentaCargo;
@@ -40,10 +39,6 @@ class CorteController extends Controller{
                                     })
                                     ->get()
         ];
-    }
-
-    public function getCajaList(){
-        return Caja::where('status', true)->orderBy('nombre', 'DESC')->get();
     }
 
     public function insertCorte(){
