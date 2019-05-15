@@ -65,15 +65,17 @@
         },
 
         mounted() {
-            Global.$on('getVentaMarcaDetalle', (id_marca, id_producto) => {
-                this.getVentaMarcaDetalle(id_marca, id_producto);
+            Global.$on('getVentaMarcaDetalle', (from_date, till_date, id_marca, id_producto) => {
+                this.getVentaMarcaDetalle(from_date, till_date, id_marca, id_producto);
             });
         },
 
         methods: {
-            getVentaMarcaDetalle : function(id_marca, id_producto){
+            getVentaMarcaDetalle : function(from_date, till_date, id_marca, id_producto){
 	            this.$root.block_ui();
 	            axios.post('reporte_ventas/getVentaMarcaDetalle', {
+                    'from_date'     : from_date,
+                    'till_date'     : till_date,
                     'id_marca' 		: id_marca,
                     'id_producto' 	: id_producto,
                 }).then(response => {

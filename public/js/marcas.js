@@ -335,6 +335,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -373,6 +374,9 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
+    formattedDate: function formattedDate(date) {
+      return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM, YYYY') : '';
+    },
     newMarca: function newMarca() {
       this.$refs.marcaForm.resetValidation();
       this.marca = {
@@ -774,22 +778,12 @@ var render = function() {
                                             _vm._g(
                                               {
                                                 attrs: {
+                                                  value: _vm.formattedDate(
+                                                    _vm.marca.fecha_nacimiento
+                                                  ),
                                                   label: "Fecha de Nacimiento",
                                                   "prepend-icon": "event",
                                                   readonly: ""
-                                                },
-                                                model: {
-                                                  value:
-                                                    _vm.marca.fecha_nacimiento,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.marca,
-                                                      "fecha_nacimiento",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "marca.fecha_nacimiento"
                                                 }
                                               },
                                               on
@@ -818,7 +812,8 @@ var render = function() {
                                           .toISOString()
                                           .substr(0, 10),
                                         min: "1950-01-01",
-                                        scrollable: ""
+                                        scrollable: "",
+                                        locale: "es-mx"
                                       },
                                       on: {
                                         change: function($event) {

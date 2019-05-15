@@ -73,3 +73,9 @@ var numeral = require("numeral");
 Vue.filter("number_format", function (value) {
     return numeral(value).format("0,0"); // displaying other groupings/separators is possible, look at the docs
 });
+
+/* MOMENT JS */
+
+window.moment = require('moment');
+
+moment.locale('es');

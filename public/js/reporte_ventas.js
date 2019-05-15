@@ -188,6 +188,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -198,9 +204,9 @@ __webpack_require__.r(__webpack_exports__);
       },
 
       /* from & till date */
-      from_date: '',
+      from_date: moment().startOf('month').format("YYYY-MM-DD"),
       from_date_dialog: false,
-      till_date: '',
+      till_date: moment().endOf('month').format("YYYY-MM-DD"),
       till_date_dialog: false,
       step: 'all_marcas',
 
@@ -218,12 +224,18 @@ __webpack_require__.r(__webpack_exports__);
     });
   },
   methods: {
+    formattedDate: function formattedDate(date) {
+      return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM, YYYY') : '';
+    },
     getVentaPorMarca: function getVentaPorMarca() {
       var _this2 = this;
 
       this.step = 'all_marcas';
       this.$root.block_ui();
-      axios.post('reporte_ventas/getVentaPorMarca').then(function (response) {
+      axios.post('reporte_ventas/getVentaPorMarca', {
+        'from_date': this.from_date,
+        'till_date': this.till_date
+      }).then(function (response) {
         _this2.venta = response.data;
         _this2.total_venta = 0;
 
@@ -238,7 +250,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     getVentaMarca: function getVentaMarca(id_marca, marca) {
       this.step = 'single_marca';
-      Global.$emit('getVentaMarca', id_marca, marca);
+      Global.$emit('getVentaMarca', this.from_date, this.till_date, id_marca, marca);
     }
   }
 });
@@ -304,6 +316,8 @@ __webpack_require__.r(__webpack_exports__);
         'descending': true,
         'rowsPerPage': -1
       },
+      from_date: '',
+      till_date: '',
       id_marca: '',
       marca: '',
       venta: [],
@@ -313,18 +327,22 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     var _this = this;
 
-    Global.$on('getVentaMarca', function (id_marca, marca) {
-      _this.getVentaMarca(id_marca, marca);
+    Global.$on('getVentaMarca', function (from_date, till_date, id_marca, marca) {
+      _this.getVentaMarca(from_date, till_date, id_marca, marca);
     });
   },
   methods: {
-    getVentaMarca: function getVentaMarca(id_marca, marca) {
+    getVentaMarca: function getVentaMarca(from_date, till_date, id_marca, marca) {
       var _this2 = this;
 
+      this.from_date = from_date;
+      this.till_date = till_date;
       this.id_marca = id_marca;
       this.marca = marca;
       this.$root.block_ui();
       axios.post('reporte_ventas/getVentaMarca', {
+        'from_date': this.from_date,
+        'till_date': this.till_date,
         'id_marca': this.id_marca
       }).then(function (response) {
         _this2.venta = response.data;
@@ -340,7 +358,7 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     getVentaMarcaDetalle: function getVentaMarcaDetalle(id_producto) {
-      Global.$emit('getVentaMarcaDetalle', this.id_marca, id_producto);
+      Global.$emit('getVentaMarcaDetalle', this.from_date, this.till_date, this.id_marca, id_producto);
     },
     goback: function goback() {
       Global.$emit('getVentaPorMarca');
@@ -425,16 +443,18 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     var _this = this;
 
-    Global.$on('getVentaMarcaDetalle', function (id_marca, id_producto) {
-      _this.getVentaMarcaDetalle(id_marca, id_producto);
+    Global.$on('getVentaMarcaDetalle', function (from_date, till_date, id_marca, id_producto) {
+      _this.getVentaMarcaDetalle(from_date, till_date, id_marca, id_producto);
     });
   },
   methods: {
-    getVentaMarcaDetalle: function getVentaMarcaDetalle(id_marca, id_producto) {
+    getVentaMarcaDetalle: function getVentaMarcaDetalle(from_date, till_date, id_marca, id_producto) {
       var _this2 = this;
 
       this.$root.block_ui();
       axios.post('reporte_ventas/getVentaMarcaDetalle', {
+        'from_date': from_date,
+        'till_date': till_date,
         'id_marca': id_marca,
         'id_producto': id_producto
       }).then(function (response) {
@@ -489,6 +509,171 @@ var render = function() {
         _c("h1", [_vm._v("Reporte de Ventas")]),
         _vm._v(" "),
         _c("br"),
+        _vm._v(" "),
+        _c(
+          "v-container",
+          { attrs: { fluid: "", "grid-list-xl": "", "px-0": "" } },
+          [
+            _c(
+              "v-layout",
+              { attrs: { row: "", wrap: "", "align-end": "" } },
+              [
+                _c(
+                  "v-flex",
+                  { attrs: { xs12: "", sm6: "", md4: "" } },
+                  [
+                    _c(
+                      "v-dialog",
+                      {
+                        attrs: { lazy: "", "full-width": "", width: "290px" },
+                        scopedSlots: _vm._u([
+                          {
+                            key: "activator",
+                            fn: function(ref) {
+                              var on = ref.on
+                              return [
+                                _c(
+                                  "v-text-field",
+                                  _vm._g(
+                                    {
+                                      attrs: {
+                                        value: _vm.formattedDate(_vm.from_date),
+                                        label: "Fecha Inicial",
+                                        "prepend-icon": "event",
+                                        readonly: "",
+                                        "hide-details": ""
+                                      }
+                                    },
+                                    on
+                                  )
+                                )
+                              ]
+                            }
+                          }
+                        ]),
+                        model: {
+                          value: _vm.from_date_dialog,
+                          callback: function($$v) {
+                            _vm.from_date_dialog = $$v
+                          },
+                          expression: "from_date_dialog"
+                        }
+                      },
+                      [
+                        _vm._v(" "),
+                        _c("v-date-picker", {
+                          attrs: { "show-current": false, locale: "es-mx" },
+                          on: {
+                            input: function($event) {
+                              _vm.from_date_dialog = false
+                            }
+                          },
+                          model: {
+                            value: _vm.from_date,
+                            callback: function($$v) {
+                              _vm.from_date = $$v
+                            },
+                            expression: "from_date"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-flex",
+                  { attrs: { xs12: "", sm6: "", md4: "" } },
+                  [
+                    _c(
+                      "v-dialog",
+                      {
+                        attrs: { lazy: "", "full-width": "", width: "290px" },
+                        scopedSlots: _vm._u([
+                          {
+                            key: "activator",
+                            fn: function(ref) {
+                              var on = ref.on
+                              return [
+                                _c(
+                                  "v-text-field",
+                                  _vm._g(
+                                    {
+                                      attrs: {
+                                        value: _vm.formattedDate(_vm.till_date),
+                                        label: "Fecha Final",
+                                        "prepend-icon": "event",
+                                        readonly: "",
+                                        "hide-details": ""
+                                      }
+                                    },
+                                    on
+                                  )
+                                )
+                              ]
+                            }
+                          }
+                        ]),
+                        model: {
+                          value: _vm.till_date_dialog,
+                          callback: function($$v) {
+                            _vm.till_date_dialog = $$v
+                          },
+                          expression: "till_date_dialog"
+                        }
+                      },
+                      [
+                        _vm._v(" "),
+                        _c("v-date-picker", {
+                          attrs: { "show-current": false, locale: "es-mx" },
+                          on: {
+                            input: function($event) {
+                              _vm.till_date_dialog = false
+                            }
+                          },
+                          model: {
+                            value: _vm.till_date,
+                            callback: function($$v) {
+                              _vm.till_date = $$v
+                            },
+                            expression: "till_date"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-flex",
+                  { attrs: { xs12: "", sm6: "", md4: "" } },
+                  [
+                    _c(
+                      "v-btn",
+                      {
+                        staticClass: "ma-0",
+                        attrs: { color: "info" },
+                        on: {
+                          click: function($event) {
+                            return _vm.getVentaPorMarca()
+                          }
+                        }
+                      },
+                      [_vm._v("Actualizar")]
+                    )
+                  ],
+                  1
+                )
+              ],
+              1
+            )
+          ],
+          1
+        ),
         _vm._v(" "),
         _c("v-data-table", {
           staticClass: "elevation-1",

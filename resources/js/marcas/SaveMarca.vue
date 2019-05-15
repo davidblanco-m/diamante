@@ -47,7 +47,7 @@
                             >
                                 <template v-slot:activator="{ on }">
                                     <v-text-field
-                                        v-model="marca.fecha_nacimiento"
+                                        :value="formattedDate(marca.fecha_nacimiento)"
                                         label="Fecha de Nacimiento"
                                         prepend-icon="event"
                                         readonly
@@ -61,6 +61,7 @@
                                     min="1950-01-01"
                                     @change="datepickerDialog = false"
                                     scrollable
+                                    locale="es-mx"
                                 >
                                     <v-spacer></v-spacer>
                                     <v-btn flat color="primary" @click="datepickerDialog = false">Cancelar</v-btn>
@@ -136,6 +137,10 @@
 	    },
 
         methods: {
+            formattedDate : function(date){
+                return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM, YYYY') : '';
+            },
+
             newMarca : function(){
 	            this.$refs.marcaForm.resetValidation();
 	            this.marca     = { status : true, };
