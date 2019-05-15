@@ -70,4 +70,6 @@ Route::post('ventas/saveVenta', 'VentasController@saveVenta');
 
 /* REPORTE VENTAS */
 Route::get('reporte_ventas', 'ReporteVentasController@reporte_ventas')->name('reporte_ventas');
-Route::post('reporte_ventas/getVentaCargoList', 'ReporteVentasController@getVentaCargoList');
+Route::post('reporte_ventas/getVentaPorMarca', 'ReporteVentasController@getVentaPorMarca');
+Route::post('reporte_ventas/getVentaMarca', 'ReporteVentasController@getVentaMarca');
+Route::post('reporte_ventas/getVentaMarcaDetalle', 'ReporteVentasController@getVentaMarcaDetalle');

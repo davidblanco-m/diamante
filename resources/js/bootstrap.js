@@ -31,7 +31,7 @@ Vue.mixin({
 
 /* GLOBAL MESSAGE */
 
- Vue.mixin({
+Vue.mixin({
    	data: function() {
       	return {
        		message_visibility 	: false,
@@ -46,11 +46,11 @@ Vue.mixin({
             this.message_text        	= text;
         },
    	}
- });
+});
 
  /* BLOCK UI */
  
- Vue.mixin({
+Vue.mixin({
  	data: function() {
       	return {
        		block_ui_visiblity	: false,
@@ -64,4 +64,12 @@ Vue.mixin({
             this.block_ui_visiblity = false;
         },
    	}
- });
+});
+
+ /* FILTERS */
+
+var numeral = require("numeral");
+
+Vue.filter("number_format", function (value) {
+    return numeral(value).format("0,0"); // displaying other groupings/separators is possible, look at the docs
+});

@@ -188,6 +188,72 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      pagination: {
+        'sortBy': 'importe',
+        'descending': true,
+        'rowsPerPage': -1
+      },
+
+      /* from & till date */
+      from_date: '',
+      from_date_dialog: false,
+      till_date: '',
+      till_date_dialog: false,
+      step: 'all_marcas',
+
+      /* venta de todas las marcas */
+      venta: [],
+      total_venta: 0
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    this.getVentaPorMarca();
+    Global.$on('getVentaPorMarca', function () {
+      _this.getVentaPorMarca();
+    });
+  },
+  methods: {
+    getVentaPorMarca: function getVentaPorMarca() {
+      var _this2 = this;
+
+      this.step = 'all_marcas';
+      this.$root.block_ui();
+      axios.post('reporte_ventas/getVentaPorMarca').then(function (response) {
+        _this2.venta = response.data;
+        _this2.total_venta = 0;
+
+        _this2.venta.forEach(function (row) {
+          _this2.total_venta += parseFloat(row.importe);
+        });
+      })["catch"](function (error) {
+        _this2.$root.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this2.$root.unblock_ui();
+      });
+    },
+    getVentaMarca: function getVentaMarca(id_marca, marca) {
+      this.step = 'single_marca';
+      Global.$emit('getVentaMarca', id_marca, marca);
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reporte_ventas/VentaMarca.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reporte_ventas/VentaMarca.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
 //
 //
 //
@@ -226,6 +292,73 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      pagination: {
+        'sortBy': 'importe',
+        'descending': true,
+        'rowsPerPage': -1
+      },
+      id_marca: '',
+      marca: '',
+      venta: [],
+      total_venta: 0
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    Global.$on('getVentaMarca', function (id_marca, marca) {
+      _this.getVentaMarca(id_marca, marca);
+    });
+  },
+  methods: {
+    getVentaMarca: function getVentaMarca(id_marca, marca) {
+      var _this2 = this;
+
+      this.id_marca = id_marca;
+      this.marca = marca;
+      this.$root.block_ui();
+      axios.post('reporte_ventas/getVentaMarca', {
+        'id_marca': this.id_marca
+      }).then(function (response) {
+        _this2.venta = response.data;
+        _this2.total_venta = 0;
+
+        _this2.venta.forEach(function (row) {
+          _this2.total_venta += parseFloat(row.importe);
+        });
+      })["catch"](function (error) {
+        _this2.$root.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this2.$root.unblock_ui();
+      });
+    },
+    getVentaMarcaDetalle: function getVentaMarcaDetalle(id_producto) {
+      Global.$emit('getVentaMarcaDetalle', this.id_marca, id_producto);
+    },
+    goback: function goback() {
+      Global.$emit('getVentaPorMarca');
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
 //
 //
 //
@@ -284,150 +417,40 @@ __webpack_require__.r(__webpack_exports__);
         'descending': true,
         'rowsPerPage': -1
       },
-      from_date: '',
-      from_date_dialog: false,
-      till_date: '',
-      till_date_dialog: false,
-      all_marcas: true,
-      single_marca: false,
-
-      /* venta de todas las marcas */
-      ventaCargoList: [],
-      venta: [],
-      total_venta: 0,
-
-      /* Venta por marca */
-      nombreMarca: '',
-      ventamarca: [],
-      total_ventamarca: 0,
-
-      /* Detalles de la venta */
       dialog: false,
-      ventamarca_detalle: [],
-      total_ventamarca_detalle: 0
+      venta: [],
+      total_venta: 0
     };
   },
   mounted: function mounted() {
     var _this = this;
 
-    this.getVentaCargoList();
-    Global.$on('getVentaCargoList', function () {
-      _this.getVentaCargoList();
+    Global.$on('getVentaMarcaDetalle', function (id_marca, id_producto) {
+      _this.getVentaMarcaDetalle(id_marca, id_producto);
     });
   },
   methods: {
-    getVentaCargoList: function getVentaCargoList() {
+    getVentaMarcaDetalle: function getVentaMarcaDetalle(id_marca, id_producto) {
       var _this2 = this;
 
       this.$root.block_ui();
-      axios.post('reporte_ventas/getVentaCargoList').then(function (response) {
-        _this2.ventaCargoList = response.data;
+      axios.post('reporte_ventas/getVentaMarcaDetalle', {
+        'id_marca': id_marca,
+        'id_producto': id_producto
+      }).then(function (response) {
+        _this2.venta = response.data;
+        _this2.total_venta = 0;
 
-        _this2.generateVenta();
+        _this2.venta.forEach(function (row) {
+          _this2.total_venta += parseFloat(row.importe);
+        });
+
+        _this2.dialog = true;
       })["catch"](function (error) {
         _this2.$root.show_message('error', 'Oops! Algo salió mal');
       }).then(function () {
         _this2.$root.unblock_ui();
       });
-    },
-
-    /* ====================================================================== *
-         VENTA DE TODAS LAS MARCAS
-    * ====================================================================== */
-    generateVenta: function generateVenta() {
-      var _this3 = this;
-
-      this.venta = [];
-      this.total_venta = 0;
-      this.ventaCargoList.forEach(function (row) {
-        var check = _this3.venta.filter(function (obj) {
-          return obj.id_marca + "" === row.producto.marca.id_marca + "";
-        })[0];
-
-        var importe = row.naturaleza == 'A' ? parseFloat(row.importe * -1) : parseFloat(row.importe);
-
-        if (check !== undefined) {
-          check.importe = check.importe + importe;
-          check.cantidad++;
-        } else {
-          _this3.venta.push({
-            id_marca: row.producto.marca.id_marca,
-            marca: row.producto.marca.marca,
-            importe: importe,
-            cantidad: 1
-          });
-        }
-
-        _this3.total_venta += importe;
-      });
-    },
-
-    /* ====================================================================== *
-      VENTA DE UNA MARCA
-    * ====================================================================== */
-    goback: function goback() {
-      this.ventamarca = [];
-      this.single_marca = false;
-      this.all_marcas = true;
-    },
-    generateVentaMarca: function generateVentaMarca(id_marca, marca) {
-      var _this4 = this;
-
-      this.nombreMarca = marca;
-      this.ventamarca = [];
-      this.total_ventamarca = 0;
-      this.ventaCargoList.forEach(function (row) {
-        if (row.producto.marca.id_marca == id_marca) {
-          var check = _this4.ventamarca.filter(function (obj) {
-            return obj.id_producto + "" === row.id_producto + "";
-          })[0];
-
-          var importe = row.naturaleza == 'A' ? parseFloat(row.importe * -1) : parseFloat(row.importe);
-
-          if (check !== undefined) {
-            check.importe = check.importe + importe;
-            check.cantidad++;
-          } else {
-            _this4.ventamarca.push({
-              id_marca: row.producto.marca.id_marca,
-              id_producto: row.id_producto,
-              producto: row.producto,
-              importe: importe,
-              cantidad: 1
-            });
-          }
-
-          _this4.total_ventamarca += importe;
-        }
-      });
-      this.single_marca = true;
-      this.all_marcas = false;
-    },
-
-    /* ====================================================================== *
-      DETALLE DE LA VENTA DE UNA MARCA
-    * ====================================================================== */
-    generateVentamarcaDetalle: function generateVentamarcaDetalle(id_marca, id_producto) {
-      var _this5 = this;
-
-      this.ventamarca_detalle = [];
-      this.total_ventamarca_detalle = 0;
-      this.ventaCargoList.forEach(function (row) {
-        if (row.producto.marca.id_marca == id_marca && row.id_producto == id_producto) {
-          var importe = row.naturaleza == 'A' ? parseFloat(row.importe * -1) : parseFloat(row.importe);
-
-          _this5.ventamarca_detalle.push({
-            id_producto: row.id_producto,
-            producto: row.producto,
-            importe: importe,
-            cbarra: row.cbarra,
-            fecha: row.venta.fecha
-          });
-
-          _this5.total_ventamarca_detalle += importe;
-        }
-      });
-      this.dialog = true;
     }
   }
 });
@@ -449,203 +472,262 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
+  return _c("div", [
+    _c(
+      "div",
+      {
+        directives: [
+          {
+            name: "show",
+            rawName: "v-show",
+            value: _vm.step == "all_marcas",
+            expression: "step == 'all_marcas'"
+          }
+        ]
+      },
+      [
+        _c("h1", [_vm._v("Reporte de Ventas")]),
+        _vm._v(" "),
+        _c("br"),
+        _vm._v(" "),
+        _c("v-data-table", {
+          staticClass: "elevation-1",
+          attrs: {
+            headers: [
+              { text: "Marca", value: "marca" },
+              { text: "Cantidad", value: "cantidad", align: "right" },
+              { text: "Importe", value: "importe", align: "right" }
+            ],
+            items: _vm.venta,
+            pagination: _vm.pagination,
+            "hide-actions": ""
+          },
+          on: {
+            "update:pagination": function($event) {
+              _vm.pagination = $event
+            }
+          },
+          scopedSlots: _vm._u([
+            {
+              key: "items",
+              fn: function(props) {
+                return [
+                  _c("td", [
+                    _c(
+                      "a",
+                      {
+                        on: {
+                          click: function($event) {
+                            return _vm.getVentaMarca(
+                              props.item.id_marca,
+                              props.item.marca
+                            )
+                          }
+                        }
+                      },
+                      [_vm._v(_vm._s(props.item.marca))]
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("td", { staticClass: "text-xs-right" }, [
+                    _vm._v(_vm._s(props.item.cantidad))
+                  ]),
+                  _vm._v(" "),
+                  _c("td", { staticClass: "text-xs-right" }, [
+                    _vm._v(
+                      "$" + _vm._s(_vm._f("number_format")(props.item.importe))
+                    )
+                  ])
+                ]
+              }
+            },
+            {
+              key: "footer",
+              fn: function() {
+                return [
+                  _c("td", { attrs: { colspan: "2" } }, [
+                    _c("strong", [_vm._v("TOTAL")])
+                  ]),
+                  _vm._v(" "),
+                  _c("td", { staticClass: "text-xs-right" }, [
+                    _vm._v(
+                      "$" + _vm._s(_vm._f("number_format")(_vm.total_venta))
+                    )
+                  ])
+                ]
+              },
+              proxy: true
+            }
+          ])
+        })
+      ],
+      1
+    ),
+    _vm._v(" "),
+    _c(
+      "div",
+      {
+        directives: [
+          {
+            name: "show",
+            rawName: "v-show",
+            value: _vm.step == "single_marca",
+            expression: "step == 'single_marca'"
+          }
+        ]
+      },
+      [_c("venta-marca")],
+      1
+    )
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reporte_ventas/VentaMarca.vue?vue&type=template&id=06b4b388&":
+/*!*****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reporte_ventas/VentaMarca.vue?vue&type=template&id=06b4b388& ***!
+  \*****************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
   return _c(
     "div",
     [
-      _c(
-        "div",
-        {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value: _vm.all_marcas,
-              expression: "all_marcas"
-            }
-          ]
-        },
-        [
-          _c("h1", [_vm._v("Reporte de Ventas")]),
-          _vm._v(" "),
-          _c("br"),
-          _vm._v(" "),
-          _c("v-data-table", {
-            staticClass: "elevation-1",
-            attrs: {
-              headers: [
-                { text: "Marca", value: "marca" },
-                { text: "Cantidad", value: "cantidad", align: "right" },
-                { text: "Importe", value: "importe", align: "right" }
-              ],
-              items: _vm.venta,
-              pagination: _vm.pagination,
-              "hide-actions": ""
-            },
-            on: {
-              "update:pagination": function($event) {
-                _vm.pagination = $event
-              }
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "items",
-                fn: function(props) {
-                  return [
-                    _c("td", [
-                      _c(
-                        "a",
-                        {
-                          on: {
-                            click: function($event) {
-                              return _vm.generateVentaMarca(
-                                props.item.id_marca,
-                                props.item.marca
-                              )
-                            }
-                          }
-                        },
-                        [_vm._v(_vm._s(props.item.marca))]
-                      )
-                    ]),
-                    _vm._v(" "),
-                    _c("td", { staticClass: "text-xs-right" }, [
-                      _vm._v(_vm._s(props.item.cantidad))
-                    ]),
-                    _vm._v(" "),
-                    _c("td", { staticClass: "text-xs-right" }, [
-                      _vm._v("$" + _vm._s(props.item.importe))
-                    ])
-                  ]
-                }
-              },
-              {
-                key: "footer",
-                fn: function() {
-                  return [
-                    _c("td", { attrs: { colspan: "2" } }, [
-                      _c("strong", [_vm._v("TOTAL")])
-                    ]),
-                    _vm._v(" "),
-                    _c("td", { staticClass: "text-xs-right" }, [
-                      _vm._v("$" + _vm._s(_vm.total_venta))
-                    ])
-                  ]
-                },
-                proxy: true
-              }
-            ])
-          })
-        ],
-        1
-      ),
+      _c("h1", [_vm._v(_vm._s(_vm.marca))]),
+      _vm._v(" "),
+      _c("br"),
       _vm._v(" "),
       _c(
-        "div",
+        "v-btn",
         {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value: _vm.single_marca,
-              expression: "single_marca"
+          staticClass: "ma-0 mb-2",
+          attrs: { color: "info" },
+          on: {
+            click: function($event) {
+              return _vm.goback()
             }
-          ]
+          }
         },
-        [
-          _c("h1", [_vm._v(_vm._s(_vm.nombreMarca))]),
-          _vm._v(" "),
-          _c("br"),
-          _vm._v(" "),
-          _c(
-            "v-btn",
-            {
-              staticClass: "ma-0 mb-2",
-              attrs: { color: "info" },
-              on: {
-                click: function($event) {
-                  return _vm.goback()
-                }
-              }
-            },
-            [_vm._v("Regresar")]
-          ),
-          _vm._v(" "),
-          _c("v-data-table", {
-            staticClass: "elevation-1",
-            attrs: {
-              headers: [
-                { text: "Producto", value: "producto" },
-                { text: "Cantidad", value: "cantidad", align: "right" },
-                { text: "Importe", value: "importe", align: "right" }
-              ],
-              items: _vm.ventamarca,
-              pagination: _vm.pagination,
-              "hide-actions": ""
-            },
-            on: {
-              "update:pagination": function($event) {
-                _vm.pagination = $event
-              }
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "items",
-                fn: function(props) {
-                  return [
-                    _c("td", [
-                      _c(
-                        "a",
-                        {
-                          on: {
-                            click: function($event) {
-                              return _vm.generateVentamarcaDetalle(
-                                props.item.id_marca,
-                                props.item.id_producto
-                              )
-                            }
-                          }
-                        },
-                        [
-                          _vm._v(
-                            "\n\t                \t" +
-                              _vm._s(props.item.producto.nombre) +
-                              "\n\t                "
+        [_vm._v("Regresar")]
+      ),
+      _vm._v(" "),
+      _c("v-data-table", {
+        staticClass: "elevation-1",
+        attrs: {
+          headers: [
+            { text: "Producto", value: "producto" },
+            { text: "Cantidad", value: "cantidad", align: "right" },
+            { text: "Importe", value: "importe", align: "right" }
+          ],
+          items: _vm.venta,
+          pagination: _vm.pagination,
+          "hide-actions": ""
+        },
+        on: {
+          "update:pagination": function($event) {
+            _vm.pagination = $event
+          }
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "items",
+            fn: function(props) {
+              return [
+                _c("td", [
+                  _c(
+                    "a",
+                    {
+                      on: {
+                        click: function($event) {
+                          return _vm.getVentaMarcaDetalle(
+                            props.item.id_producto
                           )
-                        ]
+                        }
+                      }
+                    },
+                    [
+                      _vm._v(
+                        "\n                \t" +
+                          _vm._s(props.item.nombre) +
+                          "\n                "
                       )
-                    ]),
-                    _vm._v(" "),
-                    _c("td", { staticClass: "text-xs-right" }, [
-                      _vm._v(_vm._s(props.item.cantidad))
-                    ]),
-                    _vm._v(" "),
-                    _c("td", { staticClass: "text-xs-right" }, [
-                      _vm._v("$" + _vm._s(props.item.importe))
-                    ])
-                  ]
-                }
-              },
-              {
-                key: "footer",
-                fn: function() {
-                  return [
-                    _c("td", { attrs: { colspan: "2" } }, [
-                      _c("strong", [_vm._v("TOTAL")])
-                    ]),
-                    _vm._v(" "),
-                    _c("td", { staticClass: "text-xs-right" }, [
-                      _vm._v("$" + _vm._s(_vm.total_ventamarca))
-                    ])
-                  ]
-                },
-                proxy: true
-              }
-            ])
-          })
-        ],
-        1
-      ),
+                    ]
+                  )
+                ]),
+                _vm._v(" "),
+                _c("td", { staticClass: "text-xs-right" }, [
+                  _vm._v(_vm._s(props.item.cantidad))
+                ]),
+                _vm._v(" "),
+                _c("td", { staticClass: "text-xs-right" }, [
+                  _vm._v(
+                    "$" + _vm._s(_vm._f("number_format")(props.item.importe))
+                  )
+                ])
+              ]
+            }
+          },
+          {
+            key: "footer",
+            fn: function() {
+              return [
+                _c("td", { attrs: { colspan: "2" } }, [
+                  _c("strong", [_vm._v("TOTAL")])
+                ]),
+                _vm._v(" "),
+                _c("td", { staticClass: "text-xs-right" }, [
+                  _vm._v("$" + _vm._s(_vm._f("number_format")(_vm.total_venta)))
+                ])
+              ]
+            },
+            proxy: true
+          }
+        ])
+      }),
       _vm._v(" "),
+      _c("venta-marca-detalle")
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=template&id=39aa304b&":
+/*!************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=template&id=39aa304b& ***!
+  \************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
       _c(
         "v-dialog",
         {
@@ -677,7 +759,7 @@ var render = function() {
                         { text: "Fecha", value: "fecha" },
                         { text: "Importe", value: "importe", align: "right" }
                       ],
-                      items: _vm.ventamarca_detalle,
+                      items: _vm.venta,
                       pagination: _vm.pagination,
                       "hide-actions": "",
                       flat: ""
@@ -707,7 +789,7 @@ var render = function() {
                             _vm._v(" "),
                             _c("td", [_vm._v(_vm._s(props.item.cbarra))]),
                             _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(props.item.fecha))]),
+                            _c("td", [_vm._v(_vm._s(props.item.venta.fecha))]),
                             _vm._v(" "),
                             _c("td", { staticClass: "text-xs-right" }, [
                               _vm._v("$" + _vm._s(props.item.importe))
@@ -724,7 +806,7 @@ var render = function() {
                             ]),
                             _vm._v(" "),
                             _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("$" + _vm._s(_vm.total_ventamarca_detalle))
+                              _vm._v("$" + _vm._s(_vm.total_venta))
                             ])
                           ]
                         },
@@ -962,6 +1044,144 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/reporte_ventas/VentaMarca.vue":
+/*!****************************************************!*\
+  !*** ./resources/js/reporte_ventas/VentaMarca.vue ***!
+  \****************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _VentaMarca_vue_vue_type_template_id_06b4b388___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./VentaMarca.vue?vue&type=template&id=06b4b388& */ "./resources/js/reporte_ventas/VentaMarca.vue?vue&type=template&id=06b4b388&");
+/* harmony import */ var _VentaMarca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./VentaMarca.vue?vue&type=script&lang=js& */ "./resources/js/reporte_ventas/VentaMarca.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _VentaMarca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _VentaMarca_vue_vue_type_template_id_06b4b388___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _VentaMarca_vue_vue_type_template_id_06b4b388___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/reporte_ventas/VentaMarca.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/reporte_ventas/VentaMarca.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************!*\
+  !*** ./resources/js/reporte_ventas/VentaMarca.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./VentaMarca.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reporte_ventas/VentaMarca.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/reporte_ventas/VentaMarca.vue?vue&type=template&id=06b4b388&":
+/*!***********************************************************************************!*\
+  !*** ./resources/js/reporte_ventas/VentaMarca.vue?vue&type=template&id=06b4b388& ***!
+  \***********************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarca_vue_vue_type_template_id_06b4b388___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./VentaMarca.vue?vue&type=template&id=06b4b388& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reporte_ventas/VentaMarca.vue?vue&type=template&id=06b4b388&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarca_vue_vue_type_template_id_06b4b388___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarca_vue_vue_type_template_id_06b4b388___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/reporte_ventas/VentaMarcaDetalle.vue":
+/*!***********************************************************!*\
+  !*** ./resources/js/reporte_ventas/VentaMarcaDetalle.vue ***!
+  \***********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _VentaMarcaDetalle_vue_vue_type_template_id_39aa304b___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./VentaMarcaDetalle.vue?vue&type=template&id=39aa304b& */ "./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=template&id=39aa304b&");
+/* harmony import */ var _VentaMarcaDetalle_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./VentaMarcaDetalle.vue?vue&type=script&lang=js& */ "./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _VentaMarcaDetalle_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _VentaMarcaDetalle_vue_vue_type_template_id_39aa304b___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _VentaMarcaDetalle_vue_vue_type_template_id_39aa304b___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/reporte_ventas/VentaMarcaDetalle.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=script&lang=js&":
+/*!************************************************************************************!*\
+  !*** ./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarcaDetalle_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./VentaMarcaDetalle.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarcaDetalle_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=template&id=39aa304b&":
+/*!******************************************************************************************!*\
+  !*** ./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=template&id=39aa304b& ***!
+  \******************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarcaDetalle_vue_vue_type_template_id_39aa304b___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./VentaMarcaDetalle.vue?vue&type=template&id=39aa304b& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/reporte_ventas/VentaMarcaDetalle.vue?vue&type=template&id=39aa304b&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarcaDetalle_vue_vue_type_template_id_39aa304b___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_VentaMarcaDetalle_vue_vue_type_template_id_39aa304b___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/reporte_ventas/reporte_ventas.js":
 /*!*******************************************************!*\
   !*** ./resources/js/reporte_ventas/reporte_ventas.js ***!
@@ -970,6 +1190,8 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 Vue.component('index', __webpack_require__(/*! ./Index.vue */ "./resources/js/reporte_ventas/Index.vue")["default"]);
+Vue.component('venta-marca', __webpack_require__(/*! ./VentaMarca.vue */ "./resources/js/reporte_ventas/VentaMarca.vue")["default"]);
+Vue.component('venta-marca-detalle', __webpack_require__(/*! ./VentaMarcaDetalle.vue */ "./resources/js/reporte_ventas/VentaMarcaDetalle.vue")["default"]);
 new Vue({
   el: '#app'
 });
