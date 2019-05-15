@@ -11,6 +11,7 @@ use App\VentaAbono;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
+use Carbon\Carbon;
 
 class VentasController extends Controller{
     
@@ -56,6 +57,7 @@ class VentasController extends Controller{
             $venta = Venta::create([
                 'id_user'   => Auth::id(),
                 'id_corte'  => $corte->id_corte,
+                'fecha'     => Carbon::now()
             ]);
 
             $venta->venta_cargo_list()->createMany(request('ventaCargoList'));

@@ -394,6 +394,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -506,7 +512,8 @@ __webpack_require__.r(__webpack_exports__);
           _this5.venta_detalle.push({
             producto: row.producto,
             cbarra: row.cbarra,
-            importe: importe
+            importe: importe,
+            fecha: row.venta.fecha
           });
 
           _this5.total_venta_detalle += importe;
@@ -1015,7 +1022,7 @@ var render = function() {
       _c(
         "v-dialog",
         {
-          attrs: { width: "740px" },
+          attrs: { width: "840px" },
           model: {
             value: _vm.dialog,
             callback: function($$v) {
@@ -1040,6 +1047,7 @@ var render = function() {
                       headers: [
                         { text: "Producto", value: "producto" },
                         { text: "Código de Barras", value: "cbarra" },
+                        { text: "Fecha", value: "fecha" },
                         { text: "Importe", value: "importe", align: "right" }
                       ],
                       items: _vm.venta_detalle,
@@ -1052,10 +1060,21 @@ var render = function() {
                         fn: function(props) {
                           return [
                             _c("td", [
-                              _vm._v(_vm._s(props.item.producto.nombre))
+                              _vm._v(
+                                "\n                            " +
+                                  _vm._s(props.item.producto.nombre) +
+                                  "\n                            "
+                              ),
+                              _c("br"),
+                              _vm._v(" "),
+                              _c("small", [
+                                _vm._v(_vm._s(props.item.producto.descripcion))
+                              ])
                             ]),
                             _vm._v(" "),
                             _c("td", [_vm._v(_vm._s(props.item.cbarra))]),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(props.item.fecha))]),
                             _vm._v(" "),
                             _c("td", { staticClass: "text-xs-right" }, [
                               _vm._v("$" + _vm._s(props.item.importe))
@@ -1067,7 +1086,7 @@ var render = function() {
                         key: "footer",
                         fn: function() {
                           return [
-                            _c("td", { attrs: { colspan: "2" } }, [
+                            _c("td", { attrs: { colspan: "3" } }, [
                               _c("strong", [_vm._v("TOTAL")])
                             ]),
                             _vm._v(" "),

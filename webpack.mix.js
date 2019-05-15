@@ -22,6 +22,7 @@ mix
 	.js('resources/js/cajas/cajas.js', 'public/js/')
 	.js('resources/js/corte/corte.js', 'public/js/')
 	.js('resources/js/ventas/ventas.js', 'public/js/')
+	.js('resources/js/reporte_ventas/reporte_ventas.js', 'public/js/')
 	
 	//.scripts('resources/js/app.js', 'public/js/app.js')
 	//.scripts('resources/js/views/login.js', 'public/js/login.js')

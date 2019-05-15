@@ -108,11 +108,11 @@
 
 <!--
 /* ====================================================================== *
-        VER DETALLES DE VENTA
+        VER DETALLES DE VENTA DE UNA MARCA
  * ====================================================================== */
 -->        
 
-    <v-dialog v-model="dialog" width="740px">
+    <v-dialog v-model="dialog" width="840px">
         <v-card>
             <v-card-title class="grey lighten-4 py-4 title">Detalles</v-card-title>
             
@@ -121,6 +121,7 @@
                      :headers="[
                         { text: 'Producto', value: 'producto' },
                         { text: 'Código de Barras', value: 'cbarra' },
+                        { text: 'Fecha', value: 'fecha' },
                         { text: 'Importe', value: 'importe', align: 'right' },
                     ]"
                     :items="venta_detalle" 
@@ -128,12 +129,17 @@
                     flat
                 >
                     <template v-slot:items="props">
-                        <td>{{ props.item.producto.nombre }}</td>
+                        <td>
+                            {{ props.item.producto.nombre }}
+                            <br>
+                            <small>{{ props.item.producto.descripcion }}</small>
+                        </td>
                         <td>{{ props.item.cbarra }}</td>
+                        <td>{{ props.item.fecha }}</td>
                         <td class="text-xs-right">${{ props.item.importe }}</td>
                     </template>
                     <template v-slot:footer>
-                        <td colspan="2">
+                        <td colspan="3">
                             <strong>TOTAL</strong>
                         </td>
                         <td class="text-xs-right">${{total_venta_detalle}}</td>
@@ -257,7 +263,8 @@
                         this.venta_detalle.push({
                             producto    : row.producto,
                             cbarra      : row.cbarra,
-                            importe     : importe
+                            importe     : importe,
+                            fecha       : row.venta.fecha
                         });
 
                         this.total_venta_detalle += importe;

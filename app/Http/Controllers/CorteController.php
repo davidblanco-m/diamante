@@ -32,6 +32,7 @@ class CorteController extends Controller{
                                         $q->where('id_corte', '=', $id_corte); 
                                     })
                                     ->with('producto.marca')
+                                    ->with('venta')
                                     ->get(),
             'ventaAbonoList'    => VentaAbono
                                     ::whereHas('venta', function($q) use($id_corte) { 

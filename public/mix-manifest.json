@@ -6,6 +6,7 @@
     "/js/login.js": "/js/login.js",
     "/js/marcas.js": "/js/marcas.js",
     "/js/productos.js": "/js/productos.js",
+    "/js/reporte_ventas.js": "/js/reporte_ventas.js",
     "/js/tiposproductos.js": "/js/tiposproductos.js",
     "/js/ventas.js": "/js/ventas.js",
     "/css/app.css": "/css/app.css"

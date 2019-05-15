@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Venta extends Model{
     protected $table 		= 'venta';
 	protected $primaryKey 	= 'id_venta';
-    protected $fillable 	= ['id_corte', 'id_user'];
+    protected $fillable 	= ['id_corte', 'id_user', 'fecha'];
 
     public function corte(){
         return $this->belongsTo('App\Corte', 'id_corte', 'id_corte');

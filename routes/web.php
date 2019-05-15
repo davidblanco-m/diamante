@@ -67,3 +67,7 @@ Route::get('ventas', 'VentasController@ventas')->name('ventas');
 Route::post('ventas/getCorte', 'VentasController@getCorte');
 Route::post('ventas/getProductoStock', 'VentasController@getProductoStock');
 Route::post('ventas/saveVenta', 'VentasController@saveVenta');
+
+/* REPORTE VENTAS */
+Route::get('reporte_ventas', 'ReporteVentasController@reporte_ventas')->name('reporte_ventas');
+Route::post('reporte_ventas/getVentaCargoList', 'ReporteVentasController@getVentaCargoList');
