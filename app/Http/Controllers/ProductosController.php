@@ -94,6 +94,56 @@ class ProductosController extends Controller{
             ->get();
     }
 
+    public function newProductoStockList(){
+        try{
+            DB::beginTransaction();
+
+            $cbarra_found = false;
+            foreach (request('productoStockList') as $row) {
+                $row['id_producto_stock'] = null;
+
+                $test = ProductoStock::where('id_producto', '!=', request('id_producto'))->where('cbarra', $row['cbarra'])->first();
+                if($test){ // check if cbarra already exists in another product
+                    $cbarra_found = $row['cbarra'];
+                    break;
+                }
+
+                ProductoStock::create($row);
+            }
+
+            if($cbarra_found){
+                DB::rollback();
+                return "El codigo de barra $cbarra_found ya lo tiene otro producto diferente";
+            }else{
+                DB::commit();
+            }
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
+        }
+    }
+
+    public function deleteProductoStockList(){
+        try{
+            DB::beginTransaction();
+
+            foreach (request('productoStockList') as $row) {
+
+                ProductoStock::
+                    where('id_producto', request('id_producto'))
+                    ->where('id_producto_stock', $row['id_producto_stock'])
+                    ->delete();
+
+            }
+
+            DB::commit();
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
+        }
+    }
+
+    /*
     public function saveProductoStockList(){
         try{
             DB::beginTransaction();
@@ -124,6 +174,7 @@ class ProductosController extends Controller{
             abort(500, $e->getMessage());
         }
     }
+    */
 
 /* ====================================================================== *
         IMAGE OF A PRODUCT

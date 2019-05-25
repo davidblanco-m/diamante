@@ -37,7 +37,7 @@
                         <v-flex xs12 sm6>
                             <v-select 
                                 v-model="producto.id_tipoproducto"
-                                :items="$root.tipoproductoList" 
+                                :items="tipoproductoList" 
                                 item-text="nombre" 
                                 item-value="id_tipoproducto" 
                                 label="Tipo de Producto"
@@ -66,6 +66,8 @@
 
 <script>
     export default {
+        props: ['marca', 'tipoproductoList'],
+
         data(){
             return {
             	dialog          : false,
@@ -89,7 +91,7 @@
         methods: {
 	        newProducto : function(){
 	            this.$refs.productoForm.resetValidation();
-	            this.producto  	= { status : true, id_marca: this.$root.currentMarca.id_marca };
+	            this.producto  	= { status : true, id_marca: this.marca.id_marca };
 	            this.dialog     = true;
 	            this.saveUrl   	= 'productos/insertProducto';
 

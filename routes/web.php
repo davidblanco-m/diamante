@@ -48,7 +48,8 @@ Route::post('productos/updateProducto', 'ProductosController@updateProducto');
 Route::post('productos/deleteProducto', 'ProductosController@deleteProducto');
 
 Route::post('productos/getProductoStockList', 'ProductosController@getProductoStockList');
-Route::post('productos/saveProductoStockList', 'ProductosController@saveProductoStockList');
+Route::post('productos/newProductoStockList', 'ProductosController@newProductoStockList');
+Route::post('productos/deleteProductoStockList', 'ProductosController@deleteProductoStockList');
 
 Route::post('productos/saveProductoImagen', 'ProductosController@saveProductoImagen');
 
@@ -69,6 +70,7 @@ Route::post('ventas/getProductoStock', 'VentasController@getProductoStock');
 Route::post('ventas/saveVenta', 'VentasController@saveVenta');
 
 /* REPORTE VENTAS */
+
 Route::get('reporte_ventas', 'ReporteVentasController@reporte_ventas')->name('reporte_ventas');
 Route::post('reporte_ventas/getVentaPorMarca', 'ReporteVentasController@getVentaPorMarca');
 Route::post('reporte_ventas/getVentaMarca', 'ReporteVentasController@getVentaMarca');

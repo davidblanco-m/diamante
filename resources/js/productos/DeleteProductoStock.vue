@@ -1,20 +1,18 @@
 <template>
 <div>
 
-	<v-dialog v-model="dialog" width="800px">
+	<v-dialog v-model="dialog" width="500px">
         <v-card>
-            <v-card-title class="grey lighten-4 py-4 title">Existencia</v-card-title>
+            <v-card-title class="grey lighten-4 py-4 title">Eliminar Existencia</v-card-title>
             
             <v-container>
                 <v-layout row wrap>
                     <v-flex xs12>
-                        <v-text-field ref="cbarra" v-model="cbarra" label="Código de Barra" @keyup.enter="addProductoStock()">
-                        </v-text-field>
-                    </v-flex>
-                    <v-flex xs12>
-                        <v-chip 
+                        <v-text-field v-model="motivo" label="Motivo" ref="motivo"></v-text-field>
+						
+						<v-chip 
                             close 
-                            @input="deleteProductoStock(row.id_producto_stock)" 
+                            @input="deleteCbarra(row.id_producto_stock)" 
                             v-for="row in productoStockList" 
                             v-bind:key="row.idProductoStock"
                         >
@@ -31,7 +29,7 @@
             <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn flat color="primary" @click="dialog = false;">Cancelar</v-btn>
-                <v-btn flat @click="saveProductoStockList()">Guardar</v-btn>
+                <v-btn flat @click="deleteProductoStockList()">Guardar</v-btn>
             </v-card-actions>
          </v-card>
     </v-dialog>  
@@ -44,23 +42,24 @@
         data(){
             return {
             	dialog     					: false,
+                motivo                      : '',
 		        current_id_product       	: '',
-		        currend_id_producto_stock  	: 1,
-		        cbarra           			: '',
 		        productoStockList       	: [],
+                productoStockList_todelete  : [],
             }
         },
 
         mounted() {
-            Global.$on('productoStock', (id_producto) => {
-            	this.productoStock(id_producto);
+            Global.$on('deleteProductoStock', (id_producto) => {
+            	this.deleteProductoStock(id_producto);
             });
         },
 
         methods: {
-	        productoStock : function(id_producto){
-	            this.current_id_product  = id_producto;
-	            this.cbarra      = '';
+	        deleteProductoStock : function(id_producto){
+	            this.current_id_product         = id_producto;
+                this.motivo                     = '';
+                this.productoStockList_todelete = [];
 
 	            this.$root.block_ui();
 	            axios.post('productos/getProductoStockList', {
@@ -69,7 +68,7 @@
 	                this.productoStockList 	= response.data;
 	                this.dialog        		= true;
 
-	                setTimeout(()=>{ $(this.$refs.cbarra.$el).find('input').focus(); }, 200)
+                    setTimeout(()=>{ $(this.$refs.motivo.$el).find('input').focus(); }, 200)
 	            }).catch(error => {
 	                this.$root.show_message('error', 'Oops! Algo salió mal');
 	            }).then(() => {
@@ -77,26 +76,22 @@
 	            });
 	        },
 
-	        addProductoStock : function(){
-	            this.productoStockList.push({ 
-	                id_producto_stock   : this.currend_id_producto_stock * -1, 
-	                id_producto         : this.current_id_product, 
-	                cbarra              : this.cbarra 
-	            });
+            deleteCbarra : function(id_producto_stock){
+                this.productoStockList_todelete.push({ id_producto_stock : id_producto_stock });
+                this.productoStockList = this.productoStockList.filter((obj) => { return obj.id_producto_stock+'' != id_producto_stock+''; });
+            },
 
-	            this.currend_id_producto_stock++;
-	            this.cbarra = '';
-	        },
+	        deleteProductoStockList : function(id_producto){
+                if(this.motivo == ''){
+                    alert('El motivo es obligatorio');
+                    return;
+                }
 
-	        deleteProductoStock : function(id_producto_stock){
-	            this.productoStockList = this.productoStockList.filter(obj => obj.id_producto_stock != id_producto_stock);
-	        },
-
-	        saveProductoStockList : function(id_producto){
 	            this.$root.block_ui();
-	            axios.post('productos/saveProductoStockList', {
+	            axios.post('productos/deleteProductoStockList', {
 	                'id_producto'       : this.current_id_product,
-	                'productoStockList' : this.productoStockList
+	                'productoStockList' : this.productoStockList_todelete,
+                    'motivo'            : this.motivo
 	            }).then(response => {
 	            	if(response.data == ''){ // no errors
 	                	this.dialog        = false;

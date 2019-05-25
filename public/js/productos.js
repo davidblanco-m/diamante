@@ -86,6 +86,336 @@
 /************************************************************************/
 /******/ ({
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/AddProductoStock.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/AddProductoStock.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      dialog: false,
+      current_id_product: '',
+      cbarra: '',
+      productoStockList: []
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    Global.$on('addProductoStock', function (id_producto) {
+      _this.addProductoStock(id_producto);
+    });
+  },
+  methods: {
+    addProductoStock: function addProductoStock(id_producto) {
+      var _this2 = this;
+
+      this.current_id_product = id_producto;
+      this.cbarra = '';
+      this.dialog = true;
+      this.productoStockList = [];
+      setTimeout(function () {
+        $(_this2.$refs.cbarra.$el).find('input').focus();
+      }, 200);
+    },
+    newCbarra: function newCbarra() {
+      this.productoStockList.push({
+        id_producto: this.current_id_product,
+        cbarra: this.cbarra
+      });
+      this.cbarra = '';
+    },
+    newProductoStockList: function newProductoStockList(id_producto) {
+      var _this3 = this;
+
+      if (this.productoStockList.length == 0) {
+        alert('Debes agregar algún producto');
+        return;
+      }
+
+      this.$root.block_ui();
+      axios.post('productos/newProductoStockList', {
+        'id_producto': this.current_id_product,
+        'productoStockList': this.productoStockList
+      }).then(function (response) {
+        if (response.data == '') {
+          // no errors
+          _this3.dialog = false;
+          Global.$emit('getProductoList');
+
+          _this3.$root.show_message('success', 'La existencia del producto fue guardada correctamente');
+        } else {
+          // errors found :(
+          _this3.$root.show_message('error', response.data);
+        }
+      })["catch"](function (error) {
+        _this3.$root.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this3.$root.unblock_ui();
+      });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/DeleteProductoStock.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/DeleteProductoStock.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      dialog: false,
+      motivo: '',
+      current_id_product: '',
+      productoStockList: [],
+      productoStockList_todelete: []
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    Global.$on('deleteProductoStock', function (id_producto) {
+      _this.deleteProductoStock(id_producto);
+    });
+  },
+  methods: {
+    deleteProductoStock: function deleteProductoStock(id_producto) {
+      var _this2 = this;
+
+      this.current_id_product = id_producto;
+      this.motivo = '';
+      this.productoStockList_todelete = [];
+      this.$root.block_ui();
+      axios.post('productos/getProductoStockList', {
+        id_producto: id_producto
+      }).then(function (response) {
+        _this2.productoStockList = response.data;
+        _this2.dialog = true;
+        setTimeout(function () {
+          $(_this2.$refs.motivo.$el).find('input').focus();
+        }, 200);
+      })["catch"](function (error) {
+        _this2.$root.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this2.$root.unblock_ui();
+      });
+    },
+    deleteCbarra: function deleteCbarra(id_producto_stock) {
+      this.productoStockList_todelete.push({
+        id_producto_stock: id_producto_stock
+      });
+      this.productoStockList = this.productoStockList.filter(function (obj) {
+        return obj.id_producto_stock + '' != id_producto_stock + '';
+      });
+    },
+    deleteProductoStockList: function deleteProductoStockList(id_producto) {
+      var _this3 = this;
+
+      if (this.motivo == '') {
+        alert('El motivo es obligatorio');
+        return;
+      }
+
+      this.$root.block_ui();
+      axios.post('productos/deleteProductoStockList', {
+        'id_producto': this.current_id_product,
+        'productoStockList': this.productoStockList_todelete,
+        'motivo': this.motivo
+      }).then(function (response) {
+        if (response.data == '') {
+          // no errors
+          _this3.dialog = false;
+          Global.$emit('getProductoList');
+
+          _this3.$root.show_message('success', 'La existencia del producto fue guardada correctamente');
+        } else {
+          // errors found :(
+          _this3.$root.show_message('error', response.data);
+        }
+      })["catch"](function (error) {
+        _this3.$root.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this3.$root.unblock_ui();
+      });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/GetProductoStock.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/GetProductoStock.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      pagination: {
+        //'sortBy'       : 'importe',
+        //'descending'   : true,
+        'rowsPerPage': -1
+      },
+      dialog: false,
+      current_id_product: '',
+      productoStockList: []
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    Global.$on('getProductoStock', function (id_producto) {
+      _this.getProductoStock(id_producto);
+    });
+  },
+  methods: {
+    getProductoStock: function getProductoStock(id_producto) {
+      var _this2 = this;
+
+      this.current_id_product = id_producto;
+      this.$root.block_ui();
+      axios.post('productos/getProductoStockList', {
+        id_producto: id_producto
+      }).then(function (response) {
+        _this2.productoStockList = response.data;
+        _this2.dialog = true;
+      })["catch"](function (error) {
+        _this2.$root.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this2.$root.unblock_ui();
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ImportProductoList.vue?vue&type=script&lang=js&":
 /*!****************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/ImportProductoList.vue?vue&type=script&lang=js& ***!
@@ -176,95 +506,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoImagen.vue?vue&type=script&lang=js&":
-/*!************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/ProductoImagen.vue?vue&type=script&lang=js& ***!
-  \************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-/* harmony default export */ __webpack_exports__["default"] = ({
-  data: function data() {
-    return {
-      dialog: false,
-      current_id_producto: ''
-    };
-  },
-  mounted: function mounted() {
-    var _this = this;
-
-    Global.$on('uploadProductoImagen', function (id_producto) {
-      _this.uploadProductoImagen(id_producto);
-    });
-  },
-  methods: {
-    uploadProductoImagen: function uploadProductoImagen(id_producto) {
-      this.current_id_producto = id_producto;
-      this.dialog = true;
-      /* Reset file input */
-
-      this.$refs.imagen.type = 'text';
-      this.$refs.imagen.type = 'file';
-    },
-    saveProductoImagen: function saveProductoImagen() {
-      var _this2 = this;
-
-      var formData = new FormData();
-      formData.append('id_producto', this.current_id_producto);
-      formData.append('imagen', this.$refs.imagen.files[0]);
-      this.$root.block_ui();
-      axios.post('productos/saveProductoImagen', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      }).then(function (response) {
-        _this2.dialog = false;
-        Global.$emit('getProductoList');
-
-        _this2.$root.show_message('success', 'La imagen del producto fue guardada correctamente');
-      })["catch"](function (error) {
-        _this2.$root.show_message('error', 'Oops! Algo salió mal');
-      }).then(function () {
-        _this2.$root.unblock_ui();
-      });
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoList.vue?vue&type=script&lang=js&":
-/*!**********************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/ProductoList.vue?vue&type=script&lang=js& ***!
-  \**********************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/Index.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/Index.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -376,9 +621,61 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
+      pagination: {
+        'sortBy': 'id_producto',
+        'descending': true,
+        'rowsPerPage': -1
+      },
+      currentMarca: '',
+      marcaList: [],
+      tipoproductoList: [],
       status: 1,
       search: '',
       productoList: []
@@ -387,45 +684,50 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     var _this = this;
 
+    this.getData();
     Global.$on('getProductoList', function () {
       _this.getProductoList();
     });
   },
   methods: {
-    uploadProductoImagen: function uploadProductoImagen(id_producto) {
-      Global.$emit('uploadProductoImagen', id_producto);
+    customSort: function customSort(items, index, isDesc) {
+      items.sort(function (a, b) {
+        if (index === 'id_producto') {
+          if (!isDesc) {
+            return parseInt(a[index]) < parseInt(b[index]) ? -1 : 1;
+          } else {
+            return parseInt(b[index]) < parseInt(a[index]) ? -1 : 1;
+          }
+        } else {
+          if (!isDesc) {
+            return a[index] < b[index] ? -1 : 1;
+          } else {
+            return b[index] < a[index] ? -1 : 1;
+          }
+        }
+      });
+      return items;
     },
-    productoStock: function productoStock(id_producto) {
-      Global.$emit('productoStock', id_producto);
-    },
-    editProducto: function editProducto(id_producto) {
-      Global.$emit('editProducto', id_producto);
-    },
-    deleteProducto: function deleteProducto(id_producto) {
+    getData: function getData() {
       var _this2 = this;
 
-      if (confirm("¿Estás seguro?")) {
-        this.$root.block_ui();
-        axios.post('productos/deleteProducto', {
-          id_producto: id_producto
-        }).then(function (response) {
-          _this2.getProductoList();
-
-          _this2.$root.show_message('success', 'El producto fue eliminado correctamente');
-        })["catch"](function (error) {
-          _this2.$root.show_message('error', 'Oops! Algo salió mal');
-        }).then(function () {
-          _this2.$root.unblock_ui();
-        });
-      }
+      this.block_ui();
+      axios.post('productos/getData').then(function (response) {
+        _this2.marcaList = response.data['marcaList'];
+        _this2.tipoproductoList = response.data['tipoproductoList'];
+      })["catch"](function (error) {
+        _this2.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this2.unblock_ui();
+      });
     },
     getProductoList: function getProductoList() {
       var _this3 = this;
 
-      if (this.$root.currentMarca != '' && this.$root.currentMarca != null) {
+      if (this.currentMarca != '' && this.currentMarca != null) {
         this.$root.block_ui();
         axios.post('productos/getProductoList', {
-          'id_marca': this.$root.currentMarca.id_marca,
+          'id_marca': this.currentMarca.id_marca,
           'status': this.status
         }).then(function (response) {
           _this3.productoList = response.data;
@@ -435,137 +737,36 @@ __webpack_require__.r(__webpack_exports__);
           _this3.$root.unblock_ui();
         });
       }
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoStock.vue?vue&type=script&lang=js&":
-/*!***********************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/ProductoStock.vue?vue&type=script&lang=js& ***!
-  \***********************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-/* harmony default export */ __webpack_exports__["default"] = ({
-  data: function data() {
-    return {
-      dialog: false,
-      current_id_product: '',
-      currend_id_producto_stock: 1,
-      cbarra: '',
-      productoStockList: []
-    };
-  },
-  mounted: function mounted() {
-    var _this = this;
-
-    Global.$on('productoStock', function (id_producto) {
-      _this.productoStock(id_producto);
-    });
-  },
-  methods: {
-    productoStock: function productoStock(id_producto) {
-      var _this2 = this;
-
-      this.current_id_product = id_producto;
-      this.cbarra = '';
-      this.$root.block_ui();
-      axios.post('productos/getProductoStockList', {
-        id_producto: id_producto
-      }).then(function (response) {
-        _this2.productoStockList = response.data;
-        _this2.dialog = true;
-        setTimeout(function () {
-          $(_this2.$refs.cbarra.$el).find('input').focus();
-        }, 200);
-      })["catch"](function (error) {
-        _this2.$root.show_message('error', 'Oops! Algo salió mal');
-      }).then(function () {
-        _this2.$root.unblock_ui();
-      });
     },
-    addProductoStock: function addProductoStock() {
-      this.productoStockList.push({
-        id_producto_stock: this.currend_id_producto_stock * -1,
-        id_producto: this.current_id_product,
-        cbarra: this.cbarra
-      });
-      this.currend_id_producto_stock++;
-      this.cbarra = '';
+    getProductoStock: function getProductoStock(id_producto) {
+      Global.$emit('getProductoStock', id_producto);
     },
-    deleteProductoStock: function deleteProductoStock(id_producto_stock) {
-      this.productoStockList = this.productoStockList.filter(function (obj) {
-        return obj.id_producto_stock != id_producto_stock;
-      });
+    addProductoStock: function addProductoStock(id_producto) {
+      Global.$emit('addProductoStock', id_producto);
     },
-    saveProductoStockList: function saveProductoStockList(id_producto) {
-      var _this3 = this;
+    deleteProductoStock: function deleteProductoStock(id_producto) {
+      Global.$emit('deleteProductoStock', id_producto);
+    },
+    editProducto: function editProducto(id_producto) {
+      Global.$emit('editProducto', id_producto);
+    },
+    deleteProducto: function deleteProducto(id_producto) {
+      var _this4 = this;
 
-      this.$root.block_ui();
-      axios.post('productos/saveProductoStockList', {
-        'id_producto': this.current_id_product,
-        'productoStockList': this.productoStockList
-      }).then(function (response) {
-        if (response.data == '') {
-          // no errors
-          _this3.dialog = false;
-          Global.$emit('getProductoList');
+      if (confirm("¿Estás seguro?")) {
+        this.$root.block_ui();
+        axios.post('productos/deleteProducto', {
+          id_producto: id_producto
+        }).then(function (response) {
+          _this4.getProductoList();
 
-          _this3.$root.show_message('success', 'La existencia del producto fue guardada correctamente');
-        } else {
-          // errors found :(
-          _this3.$root.show_message('error', response.data);
-        }
-      })["catch"](function (error) {
-        _this3.$root.show_message('error', 'Oops! Algo salió mal');
-      }).then(function () {
-        _this3.$root.unblock_ui();
-      });
+          _this4.$root.show_message('success', 'El producto fue eliminado correctamente');
+        })["catch"](function (error) {
+          _this4.$root.show_message('error', 'Oops! Algo salió mal');
+        }).then(function () {
+          _this4.$root.unblock_ui();
+        });
+      }
     }
   }
 });
@@ -648,6 +849,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['marca', 'tipoproductoList'],
   data: function data() {
     return {
       dialog: false,
@@ -680,7 +882,7 @@ __webpack_require__.r(__webpack_exports__);
       this.$refs.productoForm.resetValidation();
       this.producto = {
         status: true,
-        id_marca: this.$root.currentMarca.id_marca
+        id_marca: this.marca.id_marca
       };
       this.dialog = true;
       this.saveUrl = 'productos/insertProducto';
@@ -729,6 +931,457 @@ __webpack_require__.r(__webpack_exports__);
     }
   }
 });
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/AddProductoStock.vue?vue&type=template&id=0b41c68f&":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/AddProductoStock.vue?vue&type=template&id=0b41c68f& ***!
+  \******************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c(
+        "v-dialog",
+        {
+          attrs: { width: "500px" },
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c("v-card-title", { staticClass: "grey lighten-4 py-4 title" }, [
+                _vm._v("Agregar Existencia")
+              ]),
+              _vm._v(" "),
+              _c(
+                "v-container",
+                [
+                  _c(
+                    "v-layout",
+                    { attrs: { row: "", wrap: "" } },
+                    [
+                      _c(
+                        "v-flex",
+                        { attrs: { xs12: "" } },
+                        [
+                          _c("v-text-field", {
+                            ref: "cbarra",
+                            attrs: { label: "Código de Barra" },
+                            on: {
+                              keyup: function($event) {
+                                if (
+                                  !$event.type.indexOf("key") &&
+                                  _vm._k(
+                                    $event.keyCode,
+                                    "enter",
+                                    13,
+                                    $event.key,
+                                    "Enter"
+                                  )
+                                ) {
+                                  return null
+                                }
+                                return _vm.newCbarra()
+                              }
+                            },
+                            model: {
+                              value: _vm.cbarra,
+                              callback: function($$v) {
+                                _vm.cbarra = $$v
+                              },
+                              expression: "cbarra"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-flex",
+                        { attrs: { xs12: "" } },
+                        [
+                          _vm._l(_vm.productoStockList, function(row) {
+                            return _c(
+                              "v-chip",
+                              { key: row.id_producto_stock },
+                              [
+                                _vm._v(
+                                  "\n                            " +
+                                    _vm._s(row.cbarra) +
+                                    "\n                        "
+                                )
+                              ]
+                            )
+                          }),
+                          _vm._v(" "),
+                          _vm.productoStockList.length == 0
+                            ? _c(
+                                "v-alert",
+                                {
+                                  attrs: {
+                                    value: true,
+                                    color: "info",
+                                    icon: "info",
+                                    outline: ""
+                                  }
+                                },
+                                [
+                                  _vm._v(
+                                    "\n                            Escanea un código de barra\n                        "
+                                  )
+                                ]
+                              )
+                            : _vm._e()
+                        ],
+                        2
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { flat: "", color: "primary" },
+                      on: {
+                        click: function($event) {
+                          _vm.dialog = false
+                        }
+                      }
+                    },
+                    [_vm._v("Cancelar")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { flat: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.newProductoStockList()
+                        }
+                      }
+                    },
+                    [_vm._v("Guardar")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/DeleteProductoStock.vue?vue&type=template&id=c85ad0fe&":
+/*!*********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/DeleteProductoStock.vue?vue&type=template&id=c85ad0fe& ***!
+  \*********************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c(
+        "v-dialog",
+        {
+          attrs: { width: "500px" },
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c("v-card-title", { staticClass: "grey lighten-4 py-4 title" }, [
+                _vm._v("Eliminar Existencia")
+              ]),
+              _vm._v(" "),
+              _c(
+                "v-container",
+                [
+                  _c(
+                    "v-layout",
+                    { attrs: { row: "", wrap: "" } },
+                    [
+                      _c(
+                        "v-flex",
+                        { attrs: { xs12: "" } },
+                        [
+                          _c("v-text-field", {
+                            ref: "motivo",
+                            attrs: { label: "Motivo" },
+                            model: {
+                              value: _vm.motivo,
+                              callback: function($$v) {
+                                _vm.motivo = $$v
+                              },
+                              expression: "motivo"
+                            }
+                          }),
+                          _vm._v(" "),
+                          _vm._l(_vm.productoStockList, function(row) {
+                            return _c(
+                              "v-chip",
+                              {
+                                key: row.idProductoStock,
+                                attrs: { close: "" },
+                                on: {
+                                  input: function($event) {
+                                    return _vm.deleteCbarra(
+                                      row.id_producto_stock
+                                    )
+                                  }
+                                }
+                              },
+                              [
+                                _vm._v(
+                                  "\n                            " +
+                                    _vm._s(row.cbarra) +
+                                    "\n                        "
+                                )
+                              ]
+                            )
+                          }),
+                          _vm._v(" "),
+                          _vm.productoStockList.length == 0
+                            ? _c(
+                                "v-alert",
+                                {
+                                  attrs: {
+                                    value: true,
+                                    color: "info",
+                                    icon: "info",
+                                    outline: ""
+                                  }
+                                },
+                                [
+                                  _vm._v(
+                                    "\n                            No hay productos en existencia\n                        "
+                                  )
+                                ]
+                              )
+                            : _vm._e()
+                        ],
+                        2
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { flat: "", color: "primary" },
+                      on: {
+                        click: function($event) {
+                          _vm.dialog = false
+                        }
+                      }
+                    },
+                    [_vm._v("Cancelar")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { flat: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.deleteProductoStockList()
+                        }
+                      }
+                    },
+                    [_vm._v("Guardar")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/GetProductoStock.vue?vue&type=template&id=e0555f0c&":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/GetProductoStock.vue?vue&type=template&id=e0555f0c& ***!
+  \******************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c(
+        "v-dialog",
+        {
+          attrs: { width: "500px" },
+          model: {
+            value: _vm.dialog,
+            callback: function($$v) {
+              _vm.dialog = $$v
+            },
+            expression: "dialog"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c("v-card-title", { staticClass: "grey lighten-4 py-4 title" }, [
+                _vm._v("Existencia Actual")
+              ]),
+              _vm._v(" "),
+              _c(
+                "v-container",
+                [
+                  _c("v-data-table", {
+                    attrs: {
+                      headers: [
+                        { text: "Código de Barra", value: "cbarra" },
+                        { text: "Fecha", value: "fecha" }
+                      ],
+                      items: _vm.productoStockList,
+                      pagination: _vm.pagination,
+                      "hide-actions": "",
+                      flat: ""
+                    },
+                    on: {
+                      "update:pagination": function($event) {
+                        _vm.pagination = $event
+                      }
+                    },
+                    scopedSlots: _vm._u([
+                      {
+                        key: "items",
+                        fn: function(props) {
+                          return [
+                            _c("td", [_vm._v(_vm._s(props.item.cbarra))]),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(props.item.created_at))])
+                          ]
+                        }
+                      }
+                    ])
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { flat: "", color: "primary" },
+                      on: {
+                        click: function($event) {
+                          _vm.dialog = false
+                        }
+                      }
+                    },
+                    [_vm._v("Cerrar")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
 
 /***/ }),
 
@@ -868,10 +1521,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoImagen.vue?vue&type=template&id=abeddce6&":
-/*!****************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/ProductoImagen.vue?vue&type=template&id=abeddce6& ***!
-  \****************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/Index.vue?vue&type=template&id=6bf44fa8&":
+/*!*******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/Index.vue?vue&type=template&id=6bf44fa8& ***!
+  \*******************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -886,498 +1539,62 @@ var render = function() {
   return _c(
     "div",
     [
+      _c("h1", [_vm._v("Productos")]),
+      _vm._v(" "),
+      _c("br"),
+      _vm._v(" "),
       _c(
-        "v-dialog",
-        {
-          attrs: { width: "500px" },
-          model: {
-            value: _vm.dialog,
-            callback: function($$v) {
-              _vm.dialog = $$v
-            },
-            expression: "dialog"
-          }
-        },
+        "v-layout",
+        { attrs: { row: "", wrap: "" } },
         [
           _c(
-            "v-card",
+            "v-flex",
+            { attrs: { xs12: "", sm12: "" } },
             [
-              _c("v-card-title", { staticClass: "grey lighten-4 py-4 title" }, [
-                _vm._v("Subir Imagen")
-              ]),
-              _vm._v(" "),
-              _c(
-                "v-container",
-                [
-                  _c(
-                    "v-layout",
-                    { attrs: { row: "", wrap: "" } },
-                    [
-                      _c("v-flex", { attrs: { xs12: "" } }, [
-                        _c("input", {
-                          ref: "imagen",
-                          attrs: { type: "file", accept: "image/*" }
-                        })
-                      ])
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-card-actions",
-                [
-                  _c("v-spacer"),
-                  _vm._v(" "),
-                  _c(
-                    "v-btn",
-                    {
-                      attrs: { flat: "", color: "primary" },
-                      on: {
-                        click: function($event) {
-                          _vm.dialog = false
-                        }
-                      }
-                    },
-                    [_vm._v("Cancelar")]
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-btn",
-                    {
-                      attrs: { flat: "" },
-                      on: {
-                        click: function($event) {
-                          return _vm.saveProductoImagen()
-                        }
-                      }
-                    },
-                    [_vm._v("Guardar")]
-                  )
-                ],
-                1
-              )
+              _c("v-combobox", {
+                attrs: {
+                  items: _vm.marcaList,
+                  "item-text": "marca",
+                  label: "Marca",
+                  "prepend-icon": "loyalty"
+                },
+                on: {
+                  change: function($event) {
+                    return _vm.getProductoList()
+                  }
+                },
+                model: {
+                  value: _vm.currentMarca,
+                  callback: function($$v) {
+                    _vm.currentMarca = $$v
+                  },
+                  expression: "currentMarca"
+                }
+              })
             ],
             1
           )
         ],
         1
-      )
-    ],
-    1
-  )
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoList.vue?vue&type=template&id=a6506a90&":
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/ProductoList.vue?vue&type=template&id=a6506a90& ***!
-  \**************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c(
-    "div",
-    [
-      _c(
-        "v-card",
-        [
-          _c(
-            "v-card-title",
-            { staticClass: "pa-0" },
-            [
-              _c(
-                "v-layout",
-                { attrs: { row: "", wrap: "" } },
-                [
-                  _c(
-                    "v-flex",
-                    { staticClass: "pa-2", attrs: { xs12: "", sm8: "" } },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          "append-icon": "search",
-                          label: "Buscar",
-                          "single-line": "",
-                          "hide-details": "",
-                          box: ""
-                        },
-                        model: {
-                          value: _vm.search,
-                          callback: function($$v) {
-                            _vm.search = $$v
-                          },
-                          expression: "search"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-flex",
-                    { staticClass: "pa-2", attrs: { xs12: "", sm4: "" } },
-                    [
-                      _c("v-select", {
-                        attrs: {
-                          "hide-details": "",
-                          items: [
-                            { value: 1, text: "Activo" },
-                            { value: 0, text: "Inactivo" }
-                          ],
-                          "item-text": "text",
-                          "item-value": "value",
-                          label: "Status",
-                          box: ""
-                        },
-                        on: {
-                          change: function($event) {
-                            return _vm.getProductoList()
-                          }
-                        },
-                        model: {
-                          value: _vm.status,
-                          callback: function($$v) {
-                            _vm.status = $$v
-                          },
-                          expression: "status"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("v-data-table", {
-            attrs: {
-              headers: [
-                { text: "Imagen", value: "imagen", sortable: false },
-                { text: "Nombre", value: "nombre" },
-                { text: "Descripción", value: "descripcion" },
-                { text: "Precio", value: "precio" },
-                { text: "Tipo de Producto", value: "tipoproducto" },
-                { text: "Existencia", value: "existencia", align: "center" },
-                {
-                  text: "Acciones",
-                  value: "acciones",
-                  align: "center",
-                  sortable: false
-                }
-              ],
-              items: _vm.productoList,
-              search: _vm.search,
-              "rows-per-page-items": [50, 80, 100]
+      ),
+      _vm._v(" "),
+      _vm.currentMarca == "" || _vm.currentMarca == null
+        ? _c(
+            "v-alert",
+            {
+              attrs: { value: true, color: "info", icon: "info", outline: "" }
             },
-            scopedSlots: _vm._u([
-              {
-                key: "items",
-                fn: function(props) {
-                  return [
-                    _c("td", [
-                      props.item.imagen_url != "" &&
-                      props.item.imagen_url != null
-                        ? _c("img", {
-                            staticClass: "grey lighten-2",
-                            staticStyle: { display: "block" },
-                            attrs: {
-                              height: "40px",
-                              src: "img/productos/" + props.item.imagen_url
-                            }
-                          })
-                        : _vm._e()
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(props.item.nombre))]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(props.item.descripcion))]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(props.item.precio))]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(props.item.tipoproducto.nombre))]),
-                    _vm._v(" "),
-                    _c("td", { staticClass: "text-xs-center" }, [
-                      _vm._v(_vm._s(props.item.producto_stock_list.length))
-                    ]),
-                    _vm._v(" "),
-                    _c(
-                      "td",
-                      { staticClass: "justify-center layout" },
-                      [
-                        _c(
-                          "v-tooltip",
-                          {
-                            attrs: { top: "" },
-                            scopedSlots: _vm._u(
-                              [
-                                {
-                                  key: "activator",
-                                  fn: function(ref) {
-                                    var on = ref.on
-                                    return [
-                                      _c(
-                                        "v-btn",
-                                        _vm._g(
-                                          {
-                                            staticClass: "mr-0 ml-0",
-                                            attrs: { icon: "" },
-                                            on: {
-                                              click: function($event) {
-                                                return _vm.uploadProductoImagen(
-                                                  props.item.id_producto
-                                                )
-                                              }
-                                            }
-                                          },
-                                          on
-                                        ),
-                                        [
-                                          _c(
-                                            "v-icon",
-                                            { attrs: { small: "" } },
-                                            [_vm._v("add_photo_alternate")]
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ]
-                                  }
-                                }
-                              ],
-                              null,
-                              true
-                            )
-                          },
-                          [_vm._v(" "), _c("span", [_vm._v("Subir imagen")])]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "v-tooltip",
-                          {
-                            attrs: { top: "" },
-                            scopedSlots: _vm._u(
-                              [
-                                {
-                                  key: "activator",
-                                  fn: function(ref) {
-                                    var on = ref.on
-                                    return [
-                                      _c(
-                                        "v-btn",
-                                        _vm._g(
-                                          {
-                                            staticClass: "mr-0 ml-0",
-                                            attrs: { icon: "" },
-                                            on: {
-                                              click: function($event) {
-                                                return _vm.productoStock(
-                                                  props.item.id_producto
-                                                )
-                                              }
-                                            }
-                                          },
-                                          on
-                                        ),
-                                        [
-                                          _c(
-                                            "v-icon",
-                                            { attrs: { small: "" } },
-                                            [_vm._v("list_alt")]
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ]
-                                  }
-                                }
-                              ],
-                              null,
-                              true
-                            )
-                          },
-                          [
-                            _vm._v(" "),
-                            _c("span", [_vm._v("Ajustar existencia")])
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "v-tooltip",
-                          {
-                            attrs: { top: "" },
-                            scopedSlots: _vm._u(
-                              [
-                                {
-                                  key: "activator",
-                                  fn: function(ref) {
-                                    var on = ref.on
-                                    return [
-                                      _c(
-                                        "v-btn",
-                                        _vm._g(
-                                          {
-                                            staticClass: "mr-0 ml-0",
-                                            attrs: { icon: "" },
-                                            on: {
-                                              click: function($event) {
-                                                return _vm.editProducto(
-                                                  props.item.id_producto
-                                                )
-                                              }
-                                            }
-                                          },
-                                          on
-                                        ),
-                                        [
-                                          _c(
-                                            "v-icon",
-                                            { attrs: { small: "" } },
-                                            [_vm._v("edit")]
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ]
-                                  }
-                                }
-                              ],
-                              null,
-                              true
-                            )
-                          },
-                          [_vm._v(" "), _c("span", [_vm._v("Editar producto")])]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "v-tooltip",
-                          {
-                            attrs: { top: "" },
-                            scopedSlots: _vm._u(
-                              [
-                                {
-                                  key: "activator",
-                                  fn: function(ref) {
-                                    var on = ref.on
-                                    return [
-                                      _c(
-                                        "v-btn",
-                                        _vm._g(
-                                          {
-                                            staticClass: "mr-0 ml-0",
-                                            attrs: { icon: "" },
-                                            on: {
-                                              click: function($event) {
-                                                return _vm.deleteProducto(
-                                                  props.item.id_producto
-                                                )
-                                              }
-                                            }
-                                          },
-                                          on
-                                        ),
-                                        [
-                                          _c(
-                                            "v-icon",
-                                            { attrs: { small: "" } },
-                                            [_vm._v("delete")]
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ]
-                                  }
-                                }
-                              ],
-                              null,
-                              true
-                            )
-                          },
-                          [
-                            _vm._v(" "),
-                            _c("span", [_vm._v("Eliminar producto")])
-                          ]
-                        )
-                      ],
-                      1
-                    )
-                  ]
-                }
-              }
-            ])
-          })
-        ],
-        1
-      )
-    ],
-    1
-  )
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoStock.vue?vue&type=template&id=f565cf28&":
-/*!***************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/productos/ProductoStock.vue?vue&type=template&id=f565cf28& ***!
-  \***************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c(
-    "div",
-    [
-      _c(
-        "v-dialog",
-        {
-          attrs: { width: "800px" },
-          model: {
-            value: _vm.dialog,
-            callback: function($$v) {
-              _vm.dialog = $$v
-            },
-            expression: "dialog"
-          }
-        },
-        [
-          _c(
+            [_vm._v("\n        Selecciona una marca\n    ")]
+          )
+        : _vm._e(),
+      _vm._v(" "),
+      _vm.currentMarca != "" && _vm.currentMarca != null
+        ? _c(
             "v-card",
             [
-              _c("v-card-title", { staticClass: "grey lighten-4 py-4 title" }, [
-                _vm._v("Existencia")
-              ]),
-              _vm._v(" "),
               _c(
-                "v-container",
+                "v-card-title",
+                { staticClass: "pa-0" },
                 [
                   _c(
                     "v-layout",
@@ -1385,34 +1602,22 @@ var render = function() {
                     [
                       _c(
                         "v-flex",
-                        { attrs: { xs12: "" } },
+                        { staticClass: "pa-2", attrs: { xs12: "", sm8: "" } },
                         [
                           _c("v-text-field", {
-                            ref: "cbarra",
-                            attrs: { label: "Código de Barra" },
-                            on: {
-                              keyup: function($event) {
-                                if (
-                                  !$event.type.indexOf("key") &&
-                                  _vm._k(
-                                    $event.keyCode,
-                                    "enter",
-                                    13,
-                                    $event.key,
-                                    "Enter"
-                                  )
-                                ) {
-                                  return null
-                                }
-                                return _vm.addProductoStock()
-                              }
+                            attrs: {
+                              "append-icon": "search",
+                              label: "Buscar",
+                              "single-line": "",
+                              "hide-details": "",
+                              box: ""
                             },
                             model: {
-                              value: _vm.cbarra,
+                              value: _vm.search,
                               callback: function($$v) {
-                                _vm.cbarra = $$v
+                                _vm.search = $$v
                               },
-                              expression: "cbarra"
+                              expression: "search"
                             }
                           })
                         ],
@@ -1421,52 +1626,35 @@ var render = function() {
                       _vm._v(" "),
                       _c(
                         "v-flex",
-                        { attrs: { xs12: "" } },
+                        { staticClass: "pa-2", attrs: { xs12: "", sm4: "" } },
                         [
-                          _vm._l(_vm.productoStockList, function(row) {
-                            return _c(
-                              "v-chip",
-                              {
-                                key: row.idProductoStock,
-                                attrs: { close: "" },
-                                on: {
-                                  input: function($event) {
-                                    return _vm.deleteProductoStock(
-                                      row.id_producto_stock
-                                    )
-                                  }
-                                }
+                          _c("v-select", {
+                            attrs: {
+                              "hide-details": "",
+                              items: [
+                                { value: 1, text: "Activo" },
+                                { value: 0, text: "Inactivo" }
+                              ],
+                              "item-text": "text",
+                              "item-value": "value",
+                              label: "Status",
+                              box: ""
+                            },
+                            on: {
+                              change: function($event) {
+                                return _vm.getProductoList()
+                              }
+                            },
+                            model: {
+                              value: _vm.status,
+                              callback: function($$v) {
+                                _vm.status = $$v
                               },
-                              [
-                                _vm._v(
-                                  "\n                            " +
-                                    _vm._s(row.cbarra) +
-                                    "\n                        "
-                                )
-                              ]
-                            )
-                          }),
-                          _vm._v(" "),
-                          _vm.productoStockList.length == 0
-                            ? _c(
-                                "v-alert",
-                                {
-                                  attrs: {
-                                    value: true,
-                                    color: "info",
-                                    icon: "info",
-                                    outline: ""
-                                  }
-                                },
-                                [
-                                  _vm._v(
-                                    "\n                            No hay productos en existencia\n                        "
-                                  )
-                                ]
-                              )
-                            : _vm._e()
+                              expression: "status"
+                            }
+                          })
                         ],
-                        2
+                        1
                       )
                     ],
                     1
@@ -1475,45 +1663,364 @@ var render = function() {
                 1
               ),
               _vm._v(" "),
-              _c(
-                "v-card-actions",
-                [
-                  _c("v-spacer"),
-                  _vm._v(" "),
-                  _c(
-                    "v-btn",
+              _c("v-data-table", {
+                attrs: {
+                  headers: [
+                    { text: "ID", value: "id_producto" },
+                    { text: "Nombre", value: "nombre" },
+                    { text: "Descripción", value: "descripcion" },
+                    { text: "Precio", value: "precio" },
+                    { text: "Tipo de Producto", value: "tipoproducto" },
                     {
-                      attrs: { flat: "", color: "primary" },
-                      on: {
-                        click: function($event) {
-                          _vm.dialog = false
-                        }
-                      }
+                      text: "Existencia",
+                      value: "existencia",
+                      align: "center"
                     },
-                    [_vm._v("Cancelar")]
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-btn",
                     {
-                      attrs: { flat: "" },
-                      on: {
-                        click: function($event) {
-                          return _vm.saveProductoStockList()
-                        }
+                      text: "Acciones",
+                      value: "acciones",
+                      align: "center",
+                      sortable: false
+                    }
+                  ],
+                  items: _vm.productoList,
+                  search: _vm.search,
+                  "rows-per-page-items": [50, 80, 100],
+                  pagination: _vm.pagination,
+                  "custom-sort": _vm.customSort,
+                  "hide-actions": ""
+                },
+                on: {
+                  "update:pagination": function($event) {
+                    _vm.pagination = $event
+                  }
+                },
+                scopedSlots: _vm._u(
+                  [
+                    {
+                      key: "items",
+                      fn: function(props) {
+                        return [
+                          _c("td", [_vm._v(_vm._s(props.item.id_producto))]),
+                          _vm._v(" "),
+                          _c("td", [_vm._v(_vm._s(props.item.nombre))]),
+                          _vm._v(" "),
+                          _c("td", [_vm._v(_vm._s(props.item.descripcion))]),
+                          _vm._v(" "),
+                          _c("td", [_vm._v(_vm._s(props.item.precio))]),
+                          _vm._v(" "),
+                          _c("td", [
+                            _vm._v(_vm._s(props.item.tipoproducto.nombre))
+                          ]),
+                          _vm._v(" "),
+                          _c("td", { staticClass: "text-xs-center" }, [
+                            _vm._v(
+                              _vm._s(props.item.producto_stock_list.length)
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c(
+                            "td",
+                            { staticClass: "justify-center layout" },
+                            [
+                              _c(
+                                "v-tooltip",
+                                {
+                                  attrs: { top: "" },
+                                  scopedSlots: _vm._u(
+                                    [
+                                      {
+                                        key: "activator",
+                                        fn: function(ref) {
+                                          var on = ref.on
+                                          return [
+                                            _c(
+                                              "v-btn",
+                                              _vm._g(
+                                                {
+                                                  staticClass: "mr-0 ml-0",
+                                                  attrs: { icon: "" },
+                                                  on: {
+                                                    click: function($event) {
+                                                      return _vm.getProductoStock(
+                                                        props.item.id_producto
+                                                      )
+                                                    }
+                                                  }
+                                                },
+                                                on
+                                              ),
+                                              [
+                                                _c(
+                                                  "v-icon",
+                                                  { attrs: { small: "" } },
+                                                  [_vm._v("list_alt")]
+                                                )
+                                              ],
+                                              1
+                                            )
+                                          ]
+                                        }
+                                      }
+                                    ],
+                                    null,
+                                    true
+                                  )
+                                },
+                                [
+                                  _vm._v(" "),
+                                  _c("span", [_vm._v("Ver existencia")])
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-tooltip",
+                                {
+                                  attrs: { top: "" },
+                                  scopedSlots: _vm._u(
+                                    [
+                                      {
+                                        key: "activator",
+                                        fn: function(ref) {
+                                          var on = ref.on
+                                          return [
+                                            _c(
+                                              "v-btn",
+                                              _vm._g(
+                                                {
+                                                  staticClass: "mr-0 ml-0",
+                                                  attrs: { icon: "" },
+                                                  on: {
+                                                    click: function($event) {
+                                                      return _vm.addProductoStock(
+                                                        props.item.id_producto
+                                                      )
+                                                    }
+                                                  }
+                                                },
+                                                on
+                                              ),
+                                              [
+                                                _c(
+                                                  "v-icon",
+                                                  { attrs: { small: "" } },
+                                                  [_vm._v("cloud_upload")]
+                                                )
+                                              ],
+                                              1
+                                            )
+                                          ]
+                                        }
+                                      }
+                                    ],
+                                    null,
+                                    true
+                                  )
+                                },
+                                [
+                                  _vm._v(" "),
+                                  _c("span", [_vm._v("Agregar existencia")])
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-tooltip",
+                                {
+                                  attrs: { top: "" },
+                                  scopedSlots: _vm._u(
+                                    [
+                                      {
+                                        key: "activator",
+                                        fn: function(ref) {
+                                          var on = ref.on
+                                          return [
+                                            _c(
+                                              "v-btn",
+                                              _vm._g(
+                                                {
+                                                  staticClass: "mr-0 ml-0",
+                                                  attrs: { icon: "" },
+                                                  on: {
+                                                    click: function($event) {
+                                                      return _vm.deleteProductoStock(
+                                                        props.item.id_producto
+                                                      )
+                                                    }
+                                                  }
+                                                },
+                                                on
+                                              ),
+                                              [
+                                                _c(
+                                                  "v-icon",
+                                                  { attrs: { small: "" } },
+                                                  [_vm._v("cloud_download")]
+                                                )
+                                              ],
+                                              1
+                                            )
+                                          ]
+                                        }
+                                      }
+                                    ],
+                                    null,
+                                    true
+                                  )
+                                },
+                                [
+                                  _vm._v(" "),
+                                  _c("span", [_vm._v("Eliminar existencia")])
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-tooltip",
+                                {
+                                  attrs: { top: "" },
+                                  scopedSlots: _vm._u(
+                                    [
+                                      {
+                                        key: "activator",
+                                        fn: function(ref) {
+                                          var on = ref.on
+                                          return [
+                                            _c(
+                                              "v-btn",
+                                              _vm._g(
+                                                {
+                                                  staticClass: "mr-0 ml-0",
+                                                  attrs: { icon: "" },
+                                                  on: {
+                                                    click: function($event) {
+                                                      return _vm.editProducto(
+                                                        props.item.id_producto
+                                                      )
+                                                    }
+                                                  }
+                                                },
+                                                on
+                                              ),
+                                              [
+                                                _c(
+                                                  "v-icon",
+                                                  { attrs: { small: "" } },
+                                                  [_vm._v("edit")]
+                                                )
+                                              ],
+                                              1
+                                            )
+                                          ]
+                                        }
+                                      }
+                                    ],
+                                    null,
+                                    true
+                                  )
+                                },
+                                [
+                                  _vm._v(" "),
+                                  _c("span", [_vm._v("Editar producto")])
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-tooltip",
+                                {
+                                  attrs: { top: "" },
+                                  scopedSlots: _vm._u(
+                                    [
+                                      {
+                                        key: "activator",
+                                        fn: function(ref) {
+                                          var on = ref.on
+                                          return [
+                                            _c(
+                                              "v-btn",
+                                              _vm._g(
+                                                {
+                                                  staticClass: "mr-0 ml-0",
+                                                  attrs: { icon: "" },
+                                                  on: {
+                                                    click: function($event) {
+                                                      return _vm.deleteProducto(
+                                                        props.item.id_producto
+                                                      )
+                                                    }
+                                                  }
+                                                },
+                                                on
+                                              ),
+                                              [
+                                                _c(
+                                                  "v-icon",
+                                                  { attrs: { small: "" } },
+                                                  [_vm._v("delete")]
+                                                )
+                                              ],
+                                              1
+                                            )
+                                          ]
+                                        }
+                                      }
+                                    ],
+                                    null,
+                                    true
+                                  )
+                                },
+                                [
+                                  _vm._v(" "),
+                                  _c("span", [_vm._v("Eliminar producto")])
+                                ]
+                              )
+                            ],
+                            1
+                          )
+                        ]
                       }
-                    },
-                    [_vm._v("Guardar")]
-                  )
-                ],
-                1
-              )
+                    }
+                  ],
+                  null,
+                  false,
+                  176765078
+                )
+              })
             ],
             1
           )
+        : _vm._e(),
+      _vm._v(" "),
+      _c("save-producto", {
+        directives: [
+          {
+            name: "show",
+            rawName: "v-show",
+            value: _vm.currentMarca != "" && _vm.currentMarca != null,
+            expression: "currentMarca!='' && currentMarca!=null"
+          }
         ],
-        1
-      )
+        attrs: {
+          marca: _vm.currentMarca,
+          tipoproductoList: _vm.tipoproductoList
+        }
+      }),
+      _vm._v(" "),
+      _c("import-producto-list", {
+        directives: [
+          {
+            name: "show",
+            rawName: "v-show",
+            value: _vm.currentMarca != "" && _vm.currentMarca != null,
+            expression: "currentMarca!='' && currentMarca!=null"
+          }
+        ],
+        attrs: { marca: _vm.currentMarca }
+      }),
+      _vm._v(" "),
+      _c("get-producto-stock"),
+      _vm._v(" "),
+      _c("add-producto-stock"),
+      _vm._v(" "),
+      _c("delete-producto-stock")
     ],
     1
   )
@@ -1656,7 +2163,7 @@ var render = function() {
                             [
                               _c("v-select", {
                                 attrs: {
-                                  items: _vm.$root.tipoproductoList,
+                                  items: _vm.tipoproductoList,
                                   "item-text": "nombre",
                                   "item-value": "id_tipoproducto",
                                   label: "Tipo de Producto",
@@ -1862,6 +2369,213 @@ function normalizeComponent (
 
 /***/ }),
 
+/***/ "./resources/js/productos/AddProductoStock.vue":
+/*!*****************************************************!*\
+  !*** ./resources/js/productos/AddProductoStock.vue ***!
+  \*****************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _AddProductoStock_vue_vue_type_template_id_0b41c68f___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AddProductoStock.vue?vue&type=template&id=0b41c68f& */ "./resources/js/productos/AddProductoStock.vue?vue&type=template&id=0b41c68f&");
+/* harmony import */ var _AddProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AddProductoStock.vue?vue&type=script&lang=js& */ "./resources/js/productos/AddProductoStock.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _AddProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _AddProductoStock_vue_vue_type_template_id_0b41c68f___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _AddProductoStock_vue_vue_type_template_id_0b41c68f___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/productos/AddProductoStock.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/productos/AddProductoStock.vue?vue&type=script&lang=js&":
+/*!******************************************************************************!*\
+  !*** ./resources/js/productos/AddProductoStock.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AddProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./AddProductoStock.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/AddProductoStock.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AddProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/productos/AddProductoStock.vue?vue&type=template&id=0b41c68f&":
+/*!************************************************************************************!*\
+  !*** ./resources/js/productos/AddProductoStock.vue?vue&type=template&id=0b41c68f& ***!
+  \************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AddProductoStock_vue_vue_type_template_id_0b41c68f___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./AddProductoStock.vue?vue&type=template&id=0b41c68f& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/AddProductoStock.vue?vue&type=template&id=0b41c68f&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AddProductoStock_vue_vue_type_template_id_0b41c68f___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AddProductoStock_vue_vue_type_template_id_0b41c68f___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/productos/DeleteProductoStock.vue":
+/*!********************************************************!*\
+  !*** ./resources/js/productos/DeleteProductoStock.vue ***!
+  \********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DeleteProductoStock_vue_vue_type_template_id_c85ad0fe___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DeleteProductoStock.vue?vue&type=template&id=c85ad0fe& */ "./resources/js/productos/DeleteProductoStock.vue?vue&type=template&id=c85ad0fe&");
+/* harmony import */ var _DeleteProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DeleteProductoStock.vue?vue&type=script&lang=js& */ "./resources/js/productos/DeleteProductoStock.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _DeleteProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DeleteProductoStock_vue_vue_type_template_id_c85ad0fe___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DeleteProductoStock_vue_vue_type_template_id_c85ad0fe___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/productos/DeleteProductoStock.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/productos/DeleteProductoStock.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************!*\
+  !*** ./resources/js/productos/DeleteProductoStock.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DeleteProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./DeleteProductoStock.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/DeleteProductoStock.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DeleteProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/productos/DeleteProductoStock.vue?vue&type=template&id=c85ad0fe&":
+/*!***************************************************************************************!*\
+  !*** ./resources/js/productos/DeleteProductoStock.vue?vue&type=template&id=c85ad0fe& ***!
+  \***************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DeleteProductoStock_vue_vue_type_template_id_c85ad0fe___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./DeleteProductoStock.vue?vue&type=template&id=c85ad0fe& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/DeleteProductoStock.vue?vue&type=template&id=c85ad0fe&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DeleteProductoStock_vue_vue_type_template_id_c85ad0fe___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DeleteProductoStock_vue_vue_type_template_id_c85ad0fe___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/productos/GetProductoStock.vue":
+/*!*****************************************************!*\
+  !*** ./resources/js/productos/GetProductoStock.vue ***!
+  \*****************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _GetProductoStock_vue_vue_type_template_id_e0555f0c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./GetProductoStock.vue?vue&type=template&id=e0555f0c& */ "./resources/js/productos/GetProductoStock.vue?vue&type=template&id=e0555f0c&");
+/* harmony import */ var _GetProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./GetProductoStock.vue?vue&type=script&lang=js& */ "./resources/js/productos/GetProductoStock.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _GetProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _GetProductoStock_vue_vue_type_template_id_e0555f0c___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _GetProductoStock_vue_vue_type_template_id_e0555f0c___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/productos/GetProductoStock.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/productos/GetProductoStock.vue?vue&type=script&lang=js&":
+/*!******************************************************************************!*\
+  !*** ./resources/js/productos/GetProductoStock.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_GetProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./GetProductoStock.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/GetProductoStock.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_GetProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/productos/GetProductoStock.vue?vue&type=template&id=e0555f0c&":
+/*!************************************************************************************!*\
+  !*** ./resources/js/productos/GetProductoStock.vue?vue&type=template&id=e0555f0c& ***!
+  \************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_GetProductoStock_vue_vue_type_template_id_e0555f0c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./GetProductoStock.vue?vue&type=template&id=e0555f0c& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/GetProductoStock.vue?vue&type=template&id=e0555f0c&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_GetProductoStock_vue_vue_type_template_id_e0555f0c___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_GetProductoStock_vue_vue_type_template_id_e0555f0c___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/productos/ImportProductoList.vue":
 /*!*******************************************************!*\
   !*** ./resources/js/productos/ImportProductoList.vue ***!
@@ -1931,17 +2645,17 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/productos/ProductoImagen.vue":
-/*!***************************************************!*\
-  !*** ./resources/js/productos/ProductoImagen.vue ***!
-  \***************************************************/
+/***/ "./resources/js/productos/Index.vue":
+/*!******************************************!*\
+  !*** ./resources/js/productos/Index.vue ***!
+  \******************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ProductoImagen_vue_vue_type_template_id_abeddce6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ProductoImagen.vue?vue&type=template&id=abeddce6& */ "./resources/js/productos/ProductoImagen.vue?vue&type=template&id=abeddce6&");
-/* harmony import */ var _ProductoImagen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProductoImagen.vue?vue&type=script&lang=js& */ "./resources/js/productos/ProductoImagen.vue?vue&type=script&lang=js&");
+/* harmony import */ var _Index_vue_vue_type_template_id_6bf44fa8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=6bf44fa8& */ "./resources/js/productos/Index.vue?vue&type=template&id=6bf44fa8&");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js& */ "./resources/js/productos/Index.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -1951,9 +2665,9 @@ __webpack_require__.r(__webpack_exports__);
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _ProductoImagen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _ProductoImagen_vue_vue_type_template_id_abeddce6___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _ProductoImagen_vue_vue_type_template_id_abeddce6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Index_vue_vue_type_template_id_6bf44fa8___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Index_vue_vue_type_template_id_6bf44fa8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
   null,
@@ -1963,176 +2677,38 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "resources/js/productos/ProductoImagen.vue"
+component.options.__file = "resources/js/productos/Index.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./resources/js/productos/ProductoImagen.vue?vue&type=script&lang=js&":
-/*!****************************************************************************!*\
-  !*** ./resources/js/productos/ProductoImagen.vue?vue&type=script&lang=js& ***!
-  \****************************************************************************/
+/***/ "./resources/js/productos/Index.vue?vue&type=script&lang=js&":
+/*!*******************************************************************!*\
+  !*** ./resources/js/productos/Index.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoImagen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./ProductoImagen.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoImagen.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoImagen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/Index.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./resources/js/productos/ProductoImagen.vue?vue&type=template&id=abeddce6&":
-/*!**********************************************************************************!*\
-  !*** ./resources/js/productos/ProductoImagen.vue?vue&type=template&id=abeddce6& ***!
-  \**********************************************************************************/
+/***/ "./resources/js/productos/Index.vue?vue&type=template&id=6bf44fa8&":
+/*!*************************************************************************!*\
+  !*** ./resources/js/productos/Index.vue?vue&type=template&id=6bf44fa8& ***!
+  \*************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoImagen_vue_vue_type_template_id_abeddce6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./ProductoImagen.vue?vue&type=template&id=abeddce6& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoImagen.vue?vue&type=template&id=abeddce6&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoImagen_vue_vue_type_template_id_abeddce6___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_6bf44fa8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=template&id=6bf44fa8& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/Index.vue?vue&type=template&id=6bf44fa8&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_6bf44fa8___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoImagen_vue_vue_type_template_id_abeddce6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./resources/js/productos/ProductoList.vue":
-/*!*************************************************!*\
-  !*** ./resources/js/productos/ProductoList.vue ***!
-  \*************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ProductoList_vue_vue_type_template_id_a6506a90___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ProductoList.vue?vue&type=template&id=a6506a90& */ "./resources/js/productos/ProductoList.vue?vue&type=template&id=a6506a90&");
-/* harmony import */ var _ProductoList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProductoList.vue?vue&type=script&lang=js& */ "./resources/js/productos/ProductoList.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _ProductoList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _ProductoList_vue_vue_type_template_id_a6506a90___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _ProductoList_vue_vue_type_template_id_a6506a90___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "resources/js/productos/ProductoList.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./resources/js/productos/ProductoList.vue?vue&type=script&lang=js&":
-/*!**************************************************************************!*\
-  !*** ./resources/js/productos/ProductoList.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./ProductoList.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoList.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/productos/ProductoList.vue?vue&type=template&id=a6506a90&":
-/*!********************************************************************************!*\
-  !*** ./resources/js/productos/ProductoList.vue?vue&type=template&id=a6506a90& ***!
-  \********************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoList_vue_vue_type_template_id_a6506a90___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./ProductoList.vue?vue&type=template&id=a6506a90& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoList.vue?vue&type=template&id=a6506a90&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoList_vue_vue_type_template_id_a6506a90___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoList_vue_vue_type_template_id_a6506a90___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./resources/js/productos/ProductoStock.vue":
-/*!**************************************************!*\
-  !*** ./resources/js/productos/ProductoStock.vue ***!
-  \**************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ProductoStock_vue_vue_type_template_id_f565cf28___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ProductoStock.vue?vue&type=template&id=f565cf28& */ "./resources/js/productos/ProductoStock.vue?vue&type=template&id=f565cf28&");
-/* harmony import */ var _ProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProductoStock.vue?vue&type=script&lang=js& */ "./resources/js/productos/ProductoStock.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _ProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _ProductoStock_vue_vue_type_template_id_f565cf28___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _ProductoStock_vue_vue_type_template_id_f565cf28___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "resources/js/productos/ProductoStock.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./resources/js/productos/ProductoStock.vue?vue&type=script&lang=js&":
-/*!***************************************************************************!*\
-  !*** ./resources/js/productos/ProductoStock.vue?vue&type=script&lang=js& ***!
-  \***************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./ProductoStock.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoStock.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoStock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/productos/ProductoStock.vue?vue&type=template&id=f565cf28&":
-/*!*********************************************************************************!*\
-  !*** ./resources/js/productos/ProductoStock.vue?vue&type=template&id=f565cf28& ***!
-  \*********************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoStock_vue_vue_type_template_id_f565cf28___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./ProductoStock.vue?vue&type=template&id=f565cf28& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/productos/ProductoStock.vue?vue&type=template&id=f565cf28&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoStock_vue_vue_type_template_id_f565cf28___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ProductoStock_vue_vue_type_template_id_f565cf28___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_6bf44fa8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -2214,46 +2790,14 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-Vue.component('producto-list', __webpack_require__(/*! ./ProductoList.vue */ "./resources/js/productos/ProductoList.vue")["default"]);
+Vue.component('index', __webpack_require__(/*! ./Index.vue */ "./resources/js/productos/Index.vue")["default"]);
 Vue.component('import-producto-list', __webpack_require__(/*! ./ImportProductoList.vue */ "./resources/js/productos/ImportProductoList.vue")["default"]);
 Vue.component('save-producto', __webpack_require__(/*! ./SaveProducto.vue */ "./resources/js/productos/SaveProducto.vue")["default"]);
-Vue.component('producto-stock', __webpack_require__(/*! ./ProductoStock.vue */ "./resources/js/productos/ProductoStock.vue")["default"]);
-Vue.component('producto-imagen', __webpack_require__(/*! ./ProductoImagen.vue */ "./resources/js/productos/ProductoImagen.vue")["default"]);
+Vue.component('get-producto-stock', __webpack_require__(/*! ./GetProductoStock.vue */ "./resources/js/productos/GetProductoStock.vue")["default"]);
+Vue.component('add-producto-stock', __webpack_require__(/*! ./AddProductoStock.vue */ "./resources/js/productos/AddProductoStock.vue")["default"]);
+Vue.component('delete-producto-stock', __webpack_require__(/*! ./DeleteProductoStock.vue */ "./resources/js/productos/DeleteProductoStock.vue")["default"]);
 new Vue({
-  el: '#app',
-  data: {
-    currentMarca: '',
-    marcaList: [],
-    tipoproductoList: []
-  },
-  mounted: function mounted() {
-    this.getData();
-  },
-  methods: {
-    /* ====================================================================== *
-            GET DATA
-     * ====================================================================== */
-    getData: function getData() {
-      var _this = this;
-
-      this.block_ui();
-      axios.post('productos/getData').then(function (response) {
-        _this.marcaList = response.data['marcaList'];
-        _this.tipoproductoList = response.data['tipoproductoList'];
-      })["catch"](function (error) {
-        _this.show_message('error', 'Oops! Algo salió mal');
-      }).then(function () {
-        _this.unblock_ui();
-      });
-    },
-
-    /* ====================================================================== *
-            REFRESH PRODUCTS TABLE
-     * ====================================================================== */
-    getProductoList: function getProductoList() {
-      Global.$emit('getProductoList');
-    }
-  }
+  el: '#app'
 });
 
 /***/ }),
