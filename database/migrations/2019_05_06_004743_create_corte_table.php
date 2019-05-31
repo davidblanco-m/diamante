@@ -15,7 +15,6 @@ class CreateCorteTable extends Migration
     {
         Schema::create('corte', function (Blueprint $table) {
             $table->bigIncrements('id_corte');
-            $table->unsignedBigInteger('id_caja');
             $table->unsignedBigInteger('id_user');
             $table->timestamp('fecha_abrir')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->timestamp('fecha_cerrar')->nullable();
@@ -24,7 +23,6 @@ class CreateCorteTable extends Migration
         });
 
         Schema::table('corte', function($table) {
-           $table->foreign('id_caja')->references('id_caja')->on('caja');
            $table->foreign('id_user')->references('id')->on('users');
        });
     }

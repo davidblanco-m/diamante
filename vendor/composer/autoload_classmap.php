@@ -6,7 +6,6 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
-    'App\\Caja' => $baseDir . '/app/Caja.php',
     'App\\Console\\Kernel' => $baseDir . '/app/Console/Kernel.php',
     'App\\Corte' => $baseDir . '/app/Corte.php',
     'App\\Exceptions\\Handler' => $baseDir . '/app/Exceptions/Handler.php',
@@ -21,6 +20,7 @@ return array(
     'App\\Http\\Controllers\\IndexController' => $baseDir . '/app/Http/Controllers/IndexController.php',
     'App\\Http\\Controllers\\MarcasController' => $baseDir . '/app/Http/Controllers/MarcasController.php',
     'App\\Http\\Controllers\\ProductosController' => $baseDir . '/app/Http/Controllers/ProductosController.php',
+    'App\\Http\\Controllers\\ReporteVentasController' => $baseDir . '/app/Http/Controllers/ReporteVentasController.php',
     'App\\Http\\Controllers\\TiposproductosController' => $baseDir . '/app/Http/Controllers/TiposproductosController.php',
     'App\\Http\\Controllers\\VentasController' => $baseDir . '/app/Http/Controllers/VentasController.php',
     'App\\Http\\Kernel' => $baseDir . '/app/Http/Kernel.php',
@@ -41,6 +41,9 @@ return array(
     'App\\Providers\\RouteServiceProvider' => $baseDir . '/app/Providers/RouteServiceProvider.php',
     'App\\Tipoproducto' => $baseDir . '/app/Tipoproducto.php',
     'App\\User' => $baseDir . '/app/User.php',
+    'App\\Venta' => $baseDir . '/app/Venta.php',
+    'App\\VentaAbono' => $baseDir . '/app/VentaAbono.php',
+    'App\\VentaCargo' => $baseDir . '/app/VentaCargo.php',
     'BeyondCode\\DumpServer\\DumpServerCommand' => $vendorDir . '/beyondcode/laravel-dump-server/src/DumpServerCommand.php',
     'BeyondCode\\DumpServer\\DumpServerServiceProvider' => $vendorDir . '/beyondcode/laravel-dump-server/src/DumpServerServiceProvider.php',
     'BeyondCode\\DumpServer\\Dumper' => $vendorDir . '/beyondcode/laravel-dump-server/src/Dumper.php',
