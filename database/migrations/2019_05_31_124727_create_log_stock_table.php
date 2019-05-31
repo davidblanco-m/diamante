@@ -19,7 +19,7 @@ class CreateLogStockTable extends Migration
             $table->unsignedBigInteger('id_user');
             $table->string('transaccion');
             $table->string('descripcion');
-            $table->string('cbarra');
+            $table->longText('cbarra');
             $table->timestamps();
         });
 
