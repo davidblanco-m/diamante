@@ -11,6 +11,12 @@
 		<h1>Reporte de Ventas</h1>
 
     	<br>
+
+    <!--
+    /* ====================================================================== *
+            CHOOSE DATES
+     * ====================================================================== */
+    --> 
         
         <v-container fluid grid-list-xl px-0>
             <v-layout row wrap align-end>
@@ -61,12 +67,20 @@
                 </v-flex>
             </v-layout>
         </v-container>
+
+    <!--
+    /* ====================================================================== *
+            TABLE
+     * ====================================================================== */
+    --> 
 	
 		<v-data-table 
 	         :headers="[
 	            { text: 'Marca', value: 'marca' },
 	            { text: 'Cantidad', value: 'cantidad', align: 'right' },
-	            { text: 'Importe', value: 'importe', align: 'right' },
+                { text: 'Efectivo', value: 'efectivo', align: 'right' },
+                { text: 'Tarjeta', value: 'tarjeta', align: 'right' },
+	            { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
 	        ]"
 	        :items="venta" 
 	        :pagination.sync="pagination"
@@ -78,13 +92,26 @@
 	                <a @click="getVentaMarca(props.item.id_marca, props.item.marca)">{{ props.item.marca }}</a>
 	            </td>
 	            <td class="text-xs-right">{{ props.item.cantidad }}</td>
-	            <td class="text-xs-right">${{ props.item.importe | number_format }}</td>
+                <td class="text-xs-right">${{ props.item.efectivo | number_format }}</td>
+                <td class="text-xs-right">
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <span v-on="on">
+                                ${{ props.item.tarjeta95 | number_format }}
+                            </span>
+                        </template>
+                        <span>${{ props.item.tarjeta | number_format }}</span>
+                    </v-tooltip>
+                </td>
+	            <td class="text-xs-right">${{ props.item.efectivo_tarjeta | number_format }}</td>
 	        </template>
 	        <template v-slot:footer>
 	            <td colspan="2">
 	                <strong>TOTAL</strong>
 	            </td>
-	            <td class="text-xs-right">${{ total_venta | number_format }}</td>
+                <td class="text-xs-right">${{ total_efectivo | number_format }}</td>
+                <td class="text-xs-right">${{ total_tarjeta | number_format }}</td>
+	            <td class="text-xs-right">${{ total | number_format }}</td>
 	        </template>
 	    </v-data-table>
 
@@ -102,7 +129,7 @@
         data(){
             return {
             	pagination: {
-          			'sortBy'       : 'importe',
+          			'sortBy'       : 'efectivo_tarjeta',
           			'descending'   : true,
                     'rowsPerPage'  : -1
         		},
@@ -119,7 +146,9 @@
         		/* venta de todas las marcas */
 
                 venta               : [],
-                total_venta         : 0,
+                total_tarjeta       : 0,
+                total_efectivo      : 0,
+                total               : 0,
             }
         },
 
@@ -144,11 +173,42 @@
                     'from_date' : this.from_date,
                     'till_date' : this.till_date
                 }).then(response => {
-                    this.venta          = response.data;                
+                    var output          = response.data;                
+                    this.venta          = [];
 
-                    this.total_venta    = 0;
+                    output.forEach((row) => {
+                        var found       = this.venta.filter(obj => obj.id_marca+"" == row.id_marca+"")[0];
+                        var tarjeta     = row.tarjeta ? parseFloat(row.importe) : 0;
+                        var efectivo    = !row.tarjeta ? parseFloat(row.importe) : 0;
+
+                        if(found == undefined){
+                            var new_obj = {
+                                'id_marca'          : row.id_marca,
+                                'marca'             : row.marca,
+                                'cantidad'          : row.cantidad,
+                                'tarjeta'           : tarjeta,
+                                'tarjeta95'         : tarjeta * 0.95,
+                                'efectivo'          : efectivo,
+                                'efectivo_tarjeta'  : (tarjeta * 0.95) + efectivo
+                            };
+
+                            this.venta.push(new_obj);
+                        }else{
+                            found.cantidad          += row.cantidad;
+                            found.tarjeta           += tarjeta;
+                            found.tarjeta95         += tarjeta * 0.95;
+                            found.efectivo          += efectivo;
+                            found.efectivo_tarjeta  += (tarjeta * 0.95) + efectivo;
+                        }
+                    });
+
+                    this.total_efectivo   = 0;
+                    this.total_tarjeta    = 0;
+                    this.total            = 0;
                     this.venta.forEach((row) => {
-                        this.total_venta += parseFloat(row.importe);
+                        this.total_efectivo   += parseFloat(row.efectivo);
+                        this.total_tarjeta    += parseFloat(row.tarjeta95);
+                        this.total            += parseFloat(row.efectivo_tarjeta);
                     });
 	            }).catch(error => {
 	                this.$root.show_message('error', 'Oops! Algo salió mal');

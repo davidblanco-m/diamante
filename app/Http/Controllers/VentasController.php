@@ -8,6 +8,7 @@ use App\Corte;
 use App\Venta;
 use App\VentaCargo;
 use App\VentaAbono;
+use App\LogStock;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
@@ -68,6 +69,9 @@ class VentasController extends Controller{
             $msg = '';
             foreach (request('ventaCargoList') as $row) {
                 $found      = ProductoStock::where('cbarra', $row['cbarra'])->with('producto')->first();
+
+                $this->log($found->id_producto, 'Venta', 'Se vendió en el corte '.$corte->id_corte, $found->cbarra);
+
                 if($found){
                     $found->delete();
                 }else{
@@ -86,6 +90,16 @@ class VentasController extends Controller{
             DB::rollback();
             abort(500, $e->getMessage());
         }
+    }
+
+    private function log($id_producto, $transaccion, $descripcion, $cbarras){
+        LogStock::create([
+            'id_producto'       => $id_producto,
+            'id_user'           => Auth::id(),
+            'transaccion'       => $transaccion,
+            'descripcion'       => $descripcion,
+            'cbarra'            => $cbarras
+        ]);
     }
 
 }

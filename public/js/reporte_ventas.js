@@ -194,11 +194,38 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
       pagination: {
-        'sortBy': 'importe',
+        'sortBy': 'efectivo_tarjeta',
         'descending': true,
         'rowsPerPage': -1
       },
@@ -212,7 +239,9 @@ __webpack_require__.r(__webpack_exports__);
 
       /* venta de todas las marcas */
       venta: [],
-      total_venta: 0
+      total_tarjeta: 0,
+      total_efectivo: 0,
+      total: 0
     };
   },
   mounted: function mounted() {
@@ -236,11 +265,44 @@ __webpack_require__.r(__webpack_exports__);
         'from_date': this.from_date,
         'till_date': this.till_date
       }).then(function (response) {
-        _this2.venta = response.data;
-        _this2.total_venta = 0;
+        var output = response.data;
+        _this2.venta = [];
+        output.forEach(function (row) {
+          var found = _this2.venta.filter(function (obj) {
+            return obj.id_marca + "" == row.id_marca + "";
+          })[0];
+
+          var tarjeta = row.tarjeta ? parseFloat(row.importe) : 0;
+          var efectivo = !row.tarjeta ? parseFloat(row.importe) : 0;
+
+          if (found == undefined) {
+            var new_obj = {
+              'id_marca': row.id_marca,
+              'marca': row.marca,
+              'cantidad': row.cantidad,
+              'tarjeta': tarjeta,
+              'tarjeta95': tarjeta * 0.95,
+              'efectivo': efectivo,
+              'efectivo_tarjeta': tarjeta * 0.95 + efectivo
+            };
+
+            _this2.venta.push(new_obj);
+          } else {
+            found.cantidad += row.cantidad;
+            found.tarjeta += tarjeta;
+            found.tarjeta95 += tarjeta * 0.95;
+            found.efectivo += efectivo;
+            found.efectivo_tarjeta += tarjeta * 0.95 + efectivo;
+          }
+        });
+        _this2.total_efectivo = 0;
+        _this2.total_tarjeta = 0;
+        _this2.total = 0;
 
         _this2.venta.forEach(function (row) {
-          _this2.total_venta += parseFloat(row.importe);
+          _this2.total_efectivo += parseFloat(row.efectivo);
+          _this2.total_tarjeta += parseFloat(row.tarjeta95);
+          _this2.total += parseFloat(row.efectivo_tarjeta);
         });
       })["catch"](function (error) {
         _this2.$root.show_message('error', 'Oops! Algo salió mal');
@@ -308,6 +370,21 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -321,7 +398,9 @@ __webpack_require__.r(__webpack_exports__);
       id_marca: '',
       marca: '',
       venta: [],
-      total_venta: 0
+      total_tarjeta: 0,
+      total_efectivo: 0,
+      total: 0
     };
   },
   mounted: function mounted() {
@@ -345,11 +424,44 @@ __webpack_require__.r(__webpack_exports__);
         'till_date': this.till_date,
         'id_marca': this.id_marca
       }).then(function (response) {
-        _this2.venta = response.data;
-        _this2.total_venta = 0;
+        var output = response.data;
+        _this2.venta = [];
+        output.forEach(function (row) {
+          var found = _this2.venta.filter(function (obj) {
+            return obj.id_producto + "" == row.id_producto + "";
+          })[0];
+
+          var tarjeta = row.tarjeta ? parseFloat(row.importe) : 0;
+          var efectivo = !row.tarjeta ? parseFloat(row.importe) : 0;
+
+          if (found == undefined) {
+            var new_obj = {
+              'id_producto': row.id_producto,
+              'nombre': row.nombre,
+              'cantidad': row.cantidad,
+              'tarjeta': tarjeta,
+              'tarjeta95': tarjeta * 0.95,
+              'efectivo': efectivo,
+              'efectivo_tarjeta': tarjeta * 0.95 + efectivo
+            };
+
+            _this2.venta.push(new_obj);
+          } else {
+            found.cantidad += row.cantidad;
+            found.tarjeta += tarjeta;
+            found.tarjeta95 += tarjeta * 0.95;
+            found.efectivo += efectivo;
+            found.efectivo_tarjeta += tarjeta * 0.95 + efectivo;
+          }
+        });
+        _this2.total_efectivo = 0;
+        _this2.total_tarjeta = 0;
+        _this2.total = 0;
 
         _this2.venta.forEach(function (row) {
-          _this2.total_venta += parseFloat(row.importe);
+          _this2.total_efectivo += parseFloat(row.efectivo);
+          _this2.total_tarjeta += parseFloat(row.tarjeta95);
+          _this2.total += parseFloat(row.efectivo_tarjeta);
         });
       })["catch"](function (error) {
         _this2.$root.show_message('error', 'Oops! Algo salió mal');
@@ -427,6 +539,21 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -437,7 +564,9 @@ __webpack_require__.r(__webpack_exports__);
       },
       dialog: false,
       venta: [],
-      total_venta: 0
+      total_tarjeta: 0,
+      total_efectivo: 0,
+      total: 0
     };
   },
   mounted: function mounted() {
@@ -458,11 +587,31 @@ __webpack_require__.r(__webpack_exports__);
         'id_marca': id_marca,
         'id_producto': id_producto
       }).then(function (response) {
-        _this2.venta = response.data;
-        _this2.total_venta = 0;
+        var output = response.data;
+        _this2.venta = [];
+        output.forEach(function (row) {
+          var tarjeta = row.tarjeta ? parseFloat(row.importe) : 0;
+          var efectivo = !row.tarjeta ? parseFloat(row.importe) : 0;
+          var new_obj = {
+            'id_producto': row.id_producto,
+            'nombre': row.nombre,
+            'cantidad': row.cantidad,
+            'tarjeta': tarjeta,
+            'tarjeta95': tarjeta * 0.95,
+            'efectivo': efectivo,
+            'efectivo_tarjeta': tarjeta * 0.95 + efectivo
+          };
+
+          _this2.venta.push(new_obj);
+        });
+        _this2.total_efectivo = 0;
+        _this2.total_tarjeta = 0;
+        _this2.total = 0;
 
         _this2.venta.forEach(function (row) {
-          _this2.total_venta += parseFloat(row.importe);
+          _this2.total_efectivo += parseFloat(row.efectivo);
+          _this2.total_tarjeta += parseFloat(row.tarjeta95);
+          _this2.total += parseFloat(row.efectivo_tarjeta);
         });
 
         _this2.dialog = true;
@@ -681,7 +830,9 @@ var render = function() {
             headers: [
               { text: "Marca", value: "marca" },
               { text: "Cantidad", value: "cantidad", align: "right" },
-              { text: "Importe", value: "importe", align: "right" }
+              { text: "Efectivo", value: "efectivo", align: "right" },
+              { text: "Tarjeta", value: "tarjeta", align: "right" },
+              { text: "Total", value: "efectivo_tarjeta", align: "right" }
             ],
             items: _vm.venta,
             pagination: _vm.pagination,
@@ -720,7 +871,66 @@ var render = function() {
                   _vm._v(" "),
                   _c("td", { staticClass: "text-xs-right" }, [
                     _vm._v(
-                      "$" + _vm._s(_vm._f("number_format")(props.item.importe))
+                      "$" + _vm._s(_vm._f("number_format")(props.item.efectivo))
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "td",
+                    { staticClass: "text-xs-right" },
+                    [
+                      _c(
+                        "v-tooltip",
+                        {
+                          attrs: { top: "" },
+                          scopedSlots: _vm._u(
+                            [
+                              {
+                                key: "activator",
+                                fn: function(ref) {
+                                  var on = ref.on
+                                  return [
+                                    _c("span", _vm._g({}, on), [
+                                      _vm._v(
+                                        "\n                                $" +
+                                          _vm._s(
+                                            _vm._f("number_format")(
+                                              props.item.tarjeta95
+                                            )
+                                          ) +
+                                          "\n                            "
+                                      )
+                                    ])
+                                  ]
+                                }
+                              }
+                            ],
+                            null,
+                            true
+                          )
+                        },
+                        [
+                          _vm._v(" "),
+                          _c("span", [
+                            _vm._v(
+                              "$" +
+                                _vm._s(
+                                  _vm._f("number_format")(props.item.tarjeta)
+                                )
+                            )
+                          ])
+                        ]
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c("td", { staticClass: "text-xs-right" }, [
+                    _vm._v(
+                      "$" +
+                        _vm._s(
+                          _vm._f("number_format")(props.item.efectivo_tarjeta)
+                        )
                     )
                   ])
                 ]
@@ -736,8 +946,18 @@ var render = function() {
                   _vm._v(" "),
                   _c("td", { staticClass: "text-xs-right" }, [
                     _vm._v(
-                      "$" + _vm._s(_vm._f("number_format")(_vm.total_venta))
+                      "$" + _vm._s(_vm._f("number_format")(_vm.total_efectivo))
                     )
+                  ]),
+                  _vm._v(" "),
+                  _c("td", { staticClass: "text-xs-right" }, [
+                    _vm._v(
+                      "$" + _vm._s(_vm._f("number_format")(_vm.total_tarjeta))
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("td", { staticClass: "text-xs-right" }, [
+                    _vm._v("$" + _vm._s(_vm._f("number_format")(_vm.total)))
                   ])
                 ]
               },
@@ -815,7 +1035,9 @@ var render = function() {
           headers: [
             { text: "Producto", value: "producto" },
             { text: "Cantidad", value: "cantidad", align: "right" },
-            { text: "Importe", value: "importe", align: "right" }
+            { text: "Efectivo", value: "efectivo", align: "right" },
+            { text: "Tarjeta", value: "tarjeta", align: "right" },
+            { text: "Total", value: "efectivo_tarjeta", align: "right" }
           ],
           items: _vm.venta,
           pagination: _vm.pagination,
@@ -859,7 +1081,66 @@ var render = function() {
                 _vm._v(" "),
                 _c("td", { staticClass: "text-xs-right" }, [
                   _vm._v(
-                    "$" + _vm._s(_vm._f("number_format")(props.item.importe))
+                    "$" + _vm._s(_vm._f("number_format")(props.item.efectivo))
+                  )
+                ]),
+                _vm._v(" "),
+                _c(
+                  "td",
+                  { staticClass: "text-xs-right" },
+                  [
+                    _c(
+                      "v-tooltip",
+                      {
+                        attrs: { top: "" },
+                        scopedSlots: _vm._u(
+                          [
+                            {
+                              key: "activator",
+                              fn: function(ref) {
+                                var on = ref.on
+                                return [
+                                  _c("span", _vm._g({}, on), [
+                                    _vm._v(
+                                      "\n                            $" +
+                                        _vm._s(
+                                          _vm._f("number_format")(
+                                            props.item.tarjeta95
+                                          )
+                                        ) +
+                                        "\n                        "
+                                    )
+                                  ])
+                                ]
+                              }
+                            }
+                          ],
+                          null,
+                          true
+                        )
+                      },
+                      [
+                        _vm._v(" "),
+                        _c("span", [
+                          _vm._v(
+                            "$" +
+                              _vm._s(
+                                _vm._f("number_format")(props.item.tarjeta)
+                              )
+                          )
+                        ])
+                      ]
+                    )
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c("td", { staticClass: "text-xs-right" }, [
+                  _vm._v(
+                    "$" +
+                      _vm._s(
+                        _vm._f("number_format")(props.item.efectivo_tarjeta)
+                      )
                   )
                 ])
               ]
@@ -874,7 +1155,19 @@ var render = function() {
                 ]),
                 _vm._v(" "),
                 _c("td", { staticClass: "text-xs-right" }, [
-                  _vm._v("$" + _vm._s(_vm._f("number_format")(_vm.total_venta)))
+                  _vm._v(
+                    "$" + _vm._s(_vm._f("number_format")(_vm.total_efectivo))
+                  )
+                ]),
+                _vm._v(" "),
+                _c("td", { staticClass: "text-xs-right" }, [
+                  _vm._v(
+                    "$" + _vm._s(_vm._f("number_format")(_vm.total_tarjeta))
+                  )
+                ]),
+                _vm._v(" "),
+                _c("td", { staticClass: "text-xs-right" }, [
+                  _vm._v("$" + _vm._s(_vm._f("number_format")(_vm.total)))
                 ])
               ]
             },
@@ -942,7 +1235,13 @@ var render = function() {
                         { text: "Producto", value: "producto" },
                         { text: "Código de Barra", value: "cbarra" },
                         { text: "Fecha", value: "fecha" },
-                        { text: "Importe", value: "importe", align: "right" }
+                        { text: "Efectivo", value: "efectivo", align: "right" },
+                        { text: "Tarjeta", value: "tarjeta", align: "right" },
+                        {
+                          text: "Total",
+                          value: "efectivo_tarjeta",
+                          align: "right"
+                        }
                       ],
                       items: _vm.venta,
                       pagination: _vm.pagination,
@@ -962,22 +1261,90 @@ var render = function() {
                             _c("td", [
                               _vm._v(
                                 "\n                        \t" +
-                                  _vm._s(props.item.producto.nombre) +
+                                  _vm._s(props.item.nombre) +
                                   "\n                        \t"
                               ),
                               _c("br"),
                               _vm._v(" "),
                               _c("small", [
-                                _vm._v(_vm._s(props.item.producto.descripcion))
+                                _vm._v(_vm._s(props.item.descripcion))
                               ])
                             ]),
                             _vm._v(" "),
                             _c("td", [_vm._v(_vm._s(props.item.cbarra))]),
                             _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(props.item.venta.fecha))]),
+                            _c("td", [_vm._v(_vm._s(props.item.fecha))]),
                             _vm._v(" "),
                             _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("$" + _vm._s(props.item.importe))
+                              _vm._v(
+                                "$" +
+                                  _vm._s(
+                                    _vm._f("number_format")(props.item.efectivo)
+                                  )
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c(
+                              "td",
+                              { staticClass: "text-xs-right" },
+                              [
+                                _c(
+                                  "v-tooltip",
+                                  {
+                                    attrs: { top: "" },
+                                    scopedSlots: _vm._u(
+                                      [
+                                        {
+                                          key: "activator",
+                                          fn: function(ref) {
+                                            var on = ref.on
+                                            return [
+                                              _c("span", _vm._g({}, on), [
+                                                _vm._v(
+                                                  "\n                                        $" +
+                                                    _vm._s(
+                                                      _vm._f("number_format")(
+                                                        props.item.tarjeta95
+                                                      )
+                                                    ) +
+                                                    "\n                                    "
+                                                )
+                                              ])
+                                            ]
+                                          }
+                                        }
+                                      ],
+                                      null,
+                                      true
+                                    )
+                                  },
+                                  [
+                                    _vm._v(" "),
+                                    _c("span", [
+                                      _vm._v(
+                                        "$" +
+                                          _vm._s(
+                                            _vm._f("number_format")(
+                                              props.item.tarjeta
+                                            )
+                                          )
+                                      )
+                                    ])
+                                  ]
+                                )
+                              ],
+                              1
+                            ),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-xs-right" }, [
+                              _vm._v(
+                                "$" +
+                                  _vm._s(
+                                    _vm._f("number_format")(
+                                      props.item.efectivo_tarjeta
+                                    )
+                                  )
+                              )
                             ])
                           ]
                         }
@@ -991,7 +1358,27 @@ var render = function() {
                             ]),
                             _vm._v(" "),
                             _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("$" + _vm._s(_vm.total_venta))
+                              _vm._v(
+                                "$" +
+                                  _vm._s(
+                                    _vm._f("number_format")(_vm.total_efectivo)
+                                  )
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-xs-right" }, [
+                              _vm._v(
+                                "$" +
+                                  _vm._s(
+                                    _vm._f("number_format")(_vm.total_tarjeta)
+                                  )
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-xs-right" }, [
+                              _vm._v(
+                                "$" + _vm._s(_vm._f("number_format")(_vm.total))
+                              )
                             ])
                           ]
                         },

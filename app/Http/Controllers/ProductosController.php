@@ -6,11 +6,13 @@ use App\Marca;
 use App\Tipoproducto;
 use App\Producto;
 use App\ProductoStock;
+use App\LogStock;
 use Illuminate\Http\Request;
 use File;
 use Excel;
 use DB;
 use Image;
+use Auth;
 
 class ProductosController extends Controller{
     
@@ -98,7 +100,8 @@ class ProductosController extends Controller{
         try{
             DB::beginTransaction();
 
-            $cbarra_found = false;
+            $cbarra_found   = false;
+            $cbarras        = [];
             foreach (request('productoStockList') as $row) {
                 $row['id_producto_stock'] = null;
 
@@ -108,8 +111,12 @@ class ProductosController extends Controller{
                     break;
                 }
 
+                $cbarras[] = $row['cbarra'];
+
                 ProductoStock::create($row);
             }
+
+            $this->log(request('id_producto'), 'Alta', 'Agregar Existencia', implode(' - ', $cbarras));
 
             if($cbarra_found){
                 DB::rollback();
@@ -127,14 +134,18 @@ class ProductosController extends Controller{
         try{
             DB::beginTransaction();
 
+            $cbarras = [];
             foreach (request('productoStockList') as $row) {
+                $productoStock  = ProductoStock::where('id_producto', request('id_producto'))
+                                    ->where('id_producto_stock', $row['id_producto_stock'])
+                                    ->first();
 
-                ProductoStock::
-                    where('id_producto', request('id_producto'))
-                    ->where('id_producto_stock', $row['id_producto_stock'])
-                    ->delete();
+                $cbarras[]      = $productoStock->cbarra;
 
+                $productoStock->delete();
             }
+
+            $this->log(request('id_producto'), 'Baja', request('motivo'), implode(' - ', $cbarras));
 
             DB::commit();
         }catch(\Exception $e){       
@@ -143,38 +154,15 @@ class ProductosController extends Controller{
         }
     }
 
-    /*
-    public function saveProductoStockList(){
-        try{
-            DB::beginTransaction();
-
-            ProductoStock::where('id_producto', request('id_producto'))->delete();
-
-            $cbarra_found = false;
-            foreach (request('productoStockList') as $row) {
-                $row['id_producto_stock'] = null;
-
-                $test = ProductoStock::where('id_producto', '!=', request('id_producto'))->where('cbarra', $row['cbarra'])->first();
-                if($test){ // check if cbarra already exists in another product
-                    $cbarra_found = $row['cbarra'];
-                    break;
-                }
-
-                ProductoStock::create($row);
-            }
-
-            if($cbarra_found){
-                DB::rollback();
-                return "El codigo de barra $cbarra_found ya lo tiene otro producto diferente";
-            }else{
-                DB::commit();
-            }
-        }catch(\Exception $e){       
-            DB::rollback();
-            abort(500, $e->getMessage());
-        }
+    private function log($id_producto, $transaccion, $descripcion, $cbarras){
+        LogStock::create([
+            'id_producto'       => $id_producto,
+            'id_user'           => Auth::id(),
+            'transaccion'       => $transaccion,
+            'descripcion'       => $descripcion,
+            'cbarra'            => $cbarras
+        ]);
     }
-    */
 
 /* ====================================================================== *
         IMAGE OF A PRODUCT

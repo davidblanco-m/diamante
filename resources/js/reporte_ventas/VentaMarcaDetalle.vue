@@ -11,7 +11,9 @@
                         { text: 'Producto', value: 'producto' },
                         { text: 'Código de Barra', value: 'cbarra' },
                         { text: 'Fecha', value: 'fecha' },
-                        { text: 'Importe', value: 'importe', align: 'right' },
+                        { text: 'Efectivo', value: 'efectivo', align: 'right' },
+                        { text: 'Tarjeta', value: 'tarjeta', align: 'right' },
+                        { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
                     ]"
                     :items="venta" 
                     :pagination.sync="pagination"
@@ -20,19 +22,32 @@
                 >
                     <template v-slot:items="props">
                         <td>
-                        	{{ props.item.producto.nombre }}
+                        	{{ props.item.nombre }}
                         	<br>
-                        	<small>{{ props.item.producto.descripcion }}</small>
+                        	<small>{{ props.item.descripcion }}</small>
                         </td>
                         <td>{{ props.item.cbarra }}</td>
-                        <td>{{ props.item.venta.fecha }}</td>
-                        <td class="text-xs-right">${{ props.item.importe }}</td>
+                        <td>{{ props.item.fecha }}</td>
+                        <td class="text-xs-right">${{ props.item.efectivo | number_format }}</td>
+                        <td class="text-xs-right">
+                            <v-tooltip top>
+                                <template v-slot:activator="{ on }">
+                                    <span v-on="on">
+                                        ${{ props.item.tarjeta95 | number_format }}
+                                    </span>
+                                </template>
+                                <span>${{ props.item.tarjeta | number_format }}</span>
+                            </v-tooltip>
+                        </td>
+                        <td class="text-xs-right">${{ props.item.efectivo_tarjeta | number_format }}</td>
                     </template>
                     <template v-slot:footer>
                         <td colspan="3">
                             <strong>TOTAL</strong>
                         </td>
-                        <td class="text-xs-right">${{total_venta}}</td>
+                        <td class="text-xs-right">${{ total_efectivo | number_format }}</td>
+                        <td class="text-xs-right">${{ total_tarjeta | number_format }}</td>
+                        <td class="text-xs-right">${{ total | number_format }}</td>
                     </template>
                 </v-data-table>
             </v-container>
@@ -59,8 +74,11 @@
         		},
 
                 dialog              : false,
+                
                 venta               : [],
-                total_venta         : 0,
+                total_tarjeta       : 0,
+                total_efectivo      : 0,
+                total               : 0,
             }
         },
 
@@ -79,11 +97,33 @@
                     'id_marca' 		: id_marca,
                     'id_producto' 	: id_producto,
                 }).then(response => {
-                    this.venta          = response.data;                
-                    this.total_venta    = 0;
+                    var output          = response.data;                
+                    this.venta          = [];
+
+                    output.forEach((row) => {
+                        var tarjeta     = row.tarjeta ? parseFloat(row.importe) : 0;
+                        var efectivo    = !row.tarjeta ? parseFloat(row.importe) : 0;
+
+                        var new_obj = {
+                            'id_producto'       : row.id_producto,
+                            'nombre'            : row.nombre,
+                            'cantidad'          : row.cantidad,
+                            'tarjeta'           : tarjeta,
+                            'tarjeta95'         : tarjeta * 0.95,
+                            'efectivo'          : efectivo,
+                            'efectivo_tarjeta'  : (tarjeta * 0.95) + efectivo
+                        };
+
+                        this.venta.push(new_obj);
+                    });
                     
+                    this.total_efectivo   = 0;
+                    this.total_tarjeta    = 0;
+                    this.total            = 0;
                     this.venta.forEach((row) => {
-                        this.total_venta += parseFloat(row.importe);
+                        this.total_efectivo   += parseFloat(row.efectivo);
+                        this.total_tarjeta    += parseFloat(row.tarjeta95);
+                        this.total            += parseFloat(row.efectivo_tarjeta);
                     });
 
                     this.dialog 		= true;

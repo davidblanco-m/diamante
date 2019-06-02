@@ -21,34 +21,71 @@ class ReporteVentasController extends Controller{
         $from_date = Carbon::parse(request('from_date'))->startOfDay();
         $till_date = Carbon::parse(request('till_date'))->endOfDay();
 
-        return VentaCargo::select('producto.id_marca', 'marca.marca', DB::raw('count(*) as cantidad'), DB::raw('sum(importe) as importe'))
-                ->leftJoin('producto', 'producto.id_producto', '=', 'venta_cargo.id_producto')
-                ->leftJoin('marca', 'marca.id_marca', '=', 'producto.id_marca')
-                ->whereHas('venta', function($q) use($from_date, $till_date) { 
-                    $q->whereBetween('fecha', [$from_date, $till_date]);
-                })
-                ->groupBy('producto.id_marca')
-                ->get();
+        $output = DB::select("
+            select 
+                m.id_marca,
+                m.marca,
+                exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
+                count(*) as cantidad,
+                sum(importe) as importe
+            from 
+                venta_cargo vc
+                left join producto p        on p.id_producto = vc.id_producto
+                left join marca m           on m.id_marca = p.id_marca
+                left join venta v           on v.id_venta = vc.id_venta
+            where v.fecha between ? and ?
+            group by id_marca, tarjeta
+        ", [$from_date, $till_date]);
+
+        return $output;
     }
 
     public function getVentaMarca(){
         $from_date = Carbon::parse(request('from_date'))->startOfDay();
         $till_date = Carbon::parse(request('till_date'))->endOfDay();
 
-        return VentaCargo::select('producto.id_producto', 'producto.nombre', DB::raw('count(*) as cantidad'), DB::raw('sum(importe) as importe'))
-                ->leftJoin('producto', 'producto.id_producto', '=', 'venta_cargo.id_producto')
-                ->where('producto.id_marca', request('id_marca'))
-                ->whereHas('venta', function($q) use($from_date, $till_date) { 
-                    $q->whereBetween('fecha', [$from_date, $till_date]);
-                })
-                ->groupBy('id_producto')
-                ->get();   
+        $output = DB::select("
+            select 
+                p.id_producto,
+                p.nombre,
+                exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
+                count(*) as cantidad,
+                sum(importe) as importe
+            from 
+                venta_cargo vc
+                left join producto p        on p.id_producto = vc.id_producto
+                left join venta v           on v.id_venta = vc.id_venta
+            where v.fecha between ? and ?
+            and p.id_marca = ?
+            group by id_producto, tarjeta
+        ", [$from_date, $till_date, request('id_marca')]);
+
+        return $output;
     }
 
     public function getVentaMarcaDetalle(){
         $from_date = Carbon::parse(request('from_date'))->startOfDay();
         $till_date = Carbon::parse(request('till_date'))->endOfDay();
 
+        $output = DB::select("
+            select 
+                p.id_producto,
+                p.nombre,
+                p.descripcion,
+                exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
+                vc.cantidad,
+                vc.importe,
+                v.fecha
+            from 
+                venta_cargo vc
+                left join producto p        on p.id_producto = vc.id_producto
+                left join venta v           on v.id_venta = vc.id_venta
+            where v.fecha between ? and ?
+            and p.id_marca = ?
+            and p.id_producto = ?
+        ", [$from_date, $till_date, request('id_marca'), request('id_producto')]);
+
+        /*
         return VentaCargo::
                 whereHas('producto', function($q) { 
                     $q->where('id_marca', '=', request('id_marca')); 
@@ -60,6 +97,9 @@ class ReporteVentasController extends Controller{
                 ->with('venta')
                 ->with('producto')
                 ->get();    
+        */
+
+        return $output;
     }
 
 }
