@@ -31,21 +31,35 @@
 						<template v-for="(row, index) in ventaCargoList">
 							<v-list>
 								<v-list-tile avatar >
+									<v-list-tile-action>
+										<v-btn icon @click="editDescuento(props.item.id_marca)" class="mr-0 ml-0">
+											<v-icon small @click="removeProducto(row.id_venta_cargo)" >cancel</v-icon>
+										</v-btn>
+									</v-list-tile-action>
 									<v-list-tile-content>
-										<v-list-tile-title>
-											<v-icon 
-												small 
-												@click="removeProducto(row.id_venta_cargo)" 
-												style="position:relative;top:-1px;"
-											>cancel</v-icon>
+										<v-list-tile-title 
+											@click="getDescuentoList(row.id_venta_cargo, row.marcaDescuentoList)" 
+											v-bind:class="[row.marcaDescuentoList.length>0 ? 'blue--text' : '']"
+											v-bind:style="[row.marcaDescuentoList.length>0 ? {'cursor' : 'pointer'} : {}]"
+										>
 											{{row.nombre}}
 										</v-list-tile-title>
 										<v-list-tile-sub-title>
-											{{row.descripcion}}
+											{{row.descripcion}} de {{row.marca}}
 										</v-list-tile-sub-title>
 									</v-list-tile-content>
 									<v-list-tile-action>
-										${{row.importe}}
+										<div>
+											<v-tooltip top>
+						                        <template v-slot:activator="{ on }">
+						                            <span v-on="on">
+						                                ${{ row.importe | number_format }}
+						                            </span>
+						                        </template>
+						                        <span>${{ row.importe-row.descuento | number_format }}</span>
+						                    </v-tooltip>
+										</div>
+										<small class="red--text" v-show="row.descuento>0">-${{row.descuento | number_format}}</small>
 									</v-list-tile-action>
 								</v-list-tile>
 							</v-list>
@@ -61,7 +75,7 @@
 									<v-list-tile-action-text>Sub Total</v-list-tile-action-text>
 								</v-list-tile-content>
 								<v-list-tile-action>
-									${{total}}
+									${{subtotal}}
 								</v-list-tile-action>
 							</v-list-tile>
 							<v-list-tile pa-0>
@@ -69,7 +83,7 @@
 									<v-list-tile-action-text>Descuento</v-list-tile-action-text>
 								</v-list-tile-content>
 								<v-list-tile-action>
-									$0
+									-${{total_descuento}}
 								</v-list-tile-action>
 							</v-list-tile>
 							<v-list-tile>
@@ -169,11 +183,11 @@
 	    </v-layout>
 	</v-container>
 
-	<!--
-    /* ====================================================================== *
-	        PAGADO
-	 * ====================================================================== */
-	-->
+<!--
+/* ====================================================================== *
+        PAGADO
+ * ====================================================================== */
+-->
 
 	<v-dialog v-model="dialog" max-width="290">		
 		<v-card>
@@ -222,6 +236,48 @@
 		</v-card>
 	</v-dialog>
 
+<!--
+/* ====================================================================== *
+        DESCUENTOS
+ * ====================================================================== */
+-->	
+
+	<v-dialog v-model="dialogDescuento" width="600px">
+        <v-card>
+            <v-card-title class="grey lighten-4 py-4 title">Descuentos Actuales</v-card-title>
+            
+            <v-container>
+                <v-data-table 
+                    :items="dialogDescuento_descuentoList" 
+                    hide-actions
+                    :headers="[
+                        { text: 'Descuento', value: 'descuento' },
+                        { text: 'Descripción', value: 'descripcion' },
+                        { text: 'Acción', value: 'accion' },
+                    ]"
+                    flat
+                >
+                    <template v-slot:items="props">
+                        <td>
+                        	-{{ props.item.descuento }}{{ props.item.tipo_descuento == 'porcentaje' ? '%' : '' }}
+                        </td>
+                        <td>
+                        	{{props.item.descripcion}}
+                        </td>
+                        <td>
+                        	<v-btn color="info" class="ma-0" small @click="aplicarDescuento(props.item.descuento, props.item.tipo_descuento, props.item.descripcion)">Aplicar</v-btn>
+                        </td>
+                    </template>
+                </v-data-table>
+            </v-container>
+
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn flat color="primary" @click="dialogDescuento = false;">Cerrar</v-btn>
+            </v-card-actions>
+         </v-card>
+    </v-dialog>  
+
 </div>
 </template>
 
@@ -233,6 +289,8 @@
             	cbarra 					: '',
             	current_id_venta_cargo 	: 1,
                 ventaCargoList 			: [],
+                subtotal 				: 0,
+                total_descuento 		: 0,
                 total 					: 0,
                 efectivo 				: '',
                 tarjeta 				: '',
@@ -244,6 +302,12 @@
                 dialog_total 			: 0,
                 dialog_entregado 		: 0,
                 dialog_cambio 			: 0,
+
+                /* Dialog Descuento */
+
+                dialogDescuento 				: false,
+                dialogDescuento_id_venta_cargo 	: '',
+                dialogDescuento_descuentoList 	: [],
             }
         },
 
@@ -253,12 +317,19 @@
         },
 
         watch: {
-	    	ventaCargoList: function () {
-	    		this.total = 0;
-	      		this.ventaCargoList.forEach((row) => {
-	      			this.total += parseFloat(row.importe);
-	      		});
-	    	},
+	    	ventaCargoList: {
+	    		handler : function () {
+	    			this.subtotal 			= 0;
+		    		this.total_descuento 	= 0;
+		    		this.total 				= 0;
+		      		this.ventaCargoList.forEach((row) => {
+		      			this.subtotal 			+= parseFloat(row.importe);
+		      			this.total_descuento 	+= parseFloat(row.descuento);
+		      			this.total 				+= parseFloat(row.importe) - parseFloat(row.descuento);
+		      		});
+		    	},
+		    	deep: true,
+	    	}
 	    },
 
         methods: {
@@ -288,23 +359,28 @@
 	                cbarra 						: this.cbarra,
 	                currentProductoStockList 	: this.getCurrentProductoStockList()
 	            }).then(response => {
-	                var producto_stock 	= response.data;
+	                var producto_stock 	= response.data.productoStock;
+
+	                console.log(response.data);
 
 	                if(typeof producto_stock === 'string'){
 	                	this.$root.show_message('error', producto_stock);
 	                	this.cbarra = '';
 	                }else{
 	                	var new_cargo 	= {
-		                	'id_producto_stock' : producto_stock.id_producto_stock,
-		                	'id_venta_cargo' 	: this.current_id_venta_cargo * -1,
-		                	'id_producto' 		: producto_stock.id_producto,
-		                	'cbarra' 			: producto_stock.cbarra,
-		                	'imagen_url'		: producto_stock.producto.imagen_url,
-		                	'nombre' 			: producto_stock.producto.nombre,
-		                	'descripcion' 		: producto_stock.producto.descripcion,
-		                	'cantidad' 			: 1,
-		                	'importe' 			: producto_stock.producto.precio,
-		                	'naturaleza' 		: 'C'
+		                	'id_producto_stock' 	: producto_stock.id_producto_stock,
+		                	'id_venta_cargo' 		: this.current_id_venta_cargo * -1,
+		                	'id_producto' 			: producto_stock.id_producto,
+		                	'cbarra' 				: producto_stock.cbarra,
+		                	'imagen_url'			: producto_stock.producto.imagen_url,
+		                	'nombre' 				: producto_stock.producto.nombre,
+		                	'descripcion' 			: producto_stock.producto.descripcion,
+		                	'marca' 				: producto_stock.producto.marca.marca,
+		                	'cantidad' 				: 1,
+		                	'importe' 				: producto_stock.producto.precio,
+		                	'descuento' 			: 0,
+		                	'naturaleza' 			: 'C',
+		                	'marcaDescuentoList'  	: response.data.marcaDescuentoList,
 		                };
 
 		                this.ventaCargoList.push(new_cargo);
@@ -427,6 +503,40 @@
                 /* show dialog */
 
 		 		this.dialog 			= true;
+		 	},
+
+		/* ====================================================================== *
+		        DESCUENTO
+		 * ====================================================================== */
+
+		 	getDescuentoList : function(id_venta_cargo, marcaDescuentoList){
+		 		if(marcaDescuentoList.length > 0){
+		 			this.dialogDescuento 					= true;
+		 			this.dialogDescuento_descuentoList 		= marcaDescuentoList;
+		 			this.dialogDescuento_id_venta_cargo 	= id_venta_cargo;
+		 		}
+		 	},
+
+		 	aplicarDescuento : function(descuento, tipo_descuento, descripcion){
+		 		var item = this.ventaCargoList.filter(obj => obj.id_venta_cargo+'' === this.dialogDescuento_id_venta_cargo+'')[0];
+
+		 		if(item !== undefined){
+		 			if(tipo_descuento == 'porcentaje'){
+		 				item.descuento = Math.round( (parseFloat(item.importe) * parseFloat(descuento))/100 );
+		 			}else{
+		 				item.descuento = descuento;
+		 			}
+
+		 			if(item.descuento < 0){
+		 				item.descuento = 0;
+		 			}
+
+		 			item.descripcion_descuento = descripcion;
+		 		}
+
+		 		this.$forceUpdate();
+
+		 		this.dialogDescuento = false;
 		 	},
 
         }

@@ -1,7 +1,7 @@
 <template>
 <div>
 	
-	<v-dialog v-model="dialog" width="840px">
+	<v-dialog v-model="dialog" width="940px">
         <v-card>
             <v-card-title class="grey lighten-4 py-4 title">Detalles</v-card-title>
             
@@ -11,6 +11,7 @@
                         { text: 'Producto', value: 'producto' },
                         { text: 'Código de Barra', value: 'cbarra' },
                         { text: 'Fecha', value: 'fecha' },
+                        { text: 'Precio', value: 'precio', align: 'right' },
                         { text: 'Efectivo', value: 'efectivo', align: 'right' },
                         { text: 'Tarjeta', value: 'tarjeta', align: 'right' },
                         { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
@@ -28,6 +29,12 @@
                         </td>
                         <td>{{ props.item.cbarra }}</td>
                         <td>{{ props.item.fecha }}</td>
+                        <td class="text-xs-right">
+                            <div>
+                                ${{ props.item.precio | number_format }} 
+                            </div>
+                            <small class="red--text" v-show="props.item.descuento>0">-${{ props.item.descuento | number_format }}</small>
+                        </td>
                         <td class="text-xs-right">${{ props.item.efectivo | number_format }}</td>
                         <td class="text-xs-right">
                             <v-tooltip top>
@@ -42,7 +49,7 @@
                         <td class="text-xs-right">${{ props.item.efectivo_tarjeta | number_format }}</td>
                     </template>
                     <template v-slot:footer>
-                        <td colspan="3">
+                        <td colspan="4">
                             <strong>TOTAL</strong>
                         </td>
                         <td class="text-xs-right">${{ total_efectivo | number_format }}</td>
@@ -101,13 +108,17 @@
                     this.venta          = [];
 
                     output.forEach((row) => {
-                        var tarjeta     = row.tarjeta ? parseFloat(row.importe) : 0;
-                        var efectivo    = !row.tarjeta ? parseFloat(row.importe) : 0;
+                        var tarjeta     = row.tarjeta ? parseFloat(row.importe-row.descuento) : 0;
+                        var efectivo    = !row.tarjeta ? parseFloat(row.importe-row.descuento) : 0;
 
                         var new_obj = {
                             'id_producto'       : row.id_producto,
                             'nombre'            : row.nombre,
                             'cantidad'          : row.cantidad,
+                            'fecha'             : row.fecha,
+                            'cbarra'            : row.cbarra,
+                            'precio'            : row.importe,
+                            'descuento'         : row.descuento,
                             'tarjeta'           : tarjeta,
                             'tarjeta95'         : tarjeta * 0.95,
                             'efectivo'          : efectivo,

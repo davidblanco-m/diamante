@@ -28,6 +28,9 @@ Route::post('marcas/getMarca', 'MarcasController@getMarca');
 Route::post('marcas/updateMarca', 'MarcasController@updateMarca');
 Route::post('marcas/deleteMarca', 'MarcasController@deleteMarca');
 
+Route::post('marcas/getMarcaDescuentoList', 'MarcasController@getMarcaDescuentoList');
+Route::post('marcas/saveMarcaDescuentoList', 'MarcasController@saveMarcaDescuentoList');
+
 /* TIPOS DE PRODUCTOS */
 
 Route::get('tiposproductos', 'TiposproductosController@tiposproductos')->name('tiposproductos');
@@ -48,7 +51,7 @@ Route::post('productos/updateProducto', 'ProductosController@updateProducto');
 Route::post('productos/deleteProducto', 'ProductosController@deleteProducto');
 
 Route::post('productos/getProductoStockList', 'ProductosController@getProductoStockList');
-Route::post('productos/newProductoStockList', 'ProductosController@newProductoStockList');
+Route::post('productos/insertProductoStockList', 'ProductosController@insertProductoStockList');
 Route::post('productos/deleteProductoStockList', 'ProductosController@deleteProductoStockList');
 
 Route::post('productos/saveProductoImagen', 'ProductosController@saveProductoImagen');

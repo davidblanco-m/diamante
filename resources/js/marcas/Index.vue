@@ -46,22 +46,22 @@
                 <td>{{ props.item.celular }}</td>
                 <td>{{ props.item.email }}</td>
                 <td class="justify-center layout">
-                    <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="editMarca(props.item.id_marca)">
-                        <div class="v-btn__content">
-                            <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">edit</i>
-                        </div>
-                    </button>
-                    <button type="button" class="mr-0 ml-0 v-btn v-btn--icon theme--light" @click="deleteMarca(props.item.id_marca)">
-                        <div class="v-btn__content">
-                            <i aria-hidden="true" class="v-icon material-icons theme--light" style="font-size: 16px;">delete</i>
-                        </div>
-                    </button>
+                    <v-btn icon @click="editDescuento(props.item.id_marca)" class="mr-0 ml-0">
+                        <v-icon small>arrow_downward</v-icon>
+                    </v-btn>
+                    <v-btn icon @click="editMarca(props.item.id_marca)" class="mr-0 ml-0">
+                        <v-icon small>edit</v-icon>
+                    </v-btn>
+                    <v-btn icon @click="deleteMarca(props.item.id_marca)" class="mr-0 ml-0">
+                        <v-icon small>delete</v-icon>
+                    </v-btn>
                 </td>
             </template>
         </v-data-table>
     </v-card>
 
-    <save-marca></save-marca>
+    <edit-marca></edit-marca>
+    <edit-descuento></edit-descuento>
 
 </div>
 </template>
@@ -114,7 +114,12 @@
                         this.unblock_ui();
                     });
                 }
-            }
+            },
+
+            editDescuento : function(id_marca){
+                Global.$emit('editDescuento', id_marca);
+            },
+
         },
     }
 </script>

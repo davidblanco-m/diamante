@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Marca;
+use App\MarcaDescuento;
 use Illuminate\Http\Request;
+use DB;
 
 class MarcasController extends Controller{
 
@@ -33,5 +35,29 @@ class MarcasController extends Controller{
 
     public function deleteMarca(){
         return Marca::where('id_marca', request('id_marca'))->delete();
+    }
+
+    public function getMarcaDescuentoList(){
+        return MarcaDescuento::where('id_marca', request('id_marca'))->orderBy('id_marca_descuento', 'DESC')->get();
+    }
+
+    public function saveMarcaDescuentoList(){
+        try{
+            DB::beginTransaction();
+
+            MarcaDescuento::where('id_marca', request('id_marca'))->delete();
+
+            foreach (request('marcaDescuentoList') as $row) {
+                $row['id_marca_descuento']  = null;
+                $row['id_marca']            = request('id_marca');
+
+                MarcaDescuento::create($row);
+            }
+
+            DB::commit();
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
+        }
     }
 }

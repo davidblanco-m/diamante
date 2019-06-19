@@ -17,9 +17,7 @@ mix
 	.js('resources/js/index/index.js', 'public/js/')
 
 	.js('resources/js/marcas/marcas.js', 'public/js/')
-	.js('resources/js/tiposproductos/tiposproductos.js', 'public/js/')
 	.js('resources/js/productos/productos.js', 'public/js/')
-	.js('resources/js/cajas/cajas.js', 'public/js/')
 	.js('resources/js/corte/corte.js', 'public/js/')
 	.js('resources/js/ventas/ventas.js', 'public/js/')
 	.js('resources/js/reporte_ventas/reporte_ventas.js', 'public/js/')

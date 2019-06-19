@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Marca;
-use App\Tipoproducto;
 use App\Producto;
 use App\ProductoStock;
 use App\LogStock;
@@ -31,7 +30,6 @@ class ProductosController extends Controller{
     public function getData(){
         return [
             'marcaList'         => Marca::where('status', true)->orderBy('marca', 'DESC')->get(),
-            'tipoproductoList'  => Tipoproducto::where('status', true)->orderBy('nombre')->get()
         ];
     }
 
@@ -43,7 +41,6 @@ class ProductosController extends Controller{
     	return Producto::
             where('id_marca', request('id_marca'))
             ->where('status', request('status'))
-            ->with('tipoproducto')
             ->with('producto_stock_list')
             ->orderBy('nombre', 'DESC')
             ->get();
@@ -96,7 +93,7 @@ class ProductosController extends Controller{
             ->get();
     }
 
-    public function newProductoStockList(){
+    public function insertProductoStockList(){
         try{
             DB::beginTransaction();
 
@@ -218,8 +215,7 @@ class ProductosController extends Controller{
             if($data->count()){
                 foreach ($data as $row) {
                     if($row->nombre != null){
-                        $new_producto                   = [];
-                        $new_producto['id_tipoproducto']= $row->id_tipoproducto;
+                        $new_producto                   = [];                        
                         $new_producto['id_marca']       = request('id_marca');
                         $new_producto['nombre']         = $row->nombre;
                         $new_producto['descripcion']    = $row->descripcion;

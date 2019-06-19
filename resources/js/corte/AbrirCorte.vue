@@ -1,7 +1,7 @@
 <template>
 <div>
 	
-	<v-btn fab bottom right dark fixed @click.stop="newCorte()">
+	<v-btn fab bottom right dark fixed @click.stop="abrirCorte()">
 	    <v-icon>add</v-icon>
 	</v-btn>
 
@@ -49,7 +49,7 @@
         },
 
         methods: {
-            newCorte : function(){
+            abrirCorte : function(){
 	            this.corte      = {};
                 this.dialog     = true;
 	        },

@@ -58,7 +58,7 @@
                         <td>
                             <a @click="generateVentaDetalle(props.item.id_marca)">{{ props.item.marca }}</a>
                         </td>
-                        <td class="text-xs-right">${{ props.item.importe }}</td>
+                        <td class="text-xs-right">${{ props.item.importe - props.item.descuento }}</td>
                     </template>
                     <template v-slot:footer>
                         <td>
@@ -123,6 +123,8 @@
                         { text: 'Código de Barras', value: 'cbarra' },
                         { text: 'Fecha', value: 'fecha' },
                         { text: 'Importe', value: 'importe', align: 'right' },
+                        { text: 'Descuento', value: 'descuento', align: 'right' },
+                        { text: 'Total', value: 'total', align: 'right' },
                     ]"
                     :items="venta_detalle" 
                     hide-actions
@@ -137,9 +139,11 @@
                         <td>{{ props.item.cbarra }}</td>
                         <td>{{ props.item.fecha }}</td>
                         <td class="text-xs-right">${{ props.item.importe }}</td>
+                        <td class="text-xs-right">-${{ props.item.descuento }}</td>
+                        <td class="text-xs-right">${{ props.item.importe-props.item.descuento }}</td>
                     </template>
                     <template v-slot:footer>
-                        <td colspan="3">
+                        <td colspan="5">
                             <strong>TOTAL</strong>
                         </td>
                         <td class="text-xs-right">${{total_venta_detalle}}</td>
@@ -209,20 +213,23 @@
                 this.venta          = [];
                 this.total_venta    = 0;
                 this.ventaCargoList.forEach((row) => {
-                    var check   = this.venta.filter((obj) => { return obj.id_marca+"" === row.producto.marca.id_marca+""; })[0];
-                    var importe = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
+                    var check       = this.venta.filter((obj) => { return obj.id_marca+"" === row.producto.marca.id_marca+""; })[0];
+                    var importe     = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
+                    var descuento   = row.naturaleza == 'A' ? parseFloat(row.descuento*-1) : parseFloat(row.descuento);
 
                     if(check !== undefined){
-                        check.importe = check.importe + importe;
+                        check.importe   = check.importe + importe;
+                        check.descuento = check.descuento + descuento;
                     }else{
                         this.venta.push({ 
                             id_marca    : row.producto.marca.id_marca,
                             marca       : row.producto.marca.marca,
-                            importe     : importe
+                            importe     : importe,
+                            descuento   : descuento
                         });
                     }
 
-                    this.total_venta += importe;
+                    this.total_venta += (importe-descuento);
                 });
             },
 
@@ -258,16 +265,18 @@
                 this.total_venta_detalle    = 0;
                 this.ventaCargoList.forEach((row) => {
                     if(row.producto.marca.id_marca == id_marca){
-                        var importe = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
+                        var importe     = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
+                        var descuento   = row.naturaleza == 'A' ? parseFloat(row.descuento*-1) : parseFloat(row.descuento);
 
                         this.venta_detalle.push({
                             producto    : row.producto,
                             cbarra      : row.cbarra,
                             importe     : importe,
+                            descuento   : descuento,
                             fecha       : row.venta.fecha
                         });
 
-                        this.total_venta_detalle += importe;
+                        this.total_venta_detalle += (importe-descuento);
                     }
                 });
 

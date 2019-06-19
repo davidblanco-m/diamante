@@ -403,7 +403,6 @@ class ComposerStaticInitaa7e866daeeab150418e977c0a596cb8
     );
 
     public static $classMap = array (
-        'App\\Caja' => __DIR__ . '/../..' . '/app/Caja.php',
         'App\\Console\\Kernel' => __DIR__ . '/../..' . '/app/Console/Kernel.php',
         'App\\Corte' => __DIR__ . '/../..' . '/app/Corte.php',
         'App\\Exceptions\\Handler' => __DIR__ . '/../..' . '/app/Exceptions/Handler.php',
@@ -418,6 +417,7 @@ class ComposerStaticInitaa7e866daeeab150418e977c0a596cb8
         'App\\Http\\Controllers\\IndexController' => __DIR__ . '/../..' . '/app/Http/Controllers/IndexController.php',
         'App\\Http\\Controllers\\MarcasController' => __DIR__ . '/../..' . '/app/Http/Controllers/MarcasController.php',
         'App\\Http\\Controllers\\ProductosController' => __DIR__ . '/../..' . '/app/Http/Controllers/ProductosController.php',
+        'App\\Http\\Controllers\\ReporteVentasController' => __DIR__ . '/../..' . '/app/Http/Controllers/ReporteVentasController.php',
         'App\\Http\\Controllers\\TiposproductosController' => __DIR__ . '/../..' . '/app/Http/Controllers/TiposproductosController.php',
         'App\\Http\\Controllers\\VentasController' => __DIR__ . '/../..' . '/app/Http/Controllers/VentasController.php',
         'App\\Http\\Kernel' => __DIR__ . '/../..' . '/app/Http/Kernel.php',
@@ -428,6 +428,7 @@ class ComposerStaticInitaa7e866daeeab150418e977c0a596cb8
         'App\\Http\\Middleware\\TrimStrings' => __DIR__ . '/../..' . '/app/Http/Middleware/TrimStrings.php',
         'App\\Http\\Middleware\\TrustProxies' => __DIR__ . '/../..' . '/app/Http/Middleware/TrustProxies.php',
         'App\\Http\\Middleware\\VerifyCsrfToken' => __DIR__ . '/../..' . '/app/Http/Middleware/VerifyCsrfToken.php',
+        'App\\LogStock' => __DIR__ . '/../..' . '/app/LogStock.php',
         'App\\Marca' => __DIR__ . '/../..' . '/app/Marca.php',
         'App\\Producto' => __DIR__ . '/../..' . '/app/Producto.php',
         'App\\ProductoStock' => __DIR__ . '/../..' . '/app/ProductoStock.php',
@@ -438,6 +439,9 @@ class ComposerStaticInitaa7e866daeeab150418e977c0a596cb8
         'App\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/app/Providers/RouteServiceProvider.php',
         'App\\Tipoproducto' => __DIR__ . '/../..' . '/app/Tipoproducto.php',
         'App\\User' => __DIR__ . '/../..' . '/app/User.php',
+        'App\\Venta' => __DIR__ . '/../..' . '/app/Venta.php',
+        'App\\VentaAbono' => __DIR__ . '/../..' . '/app/VentaAbono.php',
+        'App\\VentaCargo' => __DIR__ . '/../..' . '/app/VentaCargo.php',
         'BeyondCode\\DumpServer\\DumpServerCommand' => __DIR__ . '/..' . '/beyondcode/laravel-dump-server/src/DumpServerCommand.php',
         'BeyondCode\\DumpServer\\DumpServerServiceProvider' => __DIR__ . '/..' . '/beyondcode/laravel-dump-server/src/DumpServerServiceProvider.php',
         'BeyondCode\\DumpServer\\Dumper' => __DIR__ . '/..' . '/beyondcode/laravel-dump-server/src/Dumper.php',

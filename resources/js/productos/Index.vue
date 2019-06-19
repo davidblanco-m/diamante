@@ -71,7 +71,6 @@
                 { text: 'Nombre', value: 'nombre' },
                 { text: 'Descripción', value: 'descripcion' },
                 { text: 'Precio', value: 'precio' },
-                { text: 'Tipo de Producto', value: 'tipoproducto' },
                 { text: 'Existencia', value: 'existencia', align: 'center' },
                 { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
             ]"
@@ -87,7 +86,6 @@
                 <td>{{ props.item.nombre }}</td>
                 <td>{{ props.item.descripcion }}</td>
                 <td>{{ props.item.precio }}</td>
-                <td>{{ props.item.tipoproducto.nombre }}</td>
                 <td class="text-xs-center">{{ props.item.producto_stock_list.length }}</td>
                 <td class="justify-center layout">
                     <v-tooltip top>
@@ -110,7 +108,7 @@
 
                     <v-tooltip top>
                         <template v-slot:activator="{ on }">
-                            <v-btn icon @click="deleteProductoStock(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
+                            <v-btn icon @click="removeProductoStock(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
                                 <v-icon small>cloud_download</v-icon>
                             </v-btn>
                         </template>
@@ -139,11 +137,11 @@
         </v-data-table>
     </v-card>
     
-    <save-producto v-show="currentMarca!='' && currentMarca!=null" :marca="currentMarca" :tipoproductoList="tipoproductoList"></save-producto>
+    <edit-producto v-show="currentMarca!='' && currentMarca!=null" :marca="currentMarca"></edit-producto>
     <import-producto-list v-show="currentMarca!='' && currentMarca!=null" :marca="currentMarca"></import-producto-list>
     <get-producto-stock></get-producto-stock>    
     <add-producto-stock></add-producto-stock>    
-    <delete-producto-stock></delete-producto-stock>    
+    <remove-producto-stock></remove-producto-stock>    
 
 </div>
 </template>
@@ -160,7 +158,6 @@
 
                 currentMarca            : '',
                 marcaList               : [],
-                tipoproductoList        : [],
 
             	status       	         : 1,
                 search                   : '',
@@ -201,7 +198,6 @@
                 this.block_ui();
                 axios.post('productos/getData').then(response => {
                     this.marcaList              = response.data['marcaList'];
-                    this.tipoproductoList       = response.data['tipoproductoList'];
                 }).catch(error => {
                     this.show_message('error', 'Oops! Algo salió mal');
                 }).then(() => {
@@ -233,8 +229,8 @@
                 Global.$emit('addProductoStock', id_producto);
             },
 
-            deleteProductoStock : function(id_producto){
-                Global.$emit('deleteProductoStock', id_producto);
+            removeProductoStock : function(id_producto){
+                Global.$emit('removeProductoStock', id_producto);
             },
 
         	editProducto : function(id_producto){

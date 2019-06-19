@@ -9,6 +9,7 @@ use App\Venta;
 use App\VentaCargo;
 use App\VentaAbono;
 use App\LogStock;
+use App\MarcaDescuento;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
@@ -33,11 +34,16 @@ class VentasController extends Controller{
     	$found 		= ProductoStock::
                         where('cbarra', request('cbarra'))
                         ->whereNotIn('id_producto_stock', request('currentProductoStockList'))
-                        ->with('producto')
+                        ->with('producto.marca')
                         ->first();
 
     	if($found){
-    		$output = $found;
+            $marcaDescuentoList = MarcaDescuento::where('id_marca', $found->producto->id_marca)->get();
+
+    		$output = [
+                'productoStock'         => $found,
+                'marcaDescuentoList'    => $marcaDescuentoList
+            ];
     	}else{
     		$output = 'No se encontró existencia de: '.request('cbarra');
     	}

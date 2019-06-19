@@ -34,19 +34,8 @@
                                 label="Precio" 
                             ></v-text-field>
                         </v-flex>
-                        <v-flex xs12 sm6>
-                            <v-select 
-                                v-model="producto.id_tipoproducto"
-                                :items="tipoproductoList" 
-                                item-text="nombre" 
-                                item-value="id_tipoproducto" 
-                                label="Tipo de Producto"
-                                :rules="[required]" 
-                            >
-                            </v-select>
-                        </v-flex>
 
-                        <v-flex xs12 sm12>
+                        <v-flex xs12 sm6>
                             <v-switch v-model="producto.status" label="Status"></v-switch>
                         </v-flex>
                     </v-layout>
@@ -66,7 +55,7 @@
 
 <script>
     export default {
-        props: ['marca', 'tipoproductoList'],
+        props: ['marca'],
 
         data(){
             return {

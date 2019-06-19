@@ -20,6 +20,7 @@
                                 ref="marcaNombre"
                             ></v-text-field>
                         </v-flex>
+
                         <v-flex xs12 sm6>
                             <v-text-field 
                                 v-model="marca.codigo" 
@@ -69,6 +70,7 @@
                                 </v-date-picker>
                             </v-dialog>
                         </v-flex>
+
                         <v-flex xs12 sm6>
                             <v-text-field 
                                 v-model="marca.lugar_nacimiento" 
@@ -85,6 +87,7 @@
                                 :mask="'phone'"
                             ></v-text-field>
                         </v-flex>
+                        
                         <v-flex xs12 sm6>
                             <v-text-field 
                                 v-model="marca.email" 

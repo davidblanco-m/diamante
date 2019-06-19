@@ -26,7 +26,7 @@
             <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn flat color="primary" @click="dialog = false;">Cancelar</v-btn>
-                <v-btn flat @click="newProductoStockList()">Guardar</v-btn>
+                <v-btn flat @click="insertProductoStockList()">Guardar</v-btn>
             </v-card-actions>
          </v-card>
     </v-dialog>  
@@ -70,14 +70,14 @@
 	            this.cbarra = '';
 	        },
 
-	        newProductoStockList : function(id_producto){
+	        insertProductoStockList : function(id_producto){
 	        	if(this.productoStockList.length == 0){
 	        		alert('Debes agregar algún producto');
 	        		return;
 	        	}
 
 	            this.$root.block_ui();
-	            axios.post('productos/newProductoStockList', {
+	            axios.post('productos/insertProductoStockList', {
 	                'id_producto'       	: this.current_id_product,
 	                'productoStockList' 	: this.productoStockList
 	            }).then(response => {

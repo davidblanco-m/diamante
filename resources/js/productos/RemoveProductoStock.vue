@@ -50,13 +50,13 @@
         },
 
         mounted() {
-            Global.$on('deleteProductoStock', (id_producto) => {
-            	this.deleteProductoStock(id_producto);
+            Global.$on('removeProductoStock', (id_producto) => {
+            	this.removeProductoStock(id_producto);
             });
         },
 
         methods: {
-	        deleteProductoStock : function(id_producto){
+	        removeProductoStock : function(id_producto){
 	            this.current_id_product         = id_producto;
                 this.motivo                     = '';
                 this.productoStockList_todelete = [];
@@ -84,6 +84,11 @@
 	        deleteProductoStockList : function(id_producto){
                 if(this.motivo == ''){
                     alert('El motivo es obligatorio');
+                    return;
+                }
+
+                if(this.productoStockList_todelete.length == 0){
+                    alert('Debes eliminar al menos 1 código de barras');
                     return;
                 }
 

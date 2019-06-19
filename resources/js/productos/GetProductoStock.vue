@@ -7,7 +7,7 @@
             
             <v-container>
                 <v-data-table 
-                     :headers="[
+                    :headers="[
                         { text: 'Código de Barra', value: 'cbarra' },
                         { text: 'Fecha', value: 'fecha' },
                     ]"

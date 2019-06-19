@@ -27,7 +27,7 @@ class ReporteVentasController extends Controller{
                 m.marca,
                 exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
                 count(*) as cantidad,
-                sum(importe) as importe
+                sum(importe-descuento) as importe
             from 
                 venta_cargo vc
                 left join producto p        on p.id_producto = vc.id_producto
@@ -50,7 +50,7 @@ class ReporteVentasController extends Controller{
                 p.nombre,
                 exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
                 count(*) as cantidad,
-                sum(importe) as importe
+                sum(importe-descuento) as importe
             from 
                 venta_cargo vc
                 left join producto p        on p.id_producto = vc.id_producto
@@ -75,6 +75,8 @@ class ReporteVentasController extends Controller{
                 exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
                 vc.cantidad,
                 vc.importe,
+                vc.descuento,
+                vc.cbarra,
                 v.fecha
             from 
                 venta_cargo vc
