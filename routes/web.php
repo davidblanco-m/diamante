@@ -32,14 +32,14 @@ Route::post('marcas/getMarcaDescuentoList', 'MarcasController@getMarcaDescuentoL
 Route::post('marcas/saveMarcaDescuentoList', 'MarcasController@saveMarcaDescuentoList');
 
 /* TIPOS DE PRODUCTOS */
-
+/*
 Route::get('tiposproductos', 'TiposproductosController@tiposproductos')->name('tiposproductos');
 Route::post('tiposproductos/getTipoproductoList', 'TiposproductosController@getTipoproductoList');
 Route::post('tiposproductos/insertTipoproducto', 'TiposproductosController@insertTipoproducto');
 Route::post('tiposproductos/getTipoproducto', 'TiposproductosController@getTipoproducto');
 Route::post('tiposproductos/updateTipoproducto', 'TiposproductosController@updateTipoproducto');
 Route::post('tiposproductos/deleteTipoproducto', 'TiposproductosController@deleteTipoproducto');
-
+*/
 /* PRODUCTOS ROUTES */
 
 Route::get('productos', 'ProductosController@productos')->name('productos');

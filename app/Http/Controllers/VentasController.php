@@ -19,6 +19,7 @@ class VentasController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
+        $this->middleware('role:admin,cajero');
     }
     
     public function ventas(){
@@ -26,7 +27,8 @@ class VentasController extends Controller{
     }
 
     public function getCorte(){
-        return Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+        //return Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+        return Corte::whereNull('fecha_cerrar')->first();
     }
 
     public function getProductoStock(){
@@ -57,7 +59,8 @@ class VentasController extends Controller{
 
             /* GET CORTE */
 
-            $corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+            //$corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+            $corte = Corte::whereNull('fecha_cerrar')->first();
 
             /* VENTA */
 

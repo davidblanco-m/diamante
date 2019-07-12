@@ -359,15 +359,14 @@
 	                cbarra 						: this.cbarra,
 	                currentProductoStockList 	: this.getCurrentProductoStockList()
 	            }).then(response => {
-	                var producto_stock 	= response.data.productoStock;
 
-	                console.log(response.data);
-
-	                if(typeof producto_stock === 'string'){
-	                	this.$root.show_message('error', producto_stock);
+	                if(typeof response.data === 'string'){
+	                	this.$root.show_message('error', response.data);
 	                	this.cbarra = '';
 	                }else{
-	                	var new_cargo 	= {
+	                	var producto_stock 	= response.data.productoStock;
+
+	                	var new_cargo 		= {
 		                	'id_producto_stock' 	: producto_stock.id_producto_stock,
 		                	'id_venta_cargo' 		: this.current_id_venta_cargo * -1,
 		                	'id_producto' 			: producto_stock.id_producto,
