@@ -24,6 +24,16 @@
     <!-- Styles -->
     <link href="https://cdn.jsdelivr.net/npm/vuetify/dist/vuetify.min.css" rel="stylesheet">
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    
+    @auth
+        @if (Auth::user()->role != 'admin')
+            <style scoped>
+                .marca_producto{
+                    display: none !important;
+                }
+            </style>
+        @endif
+    @endauth
 
 </head>
 <body @stack('body')>

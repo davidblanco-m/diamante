@@ -1403,8 +1403,8 @@ var render = function() {
                                               attrs: { icon: "" },
                                               on: {
                                                 click: function($event) {
-                                                  return _vm.editDescuento(
-                                                    _vm.props.item.id_marca
+                                                  return _vm.removeProducto(
+                                                    row.id_venta_cargo
                                                   )
                                                 }
                                               }
@@ -1412,16 +1412,7 @@ var render = function() {
                                             [
                                               _c(
                                                 "v-icon",
-                                                {
-                                                  attrs: { small: "" },
-                                                  on: {
-                                                    click: function($event) {
-                                                      return _vm.removeProducto(
-                                                        row.id_venta_cargo
-                                                      )
-                                                    }
-                                                  }
-                                                },
+                                                { attrs: { small: "" } },
                                                 [_vm._v("cancel")]
                                               )
                                             ],
@@ -1470,10 +1461,16 @@ var render = function() {
                                           _c("v-list-tile-sub-title", [
                                             _vm._v(
                                               "\n\t\t\t\t\t\t\t\t\t\t\t" +
-                                                _vm._s(row.descripcion) +
-                                                " de " +
-                                                _vm._s(row.marca) +
-                                                "\n\t\t\t\t\t\t\t\t\t\t"
+                                                _vm._s(row.descripcion)
+                                            ),
+                                            _c(
+                                              "span",
+                                              { staticClass: "marca_producto" },
+                                              [
+                                                _vm._v(
+                                                  " de " + _vm._s(row.marca)
+                                                )
+                                              ]
                                             )
                                           ])
                                         ],

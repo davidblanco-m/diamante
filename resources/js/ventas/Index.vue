@@ -32,8 +32,8 @@
 							<v-list>
 								<v-list-tile avatar >
 									<v-list-tile-action>
-										<v-btn icon @click="editDescuento(props.item.id_marca)" class="mr-0 ml-0">
-											<v-icon small @click="removeProducto(row.id_venta_cargo)" >cancel</v-icon>
+										<v-btn icon @click="removeProducto(row.id_venta_cargo)" class="mr-0 ml-0">
+											<v-icon small>cancel</v-icon>
 										</v-btn>
 									</v-list-tile-action>
 									<v-list-tile-content>
@@ -45,7 +45,7 @@
 											{{row.nombre}}
 										</v-list-tile-title>
 										<v-list-tile-sub-title>
-											{{row.descripcion}} de {{row.marca}}
+											{{row.descripcion}}<span class="marca_producto"> de {{row.marca}}</span>
 										</v-list-tile-sub-title>
 									</v-list-tile-content>
 									<v-list-tile-action>
