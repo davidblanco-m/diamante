@@ -9,6 +9,7 @@ use App\Venta;
 use App\VentaCargo;
 use App\VentaAbono;
 use App\LogStock;
+use App\LogCargo;
 use App\MarcaDescuento;
 use Illuminate\Http\Request;
 use Auth;
@@ -27,9 +28,12 @@ class VentasController extends Controller{
     }
 
     public function getCorte(){
-        //return Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
         return Corte::whereNull('fecha_cerrar')->first();
     }
+
+/* ====================================================================== *
+        GET PRODUCTO STOCK
+ * ====================================================================== */    
 
     public function getProductoStock(){
     	$output 	= '';
@@ -40,10 +44,27 @@ class VentasController extends Controller{
                         ->first();
 
     	if($found){
+
+            // Descuentos de la marca
             $marcaDescuentoList = MarcaDescuento::where('id_marca', $found->producto->id_marca)->get();
 
-    		$output = [
+            // Guardar busqueda
+            $corte      =  Corte::whereNull('fecha_cerrar')->first();
+            $logCargo   = LogCargo::create([
+                'id_corte'          => $corte->id_corte,
+                'id_producto_stock' => $found->id_producto_stock,
+                'id_producto'       => $found->id_producto,
+                'cbarra'            => $found->cbarra,
+                'nombre'            => $found->producto->nombre,
+                'descripcion'       => $found->producto->descripcion,
+                'precio'            => $found->producto->precio,
+                'id_user'           => Auth::id(),
+            ]);
+
+            // Output
+            $output = [
                 'productoStock'         => $found,
+                'id_log_cargo'          => $logCargo->id_log_cargo,
                 'marcaDescuentoList'    => $marcaDescuentoList
             ];
     	}else{
@@ -53,13 +74,16 @@ class VentasController extends Controller{
     	return $output;
     }
 
+/* ====================================================================== *
+        VENTA
+ * ====================================================================== */    
+
     public function saveVenta(){
         try{
             DB::beginTransaction();
 
             /* GET CORTE */
 
-            //$corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
             $corte = Corte::whereNull('fecha_cerrar')->first();
 
             /* VENTA */
@@ -89,6 +113,12 @@ class VentasController extends Controller{
                 }
             }
 
+            /* BORRAR DE LOG_CARGO */
+
+            foreach (request('ventaCargoList') as $row) {
+                LogCargo::where('id_log_cargo', $row['id_log_cargo'])->first()->delete();
+            }
+
             if($msg != ''){
                 DB::rollback();
                 return $msg;
@@ -109,6 +139,20 @@ class VentasController extends Controller{
             'descripcion'       => $descripcion,
             'cbarra'            => $cbarras
         ]);
+    }
+
+/* ====================================================================== *
+        GET LOG CARGO
+ * ====================================================================== */    
+
+    public function getLogCargoList(){
+
+        $corte = Corte::whereNull('fecha_cerrar')->first();
+
+        return LogCargo::
+            where('id_corte', $corte->id_corte)
+            ->orderBy('created_at', 'DESC')
+            ->get();
     }
 
 }

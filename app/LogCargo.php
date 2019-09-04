@@ -1,0 +1,23 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class LogCargo extends Model{
+    protected $table 		= 'log_cargo';
+	protected $primaryKey 	= 'id_log_cargo';
+    protected $fillable 	= ['id_log_cargo', 'id_corte', 'id_producto_stock', 'id_producto', 'cbarra', 'nombre', 'descripcion', 'precio', 'id_user'];
+
+    public function corte(){
+        return $this->belongsTo('App\Corte', 'id_corte', 'id_corte');
+    }
+
+    public function producto(){
+        return $this->belongsTo('App\Producto', 'id_producto', 'id_producto');
+    }
+
+    public function user(){
+        return $this->belongsTo('App\User', 'id_user', 'id');
+    }
+}

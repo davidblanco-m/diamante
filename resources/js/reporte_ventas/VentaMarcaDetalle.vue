@@ -6,63 +6,65 @@
             <v-card-title class="grey lighten-4 py-4 title">Detalles</v-card-title>
             
             <v-container>
-                <v-data-table 
-                     :headers="[
-                        { text: 'Producto', value: 'producto' },
-                        { text: 'Código de Barra', value: 'cbarra' },
-                        { text: 'Fecha', value: 'fecha' },
-                        { text: 'Precio', value: 'precio', align: 'right' },
-                        { text: 'Efectivo', value: 'efectivo', align: 'right' },
-                        { text: 'Tarjeta', value: 'tarjeta', align: 'right' },
-                        { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
-                    ]"
-                    :items="venta" 
-                    :pagination.sync="pagination"
-                    hide-actions
-                    flat
-                >
-                    <template v-slot:items="props">
-                        <td>
-                        	{{ props.item.nombre }}
-                        	<br>
-                        	<small>{{ props.item.descripcion }}</small>
-                        </td>
-                        <td>{{ props.item.cbarra }}</td>
-                        <td>{{ props.item.fecha }}</td>
-                        <td class="text-xs-right">
-                            <div>
-                                ${{ props.item.precio | number_format }} 
-                            </div>
-                            <small class="red--text" v-show="props.item.descuento>0">-${{ props.item.descuento | number_format }}</small>
-                        </td>
-                        <td class="text-xs-right">${{ props.item.efectivo | number_format }}</td>
-                        <td class="text-xs-right">
-                            <v-tooltip top>
-                                <template v-slot:activator="{ on }">
-                                    <span v-on="on">
-                                        ${{ props.item.tarjeta95 | number_format }}
-                                    </span>
-                                </template>
-                                <span>${{ props.item.tarjeta | number_format }}</span>
-                            </v-tooltip>
-                        </td>
-                        <td class="text-xs-right">${{ props.item.efectivo_tarjeta | number_format }}</td>
-                    </template>
-                    <template v-slot:footer>
-                        <td colspan="4">
-                            <strong>TOTAL</strong>
-                        </td>
-                        <td class="text-xs-right">${{ total_efectivo | number_format }}</td>
-                        <td class="text-xs-right">${{ total_tarjeta | number_format }}</td>
-                        <td class="text-xs-right">${{ total | number_format }}</td>
-                    </template>
-                </v-data-table>
+
+                 <v-simple-table>
+                    <thead>
+                        <tr>
+                            <th class="text-left">Producto</th>
+                            <th class="text-left">Código de Barra</th>
+                            <th class="text-left">Fecha</th>
+                            <th class="text-right">Precio</th>
+                            <th class="text-right">Efectivo</th>
+                            <th class="text-right">Tarjeta</th>
+                            <th class="text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in venta" :key="item.id_venta">
+                            <td>
+                                {{ item.nombre }}
+                                <br>
+                                <small>{{ item.descripcion }}</small>
+                            </td>
+                            <td>{{ item.cbarra }}</td>
+                            <td>{{ item.fecha }}</td>
+                            <td class="text-right">
+                                <div>
+                                    ${{ item.precio | number_format }} 
+                                </div>
+                                <small class="red--text" v-show="item.descuento>0">-${{ item.descuento | number_format }}</small>
+                            </td>
+                            <td class="text-right">${{ item.efectivo | number_format }}</td>
+                            <td class="text-right">
+                                <v-tooltip top>
+                                    <template v-slot:activator="{ on }">
+                                        <span v-on="on">
+                                            ${{ item.tarjeta95 | number_format }}
+                                        </span>
+                                    </template>
+                                    <span>${{ item.tarjeta | number_format }}</span>
+                                </v-tooltip>
+                            </td>
+                            <td class="text-right">${{ item.efectivo_tarjeta | number_format }}</td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="4">
+                                <strong>TOTAL</strong>
+                            </td>
+                            <td class="text-right">${{ total_efectivo | number_format }}</td>
+                            <td class="text-right">${{ total_tarjeta | number_format }}</td>
+                            <td class="text-right">${{ total | number_format }}</td>
+                        </tr>
+                    </tbody>
+                </v-simple-table>
+
             </v-container>
 
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn flat color="primary" @click="dialog = false;">Cancelar</v-btn>
-                <v-btn flat @click="insertCorte()">Guardar</v-btn>
+                <v-btn text color="primary" @click="dialog = false;">Cancelar</v-btn>
+                <v-btn text @click="insertCorte()">Guardar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -74,12 +76,6 @@
     export default {
         data(){
             return {
-            	pagination: {
-          			'sortBy'       : 'importe',
-          			'descending'   : true,
-                    'rowsPerPage'  : -1
-        		},
-
                 dialog              : false,
                 
                 venta               : [],

@@ -94,9 +94,13 @@
 /***/ (function(module, exports) {
 
 new Vue({
-  el: '#app'
+  el: '#app',
+  vuetify: new Vuetify({
+    icons: {
+      iconfont: 'mdiSvg'
+    }
+  })
 });
-$('.v-content .v-content__wrap .container').addClass('fill-height'); // Class so its vertically center in the page
 
 /***/ }),
 

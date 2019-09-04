@@ -16,37 +16,44 @@
             { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
         ]"
         :items="venta" 
-        :pagination.sync="pagination"
+        :sort-by="'efectivo_tarjeta'"
+        :sort-desc="true"
         class="elevation-1" 
-        hide-actions
+        hide-default-footer
+        disable-pagination
     >
-        <template v-slot:items="props">
-            <td>
-                <a @click="getVentaMarcaDetalle(props.item.id_producto)">
-                	{{ props.item.nombre }}
-                </a>
-            </td>
-            <td class="text-xs-right">{{ props.item.cantidad }}</td>
-            <td class="text-xs-right">${{ props.item.efectivo | number_format }}</td>
-            <td class="text-xs-right">
-                <v-tooltip top>
-                    <template v-slot:activator="{ on }">
-                        <span v-on="on">
-                            ${{ props.item.tarjeta95 | number_format }}
-                        </span>
-                    </template>
-                    <span>${{ props.item.tarjeta | number_format }}</span>
-                </v-tooltip>
-            </td>
-            <td class="text-xs-right">${{ props.item.efectivo_tarjeta | number_format }}</td>
+        <template v-slot:item.producto="{ item }">
+            <a @click="getVentaMarcaDetalle(item.id_producto)">
+                {{ item.nombre }}
+            </a>
         </template>
-        <template v-slot:footer>
+
+        <template v-slot:item.efectivo="{ item }">
+            ${{ item.efectivo | number_format }}
+        </template>
+
+        <template v-slot:item.tarjeta="{ item }">
+            <v-tooltip top>
+                <template v-slot:activator="{ on }">
+                    <span v-on="on">
+                        ${{ item.tarjeta95 | number_format }}
+                    </span>
+                </template>
+                <span>${{ item.tarjeta | number_format }}</span>
+            </v-tooltip>
+        </template>
+
+        <template v-slot:item.efectivo_tarjeta="{ item }">
+            ${{ item.efectivo_tarjeta | number_format }}
+        </template>
+
+        <template v-slot:body.append>
             <td colspan="2">
                 <strong>TOTAL</strong>
             </td>
-            <td class="text-xs-right">${{ total_efectivo | number_format }}</td>
-            <td class="text-xs-right">${{ total_tarjeta | number_format }}</td>
-            <td class="text-xs-right">${{ total | number_format }}</td>
+            <td class="text-right">${{ total_efectivo | number_format }}</td>
+            <td class="text-right">${{ total_tarjeta | number_format }}</td>
+            <td class="text-right">${{ total | number_format }}</td>
         </template>
     </v-data-table>
 
@@ -59,12 +66,7 @@
     export default {
         data(){
             return {
-            	pagination: {
-          			'sortBy'       : 'importe',
-          			'descending'   : true,
-                    'rowsPerPage'  : -1
-        		},
-
+            	
                 from_date           : '',
                 till_date           : '',
                 id_marca            : '',

@@ -8,23 +8,19 @@
     <v-card>
         <v-card-title class="pa-0">
 
-            <v-layout row wrap>
-                <v-flex xs12 sm12 class="pa-2">
-                    <v-select
-                        box
-                        hide-details
-                        :items="[
-                            { value: 1, text: 'Activas' },
-                            { value: 0, text: 'Inactivas' },
-                        ]"
-                        item-text="text"
-                        item-value="value"
-                        v-model="status"
-                        @change="getMarcaList()"
-                        label="Estado"
-                    ></v-select>
-                </v-flex>
-            </v-layout>
+            <v-select
+                filled
+                hide-details
+                :items="[
+                    { value: 1, text: 'Activas' },
+                    { value: 0, text: 'Inactivas' },
+                ]"
+                item-text="text"
+                item-value="value"
+                v-model="status"
+                @change="getMarcaList()"
+                label="Estado"
+            ></v-select>
 
         </v-card-title>
         <v-data-table
@@ -37,31 +33,26 @@
                 { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
             ]"
             :items="marcaList"
-            :rows-per-page-items="[50, 80, 100]"
+            :items-per-page="100"
         >
-            <template v-slot:items="props">
-                <td>{{ props.item.codigo }}</td>
-                <td>{{ props.item.marca }}</td>
-                <td>{{ props.item.nombre_responsable }}</td>
-                <td>{{ props.item.celular }}</td>
-                <td>{{ props.item.email }}</td>
-                <td class="justify-center layout">
-                    <v-btn icon @click="editDescuento(props.item.id_marca)" class="mr-0 ml-0">
-                        <v-icon small>arrow_downward</v-icon>
-                    </v-btn>
-                    <v-btn icon @click="editMarca(props.item.id_marca)" class="mr-0 ml-0">
-                        <v-icon small>edit</v-icon>
-                    </v-btn>
-                    <v-btn icon @click="deleteMarca(props.item.id_marca)" class="mr-0 ml-0">
-                        <v-icon small>delete</v-icon>
-                    </v-btn>
-                </td>
+            <template v-slot:item.acciones="{ item }">
+                <v-btn icon @click="editDescuento(item.id_marca)" class="mr-0 ml-0">
+                    <v-icon small>arrow_downward</v-icon>
+                </v-btn>
+                <v-btn icon @click="editMarca(item.id_marca)" class="mr-0 ml-0">
+                    <v-icon small>edit</v-icon>
+                </v-btn>
+                <v-btn icon @click="deleteMarca(item.id_marca)" class="mr-0 ml-0">
+                    <v-icon small>delete</v-icon>
+                </v-btn>
             </template>
         </v-data-table>
     </v-card>
 
-    <edit-marca></edit-marca>
-    <edit-descuento></edit-descuento>
+    <input type="text" ref="jaja">
+
+    <marca></marca>
+    <descuento></descuento>
 
 </div>
 </template>
@@ -87,31 +78,31 @@
             },
 
             getMarcaList : function(){
-                this.block_ui();
+                this.$root.block_ui();
                 axios.post('marcas/getMarcaList', {
                     'status' : this.status
                 }).then(response => {
                     this.marcaList = response.data;
                 }).catch(error => {
-                    this.show_message('error', 'Oops! Algo salió mal');
+                    this.$root.show_message('error', 'Oops! Algo salió mal');
                 }).then(() => {
-                    this.unblock_ui();
+                    this.$root.unblock_ui();
                 });
             },
 
             deleteMarca : function(id_marca){
                 if(confirm("¿Estás seguro?")){
-                    this.block_ui();
+                    this.$root.block_ui();
                     axios.post('marcas/deleteMarca', {
                         id_marca : id_marca
                     }).then(response => {
                         Global.$emit('getMarcaList');
                         
-                        this.show_message('success', 'La marca fue eliminada correctamente');
+                        this.$root.show_message('success', 'La marca fue eliminada correctamente');
                     }).catch(error => {
-                        this.show_message('error', 'Oops, algo salió mal');
+                        this.$root.show_message('error', 'Oops, algo salió mal');
                     }).then(() => {
-                        this.unblock_ui();
+                        this.$root.unblock_ui();
                     });
                 }
             },

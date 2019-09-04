@@ -5,7 +5,7 @@
 
     <br>
 	
-	<v-alert :value="true" color="info" icon="info" outline v-show="currentCorte=='' || currentCorte==null">
+	<v-alert :value="true" color="info" icon="info" outlined v-show="currentCorte=='' || currentCorte==null">
         No tienes un corte abierto
     </v-alert>
 
@@ -18,22 +18,20 @@
  * ====================================================================== */
 -->    
 
-    <v-alert :value="true" color="success" icon="check_circle" outline v-if="currentCorte!='' && currentCorte!=null">
-        <v-layout row wrap>
-            <v-flex xs12 sm6>
+    <v-alert :value="true" color="success" icon="check_circle" outlined v-if="currentCorte!='' && currentCorte!=null">
+        <v-row no-gutters>
+            <v-col class="grow">
                 Corte {{currentCorte.id_corte}}
-            </v-flex>
-            <v-flex xs12 sm6 class="text-xs-right">
+            </v-col>
+            <v-col class="shrink text-no-wrap">
                 Fecha Apertura: {{currentCorte.fecha_abrir}}
-            </v-flex>
-        </v-layout>
+            </v-col>
+        </v-row>
     </v-alert>
     
-    <br>
-
-    <v-container fluid grid-list-xl pa-0 v-show="currentCorte!='' && currentCorte!=null">
-        <v-layout row wrap>
-            <v-flex xs12 sm6>
+    <v-container grid-list-xl pa-0 v-show="currentCorte!='' && currentCorte!=null">
+        <v-row>
+            <v-col cols="12" sm="12" md="6">
 
             <!--
             /* ====================================================================== *
@@ -45,31 +43,35 @@
                     <v-toolbar-title>Venta</v-toolbar-title>
                 </v-toolbar>
 
-                 <v-data-table 
-                     :headers="[
-                        { text: 'Marca', value: 'marca' },
-                        { text: 'Importe', value: 'importe', align: 'right' },
-                    ]"
-                    :items="venta" 
-                    class="elevation-1" 
-                    hide-actions
-                >
-                    <template v-slot:items="props">
-                        <td>
-                            <a @click="generateVentaDetalle(props.item.id_marca)">{{ props.item.marca }}</a>
-                        </td>
-                        <td class="text-xs-right">${{ props.item.importe - props.item.descuento }}</td>
-                    </template>
-                    <template v-slot:footer>
-                        <td>
-                            <strong>TOTAL</strong>
-                        </td>
-                        <td class="text-xs-right">${{total_venta}}</td>
-                    </template>
-                </v-data-table>
+                <v-simple-table class="elevation-1">
+                    <thead>
+                        <tr>
+                            <th class="text-left" style="width: 100%;">Marca</th>
+                            <th class="text-left">Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="2" v-show="venta.length == 0" class="text-center">No se encontraron registros</td>
+                        </tr>
+                        <tr v-for="item in venta" :key="item.marca">
+                            <td>
+                                <a @click="generateVentaDetalle(item.id_marca)">{{ item.marca }}</a>
+                            </td>
+                            <td class="text-xs-right">${{ item.importe - item.descuento }}</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>TOTAL</strong>
+                            </td>
+                            <td class="text-xs-right">${{total_venta}}</td>
+                        </tr>
+                    </tbody>
+                </v-simple-table>
 
-            </v-flex>
-            <v-flex xs12 sm6>
+
+            </v-col>
+            <v-col cols="12" sm="12" md="6">
 
             <!--
             /* ====================================================================== *
@@ -81,29 +83,32 @@
                     <v-toolbar-title>Dinero</v-toolbar-title>
                 </v-toolbar>
 
-                 <v-data-table 
-                     :headers="[
-                        { text: 'Tipo', value: 'marca' },
-                        { text: 'Importe', value: 'importe', align: 'right' },
-                    ]"
-                    :items="dinero" 
-                    class="elevation-1" 
-                    hide-actions
-                >
-                    <template v-slot:items="props">
-                        <td>{{ props.item.tipo }}</td>
-                        <td class="text-xs-right">${{ props.item.importe }}</td>
-                    </template>
-                    <template v-slot:footer>
-                        <td>
-                            <strong>TOTAL</strong>
-                        </td>
-                        <td class="text-xs-right">${{total_dinero}}</td>
-                    </template>
-                </v-data-table>
+                <v-simple-table class="elevation-1">
+                    <thead>
+                        <tr>
+                            <th class="text-left" style="width: 100%;">Tipo</th>
+                            <th class="text-left">Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="2" v-show="dinero.length == 0" class="text-center">No se encontraron registros</td>
+                        </tr>
+                        <tr v-for="item in dinero" :key="item.marca">
+                            <td>{{ item.tipo }}</td>
+                            <td class="text-xs-right">${{ item.importe }}</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>TOTAL</strong>
+                            </td>
+                            <td class="text-xs-right">${{total_dinero}}</td>
+                        </tr>
+                    </tbody>
+                </v-simple-table>
 
-            </v-flex>
-        </v-layout>
+            </v-col>
+        </v-row>
     </v-container>
 
 <!--
@@ -117,44 +122,49 @@
             <v-card-title class="grey lighten-4 py-4 title">Detalles</v-card-title>
             
             <v-container>
-                <v-data-table 
-                     :headers="[
-                        { text: 'Producto', value: 'producto' },
-                        { text: 'Código de Barras', value: 'cbarra' },
-                        { text: 'Fecha', value: 'fecha' },
-                        { text: 'Importe', value: 'importe', align: 'right' },
-                        { text: 'Descuento', value: 'descuento', align: 'right' },
-                        { text: 'Total', value: 'total', align: 'right' },
-                    ]"
-                    :items="venta_detalle" 
-                    hide-actions
-                    flat
-                >
-                    <template v-slot:items="props">
-                        <td>
-                            {{ props.item.producto.nombre }}
-                            <br>
-                            <small>{{ props.item.producto.descripcion }}</small>
-                        </td>
-                        <td>{{ props.item.cbarra }}</td>
-                        <td>{{ props.item.fecha }}</td>
-                        <td class="text-xs-right">${{ props.item.importe }}</td>
-                        <td class="text-xs-right">-${{ props.item.descuento }}</td>
-                        <td class="text-xs-right">${{ props.item.importe-props.item.descuento }}</td>
-                    </template>
-                    <template v-slot:footer>
-                        <td colspan="5">
-                            <strong>TOTAL</strong>
-                        </td>
-                        <td class="text-xs-right">${{total_venta_detalle}}</td>
-                    </template>
-                </v-data-table>
+
+                <v-simple-table>
+                    <thead>
+                        <tr>
+                            <th class="text-left">Producto</th>
+                            <th class="text-left">Código de Barras</th>
+                            <th class="text-left">Fecha</th>
+                            <th class="text-right">Importe</th>
+                            <th class="text-right">Descuento</th>
+                            <th class="text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="2" v-show="venta_detalle.length == 0" class="text-center">No se encontraron registros</td>
+                        </tr>
+                        <tr v-for="item in venta_detalle" :key="item.marca">
+                            <td>
+                                {{ item.producto.nombre }}
+                                <br>
+                                <small>{{ item.producto.descripcion }}</small>
+                            </td>
+                            <td>{{ item.cbarra }}</td>
+                            <td>{{ item.fecha }}</td>
+                            <td class="text-right">${{ item.importe }}</td>
+                            <td class="text-right">-${{ item.descuento }}</td>
+                            <td class="text-right">${{ item.importe-item.descuento }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="5">
+                                <strong>TOTAL</strong>
+                            </td>
+                            <td class="text-right">${{total_venta_detalle}}</td>
+                        </tr>
+                    </tbody>
+                </v-simple-table>
+            
             </v-container>
 
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn flat color="primary" @click="dialog = false;">Cancelar</v-btn>
-                <v-btn flat @click="insertCorte()">Guardar</v-btn>
+                <v-btn text color="primary" @click="dialog = false;">Cancelar</v-btn>
+                <v-btn text @click="insertCorte()">Guardar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -231,6 +241,8 @@
 
                     this.total_venta += (importe-descuento);
                 });
+
+                console.log(this.venta);
             },
 
             generateDinero : function(){

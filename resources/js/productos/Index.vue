@@ -11,21 +11,17 @@
  * ====================================================================== */
 -->
     
-    <v-layout row wrap>
-        <v-flex xs12 sm12>
-            <v-combobox 
-                v-model="currentMarca" 
-                :items="marcaList" 
-                item-text="marca" 
-                label="Marca" 
-                prepend-icon="loyalty"
-                @change="getProductoList()"
-            >
-            </v-combobox>
-        </v-flex>
-    </v-layout>
+<v-combobox 
+    v-model="currentMarca" 
+    :items="marcaList" 
+    item-text="marca" 
+    label="Marca" 
+    prepend-icon="loyalty"
+    @change="getProductoList()"
+>
+</v-combobox>
 
-    <v-alert :value="true" color="info" icon="info" outline v-if="currentMarca=='' || currentMarca==null">
+    <v-alert :value="true" color="info" icon="info" outlined v-if="currentMarca=='' || currentMarca==null">
         Selecciona una marca
     </v-alert>
 
@@ -37,111 +33,101 @@
 
 	<v-card v-if="currentMarca!='' && currentMarca!=null">
         <v-card-title class="pa-0">
-
-        	<v-layout row wrap>
-                <v-flex xs12 sm8 class="pa-2">
-                    <v-text-field
-		                v-model.lazy="search"
-		                append-icon="search"
-		                label="Buscar"
-		                single-line
-		                hide-details
-		                box
-		            ></v-text-field>
-                </v-flex>
-                <v-flex xs12 sm4 class="pa-2">
-                	<v-select
-                		hide-details
-		                v-model="status"
-		                :items="[{value: 1, text: 'Activo'}, {value: 0, text: 'Inactivo'}]"
-		                item-text="text" 
-		                item-value="value" 
-		                label="Status"
-		                box
-		                @change="getProductoList()"
-		            >
-		            </v-select>
-                </v-flex>
-            </v-layout>
+            
+            <v-container>
+        	   <v-row dense>
+                    <v-col cols="12" sm="12" md="8">
+                        <v-text-field
+    		                v-model.lazy="search"
+    		                append-icon="search"
+    		                label="Buscar"
+    		                single-line
+    		                hide-details
+    		                filled
+		              ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="12" md="4">
+                    	<v-select
+                    		hide-details
+    		                v-model="status"
+    		                :items="[{value: 1, text: 'Activo'}, {value: 0, text: 'Inactivo'}]"
+    		                item-text="text" 
+    		                item-value="value" 
+    		                label="Status"
+    		                filled
+    		                @change="getProductoList()"
+    		            >
+    		            </v-select>
+                    </v-col>
+                </v-row>
+            </v-container>
 
         </v-card-title>
+
         <v-data-table
             :headers="[
                 { text: 'ID', value: 'id_producto' },
-                { text: 'Nombre', value: 'nombre' },
-                { text: 'Descripción', value: 'descripcion' },
+                { text: 'Nombre', value: 'nombre', width: '25%' },
+                { text: 'Descripción', value: 'descripcion', width: '35%' },
                 { text: 'Precio', value: 'precio' },
                 { text: 'Existencia', value: 'existencia', align: 'center' },
                 { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
             ]"
             :items="productoList"
             :search="search"
-            :rows-per-page-items="[50, 80, 100]"
-            :pagination.sync="pagination"
-            :custom-sort="customSort"
-            hide-actions
+            :sort-by="'id_producto'"
+            :sort-desc="true"
+            hide-default-footer
+            disable-pagination
         >
-            <template v-slot:items="props">
-                <td>{{ props.item.id_producto }}</td>
-                <td>{{ props.item.nombre }}</td>
-                <td>{{ props.item.descripcion }}</td>
-                <td>{{ props.item.precio }}</td>
-                <td class="text-xs-center">{{ props.item.producto_stock_list.length }}</td>
-                <td class="justify-center layout">
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="getProductoStock(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
-                                <v-icon small>list_alt</v-icon>
-                            </v-btn>
-                        </template>
-                        <span>Ver existencia</span>
-                    </v-tooltip>
+            <template v-slot:item.existencia="{ item }">
+                {{ item.producto_stock_list.length }}
+            </template>
 
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="addProductoStock(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
-                                <v-icon small>cloud_upload</v-icon>
-                            </v-btn>
-                        </template>
-                        <span>Agregar existencia</span>
-                    </v-tooltip>
+            <template v-slot:item.acciones="{ item }">
+                
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="getProductoStock(item.id_producto)">
+                    <span class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">list_alt</i>
+                    </span>
+                </button> 
 
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="removeProductoStock(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
-                                <v-icon small>cloud_download</v-icon>
-                            </v-btn>
-                        </template>
-                        <span>Eliminar existencia</span>
-                    </v-tooltip>
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="addProductoStock(item.id_producto)">
+                    <span class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">cloud_upload</i>
+                    </span>
+                </button> 
 
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="editProducto(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
-                                <v-icon small>edit</v-icon>
-                            </v-btn>
-                        </template>
-                        <span>Editar producto</span>
-                    </v-tooltip>
-                        
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <v-btn icon @click="deleteProducto(props.item.id_producto)" class="mr-0 ml-0" v-on="on">
-                                <v-icon small>delete</v-icon>
-                            </v-btn>
-                            </template>
-                        <span>Eliminar producto</span>
-                    </v-tooltip>
-                </td>
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="removeProductoStock(item.id_producto)">
+                    <span class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">cloud_download</i>
+                    </span>
+                </button> 
+
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="editProducto(item.id_producto)">
+                    <span class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">edit</i>
+                    </span>
+                </button> 
+
+                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="deleteProducto(item.id_producto)">
+                    <span class="v-btn__content">
+                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">delete</i>
+                    </span>
+                </button>
+
             </template>
         </v-data-table>
+        
     </v-card>
     
-    <edit-producto v-show="currentMarca!='' && currentMarca!=null" :marca="currentMarca"></edit-producto>
-    <import-producto-list v-show="currentMarca!='' && currentMarca!=null" :marca="currentMarca"></import-producto-list>
-    <get-producto-stock></get-producto-stock>    
-    <add-producto-stock></add-producto-stock>    
-    <remove-producto-stock></remove-producto-stock>    
+    <div v-show="currentMarca!='' && currentMarca!=null">
+        <producto :marca="currentMarca"></producto>
+        <import-producto-list :marca="currentMarca"></import-producto-list>
+        <producto-stock-get></producto-stock-get>
+        <producto-stock-add></producto-stock-add>
+        <producto-stock-remove></producto-stock-remove>
+    </div>
 
 </div>
 </template>
@@ -150,12 +136,6 @@
     export default {
         data(){
             return {
-                pagination: {
-                    'sortBy'       : 'id_producto',
-                    'descending'   : true,
-                    'rowsPerPage'  : -1
-                },
-
                 currentMarca            : '',
                 marcaList               : [],
 
@@ -212,6 +192,7 @@
                         'id_marca'  : this.currentMarca.id_marca,
                         'status'    : this.status
                     }).then(response => {
+                        this.search         = '';
                         this.productoList   = response.data;
                     }).catch(error => {
                         this.$root.show_message('error', 'Oops! Algo salió mal');

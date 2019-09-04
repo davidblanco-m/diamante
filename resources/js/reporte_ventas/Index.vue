@@ -18,61 +18,59 @@
      * ====================================================================== */
     --> 
         
-        <v-container fluid grid-list-xl px-0>
-            <v-layout row wrap align-end>
-                <v-flex xs12 sm6 md4>
-                    <v-dialog
-                        v-model="from_date_dialog"
-                        lazy
-                        full-width
-                        width="290px"
-                    >
-                        <template v-slot:activator="{ on }">
-                            <v-text-field
-                                :value="formattedDate(from_date)"
-                                label="Fecha Inicial"
-                                prepend-icon="event"
-                                readonly
-                                v-on="on"
-                                hide-details
-                            ></v-text-field>
-                        </template>
-                        <v-date-picker v-model="from_date" @input="from_date_dialog = false" :show-current="false" locale="es-mx"></v-date-picker>
-                    </v-dialog>
-                </v-flex>
+        <v-row>
+            <v-col class="grow">
+                <v-dialog
+                    v-model="from_date_dialog"
+                    full-width
+                    width="290px"
+                >
+                    <template v-slot:activator="{ on }">
+                        <v-text-field
+                            :value="formattedDate(from_date)"
+                            label="Fecha Inicial"
+                            prepend-icon="event"
+                            readonly
+                            v-on="on"
+                            hide-details
+                        ></v-text-field>
+                    </template>
+                    <v-date-picker v-model="from_date" @input="from_date_dialog = false" :show-current="false" locale="es-mx"></v-date-picker>
+                </v-dialog>
+            </v-col>
 
-                <v-flex xs12 sm6 md4>
-                    <v-dialog
-                        v-model="till_date_dialog"
-                        lazy
-                        full-width
-                        width="290px"
-                    >
-                        <template v-slot:activator="{ on }">
-                            <v-text-field
-                                :value="formattedDate(till_date)"
-                                label="Fecha Final"
-                                prepend-icon="event"
-                                readonly
-                                v-on="on"
-                                hide-details
-                            ></v-text-field>
-                        </template>
-                        <v-date-picker v-model="till_date" @input="till_date_dialog = false" :show-current="false" locale="es-mx"></v-date-picker>
-                    </v-dialog>
-                </v-flex>
+            <v-col class="grow">
+                <v-dialog
+                    v-model="till_date_dialog"
+                    full-width
+                    width="290px"
+                >
+                    <template v-slot:activator="{ on }">
+                        <v-text-field
+                            :value="formattedDate(till_date)"
+                            label="Fecha Final"
+                            prepend-icon="event"
+                            readonly
+                            v-on="on"
+                            hide-details
+                        ></v-text-field>
+                    </template>
+                    <v-date-picker v-model="till_date" @input="till_date_dialog = false" :show-current="false" locale="es-mx"></v-date-picker>
+                </v-dialog>
+            </v-col>
 
-                <v-flex xs12 sm6 md4>
-                    <v-btn color="info" class="ma-0" @click="getVentaPorMarca()">Actualizar</v-btn>
-                </v-flex>
-            </v-layout>
-        </v-container>
+            <v-col class="grow">
+                <v-btn color="info" class="ma-0" @click="getVentaPorMarca()">Actualizar</v-btn>
+            </v-col>
+        </v-row>
 
     <!--
     /* ====================================================================== *
             TABLE
      * ====================================================================== */
     --> 
+
+        <br>
 	
 		<v-data-table 
 	         :headers="[
@@ -83,35 +81,42 @@
 	            { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
 	        ]"
 	        :items="venta" 
-	        :pagination.sync="pagination"
+	        :sort-by="'efectivo_tarjeta'"
+            :sort-desc="true"
 	        class="elevation-1" 
-	        hide-actions
+	        hide-default-footer
+            disable-pagination
 	    >
-	        <template v-slot:items="props">
-	            <td>
-	                <a @click="getVentaMarca(props.item.id_marca, props.item.marca)">{{ props.item.marca }}</a>
-	            </td>
-	            <td class="text-xs-right">{{ props.item.cantidad }}</td>
-                <td class="text-xs-right">${{ props.item.efectivo | number_format }}</td>
-                <td class="text-xs-right">
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on }">
-                            <span v-on="on">
-                                ${{ props.item.tarjeta95 | number_format }}
-                            </span>
-                        </template>
-                        <span>${{ props.item.tarjeta | number_format }}</span>
-                    </v-tooltip>
-                </td>
-	            <td class="text-xs-right">${{ props.item.efectivo_tarjeta | number_format }}</td>
-	        </template>
-	        <template v-slot:footer>
+            <template v-slot:item.marca="{ item }">
+                <a @click="getVentaMarca(item.id_marca, item.marca)">{{ item.marca }}</a>
+            </template>
+
+            <template v-slot:item.efectivo="{ item }">
+                ${{ item.efectivo | number_format }}
+            </template>
+
+            <template v-slot:item.tarjeta="{ item }">
+                <v-tooltip top>
+                    <template v-slot:activator="{ on }">
+                        <span v-on="on">
+                            ${{ item.tarjeta95 | number_format }}
+                        </span>
+                    </template>
+                    <span>${{ item.tarjeta | number_format }}</span>
+                </v-tooltip>
+            </template>
+
+            <template v-slot:item.efectivo_tarjeta="{ item }">
+                ${{ item.efectivo_tarjeta | number_format }}
+            </template>
+
+	        <template v-slot:body.append>
 	            <td colspan="2">
 	                <strong>TOTAL</strong>
 	            </td>
-                <td class="text-xs-right">${{ total_efectivo | number_format }}</td>
-                <td class="text-xs-right">${{ total_tarjeta | number_format }}</td>
-	            <td class="text-xs-right">${{ total | number_format }}</td>
+                <td class="text-right">${{ total_efectivo | number_format }}</td>
+                <td class="text-right">${{ total_tarjeta | number_format }}</td>
+	            <td class="text-right">${{ total | number_format }}</td>
 	        </template>
 	    </v-data-table>
 
@@ -128,11 +133,6 @@
     export default {
         data(){
             return {
-            	pagination: {
-          			'sortBy'       : 'efectivo_tarjeta',
-          			'descending'   : true,
-                    'rowsPerPage'  : -1
-        		},
 
                 /* from & till date */
 

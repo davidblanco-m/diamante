@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_login')
 
 @section('content')
 
@@ -11,18 +11,19 @@
             <v-layout align-center justify-center>
                 <v-flex xs12 sm7 md4>
                     <v-card class="elevation-12">
-                        <v-card-text>
+                        <v-card-text class="text-center" style="color: rgba(0,0,0,.87);">
                             <v-btn fab top dark absolute large color="white">
                                 <img src="img/logo.png" height="40px" />
                             </v-btn>
                             
-                            <h2>Punto Diamante</h2>
+                            <div class="headline mb-3">Diamante</div>
+                            <div class="subtitle-1 font-weight-regular mb-12">Venta y Gestión de Productos</div>
 
                             <v-form id="login_form" method="POST" action="{{ route('login') }}">
                                 @csrf
                                                            
                                 @if ($errors->has('username'))
-                                    <v-alert :value="true" color="error" icon="warning" outline>
+                                    <v-alert :value="true" color="error" icon="warning" outlined>
                                         {{ $errors->first('username') }}
                                     </v-alert>
                                     <br>
@@ -31,8 +32,14 @@
                                 <v-text-field name="username" label="Usuario" type="text" :autofocus="true"></v-text-field>
                                 <v-text-field name="password" label="Password" id="password" type="password"></v-text-field>
                                 <br>
-                                <v-btn type="submit" block color="grey darken-3" dark>Login</v-btn>
+                                <v-btn type="submit" block color="grey darken-3" dark>INICIAR SESIÓN</v-btn>
                             </v-form>
+
+                            <div class="mt-12">
+                                Contáctanos: <a href="https://www.instagram.com/punto.diamante/" target="_blank">punto.diamante</a>
+                                <br>
+                                © Punto Diamante 
+                            </div>
                         </v-card-text>
                     </v-card>
                 </v-flex>

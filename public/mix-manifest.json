@@ -1,11 +1,14 @@
 {
+    "/js/bajas.js": "/js/bajas.js",
     "/js/bootstrap.js": "/js/bootstrap.js",
     "/js/corte.js": "/js/corte.js",
     "/js/index.js": "/js/index.js",
+    "/js/log_productos.js": "/js/log_productos.js",
     "/js/login.js": "/js/login.js",
     "/js/marcas.js": "/js/marcas.js",
     "/js/productos.js": "/js/productos.js",
     "/js/reporte_ventas.js": "/js/reporte_ventas.js",
     "/js/ventas.js": "/js/ventas.js",
+    "/js/ventas_del_dia.js": "/js/ventas_del_dia.js",
     "/css/app.css": "/css/app.css"
 }

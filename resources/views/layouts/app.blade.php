@@ -8,22 +8,16 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Punto Diamante</title>
+    <title>Diamante</title>
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900|Material+Icons" rel="stylesheet">
 
-    <!-- Scripts -->
-    <!--
-    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.10/dist/vue.js"></script>
-    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vuetify/dist/vuetify.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.4.0.min.js"></script>
-    -->
-    
     <!-- Styles -->
-    <link href="https://cdn.jsdelivr.net/npm/vuetify/dist/vuetify.min.css" rel="stylesheet">
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"> 
     
     @auth
         @if (Auth::user()->role != 'admin')
@@ -38,24 +32,20 @@
 </head>
 <body @stack('body')>
     <div id="app" v-cloak>
-        <v-app> <!-- dark -->
+        <v-app>
             
             <!-- NAVBAR AND SIDEBAR -->
 
-            @auth
-                @include('layouts.sidebar')
-                @include('layouts.navbar')
-            @endauth
+            @include('layouts.sidebar')
+            @include('layouts.navbar')
 
             <!-- CONTENT -->
 
             <v-content>
                 <v-container fluid>
-                    <v-layout align-center justify-center>
-                        <div class="container">
-                            @yield('content')
-                        </div>
-                    </v-layout>
+                    <div class="container">
+                        @yield('content')
+                    </div>
                 </v-container>
             </v-content>
 
@@ -67,7 +57,7 @@
                 :timeout="6000"
             >
                 @{{ message_text }}
-                <v-btn dark flat @click="message_visibility = false">Cerrar</v-btn>
+                <v-btn dark text @click="message_visibility = false">Cerrar</v-btn>
             </v-snackbar>
 
             <!-- BLOCK UI -->

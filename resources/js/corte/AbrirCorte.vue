@@ -10,20 +10,16 @@
 	        <v-card-title class="grey lighten-4 py-4 title">Nuevo Corte</v-card-title>
 	        
             <v-container>
-                <v-layout row wrap>
-                    <v-flex xs12 sm12>
-                        <v-text-field 
-                            v-model="corte.cantidad_inicial" 
-                            label="Cantidad Inicial" 
-                        ></v-text-field>
-                    </v-flex>
-                </v-layout>
+                <v-text-field 
+                    v-model="corte.cantidad_inicial" 
+                    label="Cantidad Inicial" 
+                ></v-text-field>
             </v-container>
 
 	        <v-card-actions>
 	            <v-spacer></v-spacer>
-	            <v-btn flat color="primary" @click="dialog = false;">Cancelar</v-btn>
-	            <v-btn flat @click="insertCorte()">Guardar</v-btn>
+	            <v-btn text color="primary" @click="dialog = false;">Cancelar</v-btn>
+	            <v-btn text @click="insertCorte()">Guardar</v-btn>
 	        </v-card-actions>
 	  	</v-card>
 	</v-dialog>

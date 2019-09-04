@@ -94,7 +94,12 @@
 /***/ (function(module, exports) {
 
 new Vue({
-  el: '#app'
+  el: '#app',
+  vuetify: new Vuetify({
+    icons: {
+      iconfont: 'mdiSvg'
+    }
+  })
 });
 
 /***/ }),

@@ -1,81 +1,99 @@
-/* REQUIRE LIBRARIES */
+/* ====================================================================== *
+        VUE, ROUTER, VUETIFY
+ * ====================================================================== */  
 
-window.axios 	    = require('axios');
-window.Vue 		    = require('vue');
-window.Vuetify    = require('vuetify');
-window.$          = window.jQuery = require('jquery');
+    window.Vue 		    = require('vue');
+    window.Vuetify      = require('vuetify');
+    //window.$          = window.jQuery = require('jquery');
 
-/* SET CSRF TOKEN IN AXIOS AJAX REQUEST */
+    import 'vuetify/dist/vuetify.min.css'
 
-let token = document.head.querySelector('meta[name="csrf-token"]');
+/* ====================================================================== *
+        AXIOS AND CSRF SECURITY
+ * ====================================================================== */  
 
-if (token) {
-    window.axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
-} else {
-    console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token');
-}
+    window.axios       = require('axios');
 
-/* FOR GLOBAL EVENTS (COMUNICATION BETWEEN COMPONENTS) */
+    let token = document.head.querySelector('meta[name="csrf-token"]');
 
-window.Global = new Vue({});
-
-/* SIDEBAR */
-
-Vue.mixin({
-    data : function(){
-        return {
-            showSidebar : false,
-        }
+    if (token) {
+        window.axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
+    } else {
+        console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token');
     }
-});
 
-/* GLOBAL MESSAGE */
+/* ====================================================================== *
+        FOR GLOBAL EVENTS (COMUNICATION BETWEEN COMPONENTS)
+ * ====================================================================== */  
 
-Vue.mixin({
-   	data: function() {
-      	return {
-       		message_visibility 	: false,
-       		message_color 		: '',
-       		message_text 		: '',
-    	}
-   	},
-   	methods: {
-   		show_message : function(color, text){
-            this.message_visibility    	= true;
-            this.message_color   		= color;
-            this.message_text        	= text;
-        },
-   	}
-});
+    window.Global = new Vue({});
 
- /* BLOCK UI */
+/* ====================================================================== *
+        MIXIN
+ * ====================================================================== */  
+
+    // Sidebar
+
+    Vue.mixin({
+        data : function(){
+            return {
+                showSidebar : false,
+            }
+        }
+    });
+
+    // Global message
+
+    Vue.mixin({
+       	data: function() {
+          	return {
+           		message_visibility 	: false,
+           		message_color 		: '',
+           		message_text 		: '',
+        	}
+       	},
+       	methods: {
+       		show_message : function(color, text){
+                this.message_visibility    	= true;
+                this.message_color   		= color;
+                this.message_text        	= text;
+            },
+       	}
+    });
+
+    // Block UI
  
-Vue.mixin({
- 	data: function() {
-      	return {
-       		block_ui_visiblity	: false,
-    	}
-   	},
-   	methods: {
-   		block_ui : function(){
-            this.block_ui_visiblity = true;
-        },
-        unblock_ui : function(){
-            this.block_ui_visiblity = false;
-        },
-   	}
-});
+    Vue.mixin({
+     	data: function() {
+          	return {
+           		block_ui_visiblity	: false,
+        	}
+       	},
+       	methods: {
+       		block_ui : function(){
+                this.block_ui_visiblity = true;
+            },
+            unblock_ui : function(){
+                this.block_ui_visiblity = false;
+            },
+       	}
+    });
 
- /* FILTERS */
+ 
+/* ====================================================================== *
+        FILTERS
+ * ====================================================================== */   
 
-var numeral = require("numeral");
+    var numeral = require("numeral");
 
-Vue.filter("number_format", function (value) {
-    return numeral(value).format("0,0.00"); // displaying other groupings/separators is possible, look at the docs
-});
+    Vue.filter("number_format", function (value) {
+        return numeral(value).format("0,0.00"); // displaying other groupings/separators is possible, look at the docs
+    });
 
-/* MOMENT JS */
+/* ====================================================================== *
+        MOMENT JS
+ * ====================================================================== */   
 
-window.moment = require('moment');
+    window.moment = require('moment');
 
-moment.locale('es');
+    moment.locale('es');

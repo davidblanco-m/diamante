@@ -5,13 +5,15 @@
 
     <br>
 
-    <v-alert :value="true" color="info" icon="info" outline v-if="corte=='' || corte==null">
+    <v-alert :value="true" color="info" icon="info" outlined v-if="corte=='' || corte==null">
         No tienes un corte abierto
     </v-alert>
 
-	<v-container fluid grid-list-xl pa-0 v-show="corte!='' && corte!=null">
-	    <v-layout row wrap>
-	        <v-flex xs12 sm7>
+    <log-cargos></log-cargos>
+
+	<v-container grid-list-xl pa-0 v-show="corte!='' && corte!=null">
+	    <v-row>
+            <v-col cols="12" sm="12" md="7">
 
 	        <!--
 	        /* ====================================================================== *
@@ -22,7 +24,7 @@
 				<v-card>
 					<v-container pa-3>
 
-						<v-text-field ref="cbarra" box hide-details v-model="cbarra" label="Código de Barra" @keyup.enter="addProducto()"></v-text-field>
+						<v-text-field ref="cbarra" filled hide-details v-model="cbarra" label="Código de Barra" @keyup.enter="addProducto()"></v-text-field>
 
 					</v-container>
 					<v-container pa-3 style="min-height: 300px;" class="grey lighten-4">
@@ -30,25 +32,25 @@
 						
 						<template v-for="(row, index) in ventaCargoList">
 							<v-list>
-								<v-list-tile avatar >
-									<v-list-tile-action>
+								<v-list-item>
+									<v-list-item-action>
 										<v-btn icon @click="removeProducto(row.id_venta_cargo)" class="mr-0 ml-0">
 											<v-icon small>cancel</v-icon>
 										</v-btn>
-									</v-list-tile-action>
-									<v-list-tile-content>
-										<v-list-tile-title 
+									</v-list-item-action>
+									<v-list-item-content>
+										<v-list-item-title 
 											@click="getDescuentoList(row.id_venta_cargo, row.marcaDescuentoList)" 
 											v-bind:class="[row.marcaDescuentoList.length>0 ? 'blue--text' : '']"
 											v-bind:style="[row.marcaDescuentoList.length>0 ? {'cursor' : 'pointer'} : {}]"
 										>
 											{{row.nombre}}
-										</v-list-tile-title>
-										<v-list-tile-sub-title>
+										</v-list-item-title>
+										<v-list-item-subtitle>
 											{{row.descripcion}}<span class="marca_producto"> de {{row.marca}}</span>
-										</v-list-tile-sub-title>
-									</v-list-tile-content>
-									<v-list-tile-action>
+										</v-list-item-subtitle>
+									</v-list-item-content>
+									<v-list-item-action>
 										<div>
 											<v-tooltip top>
 						                        <template v-slot:activator="{ on }">
@@ -60,8 +62,8 @@
 						                    </v-tooltip>
 										</div>
 										<small class="red--text" v-show="row.descuento>0">-${{row.descuento | number_format}}</small>
-									</v-list-tile-action>
-								</v-list-tile>
+									</v-list-item-action>
+								</v-list-item>
 							</v-list>
 							<v-divider v-if="index + 1 < ventaCargoList.length"></v-divider>
 						</template>
@@ -69,38 +71,38 @@
 					</v-container>
 					<v-container py-2 px-0>
 
-						<v-list class="pa-0 ma-0 totals">
-							<v-list-tile>
-								<v-list-tile-content>
-									<v-list-tile-action-text>Sub Total</v-list-tile-action-text>
-								</v-list-tile-content>
-								<v-list-tile-action>
+						<v-list class="pa-0 ma-0" dense>
+							<v-list-item>
+								<v-list-item-content class="pa-0">
+									<v-list-item-action-text>Sub Total</v-list-item-action-text>
+								</v-list-item-content>
+								<v-list-item-action class="ma-0">
 									${{subtotal}}
-								</v-list-tile-action>
-							</v-list-tile>
-							<v-list-tile pa-0>
-								<v-list-tile-content>
-									<v-list-tile-action-text>Descuento</v-list-tile-action-text>
-								</v-list-tile-content>
-								<v-list-tile-action>
+								</v-list-item-action>
+							</v-list-item>
+							<v-list-item pa-0>
+								<v-list-item-content class="pa-0">
+									<v-list-item-action-text>Descuento</v-list-item-action-text>
+								</v-list-item-content>
+								<v-list-item-action class="ma-0">
 									-${{total_descuento}}
-								</v-list-tile-action>
-							</v-list-tile>
-							<v-list-tile>
-								<v-list-tile-content>
-									<v-list-tile-action-text class="font-weight-bold">TOTAL</v-list-tile-action-text>
-								</v-list-tile-content>
-								<v-list-tile-action class="font-weight-bold">
+								</v-list-item-action>
+							</v-list-item>
+							<v-list-item>
+								<v-list-item-content class="pa-0">
+									<v-list-item-action-text class="font-weight-bold">TOTAL</v-list-item-action-text>
+								</v-list-item-content>
+								<v-list-item-action class="font-weight-bold ma-0">
 									${{total}}
-								</v-list-tile-action>
-							</v-list-tile>
+								</v-list-item-action>
+							</v-list-item>
 						</v-list>
 
 					</v-container>
 				</v-card>
 
-	        </v-flex>
-	        <v-flex xs12 sm5>
+	        </v-col>
+	        <v-col cols="12" sm="12" md="5">
 
 	        <!--
 	        /* ====================================================================== *
@@ -118,60 +120,60 @@
 					</v-toolbar>
 
 					<v-container>
-						<v-layout row wrap>
-	        				<v-flex xs12 sm8>
+						<v-row dense>
+	        				<v-col cols="12" sm="12" md="8">
 								<v-text-field 
 									prepend-icon="attach_money" 
 									append-icon="save_alt"
 									@click:append="totalEfectivo"
-									box 
+									filled 
 									hide-details 
 									v-model="efectivo" 
 									label="Efectivo"
 								>
 								</v-text-field>
 								
-								<div class="text-xs-right mt-1">
-									<v-btn small class="ma-0 pa-0" fab :flat="true" @click="setEfectivo(20);">20</v-btn>
-									<v-btn small class="ma-0 pa-0" fab :flat="true" @click="setEfectivo(50);">50</v-btn>
-									<v-btn small class="ma-0 pa-0" fab :flat="true" @click="setEfectivo(100);">100</v-btn>
-									<v-btn small class="ma-0 pa-0" fab :flat="true" @click="setEfectivo(200);">200</v-btn>
-									<v-btn small class="ma-0 pa-0" fab :flat="true" @click="setEfectivo(500);">500</v-btn>
+								<div class="text-right mt-1">
+									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(20);">20</v-btn>
+									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(50);">50</v-btn>
+									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(100);">100</v-btn>
+									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(200);">200</v-btn>
+									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(500);">500</v-btn>
 						        </div>
-							</v-flex>
-							<v-flex xs12 sm4>
+							</v-col>
+							<v-col cols="12" sm="12" md="4">
 								<v-text-field 
-									box 
+									filled 
 									hide-details 
 									:value=" (efectivo-total) > 0 ? efectivo-total : 0 " 
 									label="Cambio" 
 									disabled
 								>
 								</v-text-field>
-							</v-flex>
-						</v-layout>
+							</v-col>
+						</v-row>
 
-						<v-layout row wrap>
-	        				<v-flex xs12 sm8>
+						<v-row dense>
+	        				<v-col cols="12" sm="12" md="8">
 								<v-text-field 
 									prepend-icon="credit_card" 
 									append-icon="save_alt"
 									@click:append="totalTarjeta"
-									box hide-details 
+									filled hide-details 
 									v-model="tarjeta" 
 									label="Tarjeta"
 								>
 								</v-text-field>
-							</v-flex>
-							<v-flex xs12 sm4>
+							</v-col>
+							<v-col cols="12" sm="12" md="4">
 								<v-text-field 
-									box hide-details 
+									filled hide-details 
 									v-model="tarjeta_referencia" 
 									label="Referencia"
 								>
 								</v-text-field>
-							</v-flex>
-						</v-layout>
+							</v-col>
+						</v-row>
 
 						<br>
 
@@ -179,8 +181,8 @@
 					</v-container>
 	        	</v-card>
 
-	        </v-flex>
-	    </v-layout>
+	        </v-col>
+	    </v-row>
 	</v-container>
 
 <!--
@@ -191,7 +193,7 @@
 
 	<v-dialog v-model="dialog" max-width="290">		
 		<v-card>
-			<v-container class="text-xs-center">
+			<v-container class="text-center pa-10">
 				<v-btn color="purple" fab dark>
           			<v-icon>done</v-icon>
         		</v-btn>
@@ -200,38 +202,38 @@
 			</v-container>			
 			<v-container py-2 px-0>
 
-				<v-list class="pa-0 ma-0 totals">
-					<v-list-tile>
-						<v-list-tile-content>
-							<v-list-tile-action-text class="font-weight-bold">Monto Total</v-list-tile-action-text>
-						</v-list-tile-content>
-						<v-list-tile-action  class="font-weight-bold">
+				<v-list class="pa-0 ma-0" dense>
+					<v-list-item>
+						<v-list-item-content class="pa-0">
+							<v-list-item-action-text class="font-weight-bold">Monto Total</v-list-item-action-text>
+						</v-list-item-content>
+						<v-list-item-action  class="font-weight-bold ma-0">
 							${{dialog_total}}
-						</v-list-tile-action>
-					</v-list-tile>
-					<v-list-tile pa-0>
-						<v-list-tile-content>
-							<v-list-tile-action-text>Monto Entregado</v-list-tile-action-text>
-						</v-list-tile-content>
-						<v-list-tile-action>
+						</v-list-item-action>
+					</v-list-item>
+					<v-list-item pa-0>
+						<v-list-item-content class="pa-0">
+							<v-list-item-action-text>Monto Entregado</v-list-item-action-text>
+						</v-list-item-content>
+						<v-list-item-action class="ma-0">
 							${{dialog_entregado}}
-						</v-list-tile-action>
-					</v-list-tile>
-					<v-list-tile>
-						<v-list-tile-content>
-							<v-list-tile-action-text>Cambio</v-list-tile-action-text>
-						</v-list-tile-content>
-						<v-list-tile-action>
+						</v-list-item-action>
+					</v-list-item>
+					<v-list-item>
+						<v-list-item-content class="pa-0">
+							<v-list-item-action-text>Cambio</v-list-item-action-text>
+						</v-list-item-content>
+						<v-list-item-action class="ma-0">
 							${{dialog_cambio}}
-						</v-list-tile-action>
-					</v-list-tile>
+						</v-list-item-action>
+					</v-list-item>
 				</v-list>
 
 			</v-container>
 
 			<v-card-actions>
 				<v-spacer></v-spacer>
-				<v-btn flat color="primary" @click="dialog = false">Cerrar</v-btn>
+				<v-btn text color="primary" @click="cerrarPagoExitoso()">Cerrar</v-btn>
 			</v-card-actions>
 		</v-card>
 	</v-dialog>
@@ -247,33 +249,35 @@
             <v-card-title class="grey lighten-4 py-4 title">Descuentos Actuales</v-card-title>
             
             <v-container>
-                <v-data-table 
-                    :items="dialogDescuento_descuentoList" 
-                    hide-actions
-                    :headers="[
-                        { text: 'Descuento', value: 'descuento' },
-                        { text: 'Descripción', value: 'descripcion' },
-                        { text: 'Acción', value: 'accion' },
-                    ]"
-                    flat
-                >
-                    <template v-slot:items="props">
-                        <td>
-                        	-{{ props.item.descuento }}{{ props.item.tipo_descuento == 'porcentaje' ? '%' : '' }}
-                        </td>
-                        <td>
-                        	{{props.item.descripcion}}
-                        </td>
-                        <td>
-                        	<v-btn color="info" class="ma-0" small @click="aplicarDescuento(props.item.descuento, props.item.tipo_descuento, props.item.descripcion)">Aplicar</v-btn>
-                        </td>
-                    </template>
-                </v-data-table>
+
+				<v-simple-table>
+				    <thead>
+				      	<tr>
+				        	<th class="text-left">Descuento</th>
+				        	<th class="text-left">Descripción</th>
+				        	<th class="text-left">Acción</th>
+				      	</tr>
+				    </thead>
+				    <tbody>
+				      	<tr v-for="item in dialogDescuento_descuentoList" :key="item.name">
+				        	<td>
+	                        	-{{ item.descuento }}{{ item.tipo_descuento == 'porcentaje' ? '%' : '' }}
+	                        </td>
+	                        <td>
+	                        	{{item.descripcion}}
+	                        </td>
+	                        <td>
+	                        	<v-btn color="info" class="ma-0" small @click="aplicarDescuento(item.descuento, item.tipo_descuento, item.descripcion)">Aplicar</v-btn>
+	                        </td>
+				      	</tr>
+				    </tbody>
+				</v-simple-table>
+
             </v-container>
 
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn flat color="primary" @click="dialogDescuento = false;">Cerrar</v-btn>
+                <v-btn text color="primary" @click="dialogDescuento = false;">Cerrar</v-btn>
             </v-card-actions>
          </v-card>
     </v-dialog>  
@@ -313,7 +317,7 @@
 
         mounted() {
         	this.getCorte();
-            setTimeout(()=>{ $(this.$refs.cbarra.$el).find('input').focus(); }, 200)
+            setTimeout(()=>{ this.$refs.cbarra.focus(); }, 200)
         },
 
         watch: {
@@ -368,6 +372,7 @@
 
 	                	var new_cargo 		= {
 		                	'id_producto_stock' 	: producto_stock.id_producto_stock,
+		                	'id_log_cargo' 			: response.data.id_log_cargo, 
 		                	'id_venta_cargo' 		: this.current_id_venta_cargo * -1,
 		                	'id_producto' 			: producto_stock.id_producto,
 		                	'cbarra' 				: producto_stock.cbarra,
@@ -428,12 +433,13 @@
 		 		var ventaAbonoList 	= [];
 		 		var cambio 			= (this.efectivo-this.total) > 0 ? this.efectivo-this.total : 0;
 		 		var efectivo 		= this.efectivo - cambio;
-		 		var tarjeta 		= this.tarjeta;
+		 		var tarjeta 		= parseFloat(this.tarjeta);
 
 		 		if(this.ventaCargoList.length <= 0){
 		 			this.$root.show_message('error', 'Debes agregar cargos antes de hacer una venta');
 		 			return;
 		 		}
+
 		 		if(efectivo+tarjeta > this.total){
 		 			this.$root.show_message('error', 'No puedes pagar mas del total (Efectivo - Cambio + Tarjeta es mas que el total a pagar)');
 		 			return;
@@ -441,6 +447,11 @@
 		 		if(efectivo+tarjeta < this.total){
 		 			this.$root.show_message('error', 'Debes agregar al menos una forma de pago');
 		 			return;	
+		 		}
+
+		 		if(efectivo > 0 && tarjeta > 0){
+		 			this.$root.show_message('error', 'Solo puedes pagar con una forma de pago, no puedes mezclar tarjeta con efectivo');
+		 			return;		
 		 		}
 
 		 		if(efectivo!='' && efectivo > 0){
@@ -471,7 +482,6 @@
                     'ventaAbonoList' 		: ventaAbonoList,
                 }).then(response => {
                 	if(response.data == ''){ // no errors
-	                	Global.$emit('getProductoList');
                     	this.pagado();
 	                }else{ // errors found :(
 	                	this.$root.show_message('error', response.data);
@@ -502,6 +512,12 @@
                 /* show dialog */
 
 		 		this.dialog 			= true;
+		 	},
+
+		 	cerrarPagoExitoso : function(){
+		 		this.dialog 	= false;
+
+		 		setTimeout(()=>{ this.$refs.cbarra.focus(); }, 200)
 		 	},
 
 		/* ====================================================================== *
@@ -541,10 +557,3 @@
         }
     }
 </script>     
-
-<style>
-	.totals .v-list__tile{
-		height: 30px !important;
-		font-size: 12px;
-	}
-</style>

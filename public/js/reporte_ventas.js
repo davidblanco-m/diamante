@@ -81,7 +81,7 @@
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 7);
+/******/ 	return __webpack_require__(__webpack_require__.s = 10);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -221,15 +221,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      pagination: {
-        'sortBy': 'efectivo_tarjeta',
-        'descending': true,
-        'rowsPerPage': -1
-      },
-
       /* from & till date */
       from_date: moment().startOf('month').format("YYYY-MM-DD"),
       from_date_dialog: false,
@@ -385,14 +384,16 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      pagination: {
-        'sortBy': 'importe',
-        'descending': true,
-        'rowsPerPage': -1
-      },
       from_date: '',
       till_date: '',
       id_marca: '',
@@ -561,14 +562,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      pagination: {
-        'sortBy': 'importe',
-        'descending': true,
-        'rowsPerPage': -1
-      },
       dialog: false,
       venta: [],
       total_tarjeta: 0,
@@ -671,162 +669,154 @@ var render = function() {
         _c("br"),
         _vm._v(" "),
         _c(
-          "v-container",
-          { attrs: { fluid: "", "grid-list-xl": "", "px-0": "" } },
+          "v-row",
           [
             _c(
-              "v-layout",
-              { attrs: { row: "", wrap: "", "align-end": "" } },
+              "v-col",
+              { staticClass: "grow" },
               [
                 _c(
-                  "v-flex",
-                  { attrs: { xs12: "", sm6: "", md4: "" } },
-                  [
-                    _c(
-                      "v-dialog",
+                  "v-dialog",
+                  {
+                    attrs: { "full-width": "", width: "290px" },
+                    scopedSlots: _vm._u([
                       {
-                        attrs: { lazy: "", "full-width": "", width: "290px" },
-                        scopedSlots: _vm._u([
-                          {
-                            key: "activator",
-                            fn: function(ref) {
-                              var on = ref.on
-                              return [
-                                _c(
-                                  "v-text-field",
-                                  _vm._g(
-                                    {
-                                      attrs: {
-                                        value: _vm.formattedDate(_vm.from_date),
-                                        label: "Fecha Inicial",
-                                        "prepend-icon": "event",
-                                        readonly: "",
-                                        "hide-details": ""
-                                      }
-                                    },
-                                    on
-                                  )
-                                )
-                              ]
-                            }
-                          }
-                        ]),
-                        model: {
-                          value: _vm.from_date_dialog,
-                          callback: function($$v) {
-                            _vm.from_date_dialog = $$v
-                          },
-                          expression: "from_date_dialog"
+                        key: "activator",
+                        fn: function(ref) {
+                          var on = ref.on
+                          return [
+                            _c(
+                              "v-text-field",
+                              _vm._g(
+                                {
+                                  attrs: {
+                                    value: _vm.formattedDate(_vm.from_date),
+                                    label: "Fecha Inicial",
+                                    "prepend-icon": "event",
+                                    readonly: "",
+                                    "hide-details": ""
+                                  }
+                                },
+                                on
+                              )
+                            )
+                          ]
+                        }
+                      }
+                    ]),
+                    model: {
+                      value: _vm.from_date_dialog,
+                      callback: function($$v) {
+                        _vm.from_date_dialog = $$v
+                      },
+                      expression: "from_date_dialog"
+                    }
+                  },
+                  [
+                    _vm._v(" "),
+                    _c("v-date-picker", {
+                      attrs: { "show-current": false, locale: "es-mx" },
+                      on: {
+                        input: function($event) {
+                          _vm.from_date_dialog = false
                         }
                       },
-                      [
-                        _vm._v(" "),
-                        _c("v-date-picker", {
-                          attrs: { "show-current": false, locale: "es-mx" },
-                          on: {
-                            input: function($event) {
-                              _vm.from_date_dialog = false
-                            }
-                          },
-                          model: {
-                            value: _vm.from_date,
-                            callback: function($$v) {
-                              _vm.from_date = $$v
-                            },
-                            expression: "from_date"
-                          }
-                        })
-                      ],
-                      1
-                    )
+                      model: {
+                        value: _vm.from_date,
+                        callback: function($$v) {
+                          _vm.from_date = $$v
+                        },
+                        expression: "from_date"
+                      }
+                    })
                   ],
                   1
-                ),
-                _vm._v(" "),
+                )
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "v-col",
+              { staticClass: "grow" },
+              [
                 _c(
-                  "v-flex",
-                  { attrs: { xs12: "", sm6: "", md4: "" } },
-                  [
-                    _c(
-                      "v-dialog",
+                  "v-dialog",
+                  {
+                    attrs: { "full-width": "", width: "290px" },
+                    scopedSlots: _vm._u([
                       {
-                        attrs: { lazy: "", "full-width": "", width: "290px" },
-                        scopedSlots: _vm._u([
-                          {
-                            key: "activator",
-                            fn: function(ref) {
-                              var on = ref.on
-                              return [
-                                _c(
-                                  "v-text-field",
-                                  _vm._g(
-                                    {
-                                      attrs: {
-                                        value: _vm.formattedDate(_vm.till_date),
-                                        label: "Fecha Final",
-                                        "prepend-icon": "event",
-                                        readonly: "",
-                                        "hide-details": ""
-                                      }
-                                    },
-                                    on
-                                  )
-                                )
-                              ]
-                            }
-                          }
-                        ]),
-                        model: {
-                          value: _vm.till_date_dialog,
-                          callback: function($$v) {
-                            _vm.till_date_dialog = $$v
-                          },
-                          expression: "till_date_dialog"
+                        key: "activator",
+                        fn: function(ref) {
+                          var on = ref.on
+                          return [
+                            _c(
+                              "v-text-field",
+                              _vm._g(
+                                {
+                                  attrs: {
+                                    value: _vm.formattedDate(_vm.till_date),
+                                    label: "Fecha Final",
+                                    "prepend-icon": "event",
+                                    readonly: "",
+                                    "hide-details": ""
+                                  }
+                                },
+                                on
+                              )
+                            )
+                          ]
+                        }
+                      }
+                    ]),
+                    model: {
+                      value: _vm.till_date_dialog,
+                      callback: function($$v) {
+                        _vm.till_date_dialog = $$v
+                      },
+                      expression: "till_date_dialog"
+                    }
+                  },
+                  [
+                    _vm._v(" "),
+                    _c("v-date-picker", {
+                      attrs: { "show-current": false, locale: "es-mx" },
+                      on: {
+                        input: function($event) {
+                          _vm.till_date_dialog = false
                         }
                       },
-                      [
-                        _vm._v(" "),
-                        _c("v-date-picker", {
-                          attrs: { "show-current": false, locale: "es-mx" },
-                          on: {
-                            input: function($event) {
-                              _vm.till_date_dialog = false
-                            }
-                          },
-                          model: {
-                            value: _vm.till_date,
-                            callback: function($$v) {
-                              _vm.till_date = $$v
-                            },
-                            expression: "till_date"
-                          }
-                        })
-                      ],
-                      1
-                    )
+                      model: {
+                        value: _vm.till_date,
+                        callback: function($$v) {
+                          _vm.till_date = $$v
+                        },
+                        expression: "till_date"
+                      }
+                    })
                   ],
                   1
-                ),
-                _vm._v(" "),
+                )
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "v-col",
+              { staticClass: "grow" },
+              [
                 _c(
-                  "v-flex",
-                  { attrs: { xs12: "", sm6: "", md4: "" } },
-                  [
-                    _c(
-                      "v-btn",
-                      {
-                        staticClass: "ma-0",
-                        attrs: { color: "info" },
-                        on: {
-                          click: function($event) {
-                            return _vm.getVentaPorMarca()
-                          }
-                        }
-                      },
-                      [_vm._v("Actualizar")]
-                    )
-                  ],
-                  1
+                  "v-btn",
+                  {
+                    staticClass: "ma-0",
+                    attrs: { color: "info" },
+                    on: {
+                      click: function($event) {
+                        return _vm.getVentaPorMarca()
+                      }
+                    }
+                  },
+                  [_vm._v("Actualizar")]
                 )
               ],
               1
@@ -834,6 +824,8 @@ var render = function() {
           ],
           1
         ),
+        _vm._v(" "),
+        _c("br"),
         _vm._v(" "),
         _c("v-data-table", {
           staticClass: "elevation-1",
@@ -846,128 +838,123 @@ var render = function() {
               { text: "Total", value: "efectivo_tarjeta", align: "right" }
             ],
             items: _vm.venta,
-            pagination: _vm.pagination,
-            "hide-actions": ""
-          },
-          on: {
-            "update:pagination": function($event) {
-              _vm.pagination = $event
-            }
+            "sort-by": "efectivo_tarjeta",
+            "sort-desc": true,
+            "hide-default-footer": "",
+            "disable-pagination": ""
           },
           scopedSlots: _vm._u([
             {
-              key: "items",
-              fn: function(props) {
+              key: "item.marca",
+              fn: function(ref) {
+                var item = ref.item
                 return [
-                  _c("td", [
-                    _c(
-                      "a",
-                      {
-                        on: {
-                          click: function($event) {
-                            return _vm.getVentaMarca(
-                              props.item.id_marca,
-                              props.item.marca
-                            )
-                          }
-                        }
-                      },
-                      [_vm._v(_vm._s(props.item.marca))]
-                    )
-                  ]),
-                  _vm._v(" "),
-                  _c("td", { staticClass: "text-xs-right" }, [
-                    _vm._v(_vm._s(props.item.cantidad))
-                  ]),
-                  _vm._v(" "),
-                  _c("td", { staticClass: "text-xs-right" }, [
-                    _vm._v(
-                      "$" + _vm._s(_vm._f("number_format")(props.item.efectivo))
-                    )
-                  ]),
-                  _vm._v(" "),
                   _c(
-                    "td",
-                    { staticClass: "text-xs-right" },
-                    [
-                      _c(
-                        "v-tooltip",
-                        {
-                          attrs: { top: "" },
-                          scopedSlots: _vm._u(
-                            [
-                              {
-                                key: "activator",
-                                fn: function(ref) {
-                                  var on = ref.on
-                                  return [
-                                    _c("span", _vm._g({}, on), [
-                                      _vm._v(
-                                        "\n                                $" +
-                                          _vm._s(
-                                            _vm._f("number_format")(
-                                              props.item.tarjeta95
-                                            )
-                                          ) +
-                                          "\n                            "
-                                      )
-                                    ])
-                                  ]
-                                }
-                              }
-                            ],
-                            null,
-                            true
-                          )
-                        },
-                        [
-                          _vm._v(" "),
-                          _c("span", [
-                            _vm._v(
-                              "$" +
-                                _vm._s(
-                                  _vm._f("number_format")(props.item.tarjeta)
-                                )
-                            )
-                          ])
-                        ]
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("td", { staticClass: "text-xs-right" }, [
-                    _vm._v(
-                      "$" +
-                        _vm._s(
-                          _vm._f("number_format")(props.item.efectivo_tarjeta)
-                        )
-                    )
-                  ])
+                    "a",
+                    {
+                      on: {
+                        click: function($event) {
+                          return _vm.getVentaMarca(item.id_marca, item.marca)
+                        }
+                      }
+                    },
+                    [_vm._v(_vm._s(item.marca))]
+                  )
                 ]
               }
             },
             {
-              key: "footer",
+              key: "item.efectivo",
+              fn: function(ref) {
+                var item = ref.item
+                return [
+                  _vm._v(
+                    "\n                $" +
+                      _vm._s(_vm._f("number_format")(item.efectivo)) +
+                      "\n            "
+                  )
+                ]
+              }
+            },
+            {
+              key: "item.tarjeta",
+              fn: function(ref) {
+                var item = ref.item
+                return [
+                  _c(
+                    "v-tooltip",
+                    {
+                      attrs: { top: "" },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "activator",
+                            fn: function(ref) {
+                              var on = ref.on
+                              return [
+                                _c("span", _vm._g({}, on), [
+                                  _vm._v(
+                                    "\n                            $" +
+                                      _vm._s(
+                                        _vm._f("number_format")(item.tarjeta95)
+                                      ) +
+                                      "\n                        "
+                                  )
+                                ])
+                              ]
+                            }
+                          }
+                        ],
+                        null,
+                        true
+                      )
+                    },
+                    [
+                      _vm._v(" "),
+                      _c("span", [
+                        _vm._v(
+                          "$" + _vm._s(_vm._f("number_format")(item.tarjeta))
+                        )
+                      ])
+                    ]
+                  )
+                ]
+              }
+            },
+            {
+              key: "item.efectivo_tarjeta",
+              fn: function(ref) {
+                var item = ref.item
+                return [
+                  _vm._v(
+                    "\n                $" +
+                      _vm._s(_vm._f("number_format")(item.efectivo_tarjeta)) +
+                      "\n            "
+                  )
+                ]
+              }
+            },
+            {
+              key: "body.append",
               fn: function() {
                 return [
                   _c("td", { attrs: { colspan: "2" } }, [
                     _c("strong", [_vm._v("TOTAL")])
                   ]),
                   _vm._v(" "),
-                  _c("td", { staticClass: "text-xs-right" }, [
+                  _c("td", { staticClass: "text-right" }, [
                     _vm._v(
                       "$" + _vm._s(_vm._f("number_format")(_vm.total_efectivo))
                     )
                   ]),
                   _vm._v(" "),
-                  _c("td", { staticClass: "text-xs-right" }, [
+                  _c("td", { staticClass: "text-right" }, [
                     _vm._v(
                       "$" + _vm._s(_vm._f("number_format")(_vm.total_tarjeta))
                     )
                   ]),
                   _vm._v(" "),
-                  _c("td", { staticClass: "text-xs-right" }, [
+                  _c("td", { staticClass: "text-right" }, [
                     _vm._v("$" + _vm._s(_vm._f("number_format")(_vm.total)))
                   ])
                 ]
@@ -1051,133 +1038,129 @@ var render = function() {
             { text: "Total", value: "efectivo_tarjeta", align: "right" }
           ],
           items: _vm.venta,
-          pagination: _vm.pagination,
-          "hide-actions": ""
-        },
-        on: {
-          "update:pagination": function($event) {
-            _vm.pagination = $event
-          }
+          "sort-by": "efectivo_tarjeta",
+          "sort-desc": true,
+          "hide-default-footer": "",
+          "disable-pagination": ""
         },
         scopedSlots: _vm._u([
           {
-            key: "items",
-            fn: function(props) {
+            key: "item.producto",
+            fn: function(ref) {
+              var item = ref.item
               return [
-                _c("td", [
-                  _c(
-                    "a",
-                    {
-                      on: {
-                        click: function($event) {
-                          return _vm.getVentaMarcaDetalle(
-                            props.item.id_producto
-                          )
-                        }
-                      }
-                    },
-                    [
-                      _vm._v(
-                        "\n                \t" +
-                          _vm._s(props.item.nombre) +
-                          "\n                "
-                      )
-                    ]
-                  )
-                ]),
-                _vm._v(" "),
-                _c("td", { staticClass: "text-xs-right" }, [
-                  _vm._v(_vm._s(props.item.cantidad))
-                ]),
-                _vm._v(" "),
-                _c("td", { staticClass: "text-xs-right" }, [
-                  _vm._v(
-                    "$" + _vm._s(_vm._f("number_format")(props.item.efectivo))
-                  )
-                ]),
-                _vm._v(" "),
                 _c(
-                  "td",
-                  { staticClass: "text-xs-right" },
+                  "a",
+                  {
+                    on: {
+                      click: function($event) {
+                        return _vm.getVentaMarcaDetalle(item.id_producto)
+                      }
+                    }
+                  },
                   [
-                    _c(
-                      "v-tooltip",
-                      {
-                        attrs: { top: "" },
-                        scopedSlots: _vm._u(
-                          [
-                            {
-                              key: "activator",
-                              fn: function(ref) {
-                                var on = ref.on
-                                return [
-                                  _c("span", _vm._g({}, on), [
-                                    _vm._v(
-                                      "\n                            $" +
-                                        _vm._s(
-                                          _vm._f("number_format")(
-                                            props.item.tarjeta95
-                                          )
-                                        ) +
-                                        "\n                        "
-                                    )
-                                  ])
-                                ]
-                              }
-                            }
-                          ],
-                          null,
-                          true
-                        )
-                      },
-                      [
-                        _vm._v(" "),
-                        _c("span", [
-                          _vm._v(
-                            "$" +
-                              _vm._s(
-                                _vm._f("number_format")(props.item.tarjeta)
-                              )
-                          )
-                        ])
-                      ]
+                    _vm._v(
+                      "\n                " +
+                        _vm._s(item.nombre) +
+                        "\n            "
                     )
-                  ],
-                  1
-                ),
-                _vm._v(" "),
-                _c("td", { staticClass: "text-xs-right" }, [
-                  _vm._v(
-                    "$" +
-                      _vm._s(
-                        _vm._f("number_format")(props.item.efectivo_tarjeta)
-                      )
-                  )
-                ])
+                  ]
+                )
               ]
             }
           },
           {
-            key: "footer",
+            key: "item.efectivo",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _vm._v(
+                  "\n            $" +
+                    _vm._s(_vm._f("number_format")(item.efectivo)) +
+                    "\n        "
+                )
+              ]
+            }
+          },
+          {
+            key: "item.tarjeta",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-tooltip",
+                  {
+                    attrs: { top: "" },
+                    scopedSlots: _vm._u(
+                      [
+                        {
+                          key: "activator",
+                          fn: function(ref) {
+                            var on = ref.on
+                            return [
+                              _c("span", _vm._g({}, on), [
+                                _vm._v(
+                                  "\n                        $" +
+                                    _vm._s(
+                                      _vm._f("number_format")(item.tarjeta95)
+                                    ) +
+                                    "\n                    "
+                                )
+                              ])
+                            ]
+                          }
+                        }
+                      ],
+                      null,
+                      true
+                    )
+                  },
+                  [
+                    _vm._v(" "),
+                    _c("span", [
+                      _vm._v(
+                        "$" + _vm._s(_vm._f("number_format")(item.tarjeta))
+                      )
+                    ])
+                  ]
+                )
+              ]
+            }
+          },
+          {
+            key: "item.efectivo_tarjeta",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _vm._v(
+                  "\n            $" +
+                    _vm._s(_vm._f("number_format")(item.efectivo_tarjeta)) +
+                    "\n        "
+                )
+              ]
+            }
+          },
+          {
+            key: "body.append",
             fn: function() {
               return [
                 _c("td", { attrs: { colspan: "2" } }, [
                   _c("strong", [_vm._v("TOTAL")])
                 ]),
                 _vm._v(" "),
-                _c("td", { staticClass: "text-xs-right" }, [
+                _c("td", { staticClass: "text-right" }, [
                   _vm._v(
                     "$" + _vm._s(_vm._f("number_format")(_vm.total_efectivo))
                   )
                 ]),
                 _vm._v(" "),
-                _c("td", { staticClass: "text-xs-right" }, [
+                _c("td", { staticClass: "text-right" }, [
                   _vm._v(
                     "$" + _vm._s(_vm._f("number_format")(_vm.total_tarjeta))
                   )
                 ]),
                 _vm._v(" "),
-                _c("td", { staticClass: "text-xs-right" }, [
+                _c("td", { staticClass: "text-right" }, [
                   _vm._v("$" + _vm._s(_vm._f("number_format")(_vm.total)))
                 ])
               ]
@@ -1240,61 +1223,67 @@ var render = function() {
               _c(
                 "v-container",
                 [
-                  _c("v-data-table", {
-                    attrs: {
-                      headers: [
-                        { text: "Producto", value: "producto" },
-                        { text: "Código de Barra", value: "cbarra" },
-                        { text: "Fecha", value: "fecha" },
-                        { text: "Precio", value: "precio", align: "right" },
-                        { text: "Efectivo", value: "efectivo", align: "right" },
-                        { text: "Tarjeta", value: "tarjeta", align: "right" },
-                        {
-                          text: "Total",
-                          value: "efectivo_tarjeta",
-                          align: "right"
-                        }
-                      ],
-                      items: _vm.venta,
-                      pagination: _vm.pagination,
-                      "hide-actions": "",
-                      flat: ""
-                    },
-                    on: {
-                      "update:pagination": function($event) {
-                        _vm.pagination = $event
-                      }
-                    },
-                    scopedSlots: _vm._u([
-                      {
-                        key: "items",
-                        fn: function(props) {
-                          return [
+                  _c("v-simple-table", [
+                    _c("thead", [
+                      _c("tr", [
+                        _c("th", { staticClass: "text-left" }, [
+                          _vm._v("Producto")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-left" }, [
+                          _vm._v("Código de Barra")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-left" }, [
+                          _vm._v("Fecha")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-right" }, [
+                          _vm._v("Precio")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-right" }, [
+                          _vm._v("Efectivo")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-right" }, [
+                          _vm._v("Tarjeta")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-right" }, [
+                          _vm._v("Total")
+                        ])
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "tbody",
+                      [
+                        _vm._l(_vm.venta, function(item) {
+                          return _c("tr", { key: item.id_venta }, [
                             _c("td", [
                               _vm._v(
-                                "\n                        \t" +
-                                  _vm._s(props.item.nombre) +
-                                  "\n                        \t"
+                                "\n                                " +
+                                  _vm._s(item.nombre) +
+                                  "\n                                "
                               ),
                               _c("br"),
                               _vm._v(" "),
-                              _c("small", [
-                                _vm._v(_vm._s(props.item.descripcion))
-                              ])
+                              _c("small", [_vm._v(_vm._s(item.descripcion))])
                             ]),
                             _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(props.item.cbarra))]),
+                            _c("td", [_vm._v(_vm._s(item.cbarra))]),
                             _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(props.item.fecha))]),
+                            _c("td", [_vm._v(_vm._s(item.fecha))]),
                             _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
+                            _c("td", { staticClass: "text-right" }, [
                               _c("div", [
                                 _vm._v(
-                                  "\n                                $" +
+                                  "\n                                    $" +
                                     _vm._s(
-                                      _vm._f("number_format")(props.item.precio)
+                                      _vm._f("number_format")(item.precio)
                                     ) +
-                                    " \n                            "
+                                    " \n                                "
                                 )
                               ]),
                               _vm._v(" "),
@@ -1305,8 +1294,8 @@ var render = function() {
                                     {
                                       name: "show",
                                       rawName: "v-show",
-                                      value: props.item.descuento > 0,
-                                      expression: "props.item.descuento>0"
+                                      value: item.descuento > 0,
+                                      expression: "item.descuento>0"
                                     }
                                   ],
                                   staticClass: "red--text"
@@ -1315,27 +1304,23 @@ var render = function() {
                                   _vm._v(
                                     "-$" +
                                       _vm._s(
-                                        _vm._f("number_format")(
-                                          props.item.descuento
-                                        )
+                                        _vm._f("number_format")(item.descuento)
                                       )
                                   )
                                 ]
                               )
                             ]),
                             _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
+                            _c("td", { staticClass: "text-right" }, [
                               _vm._v(
                                 "$" +
-                                  _vm._s(
-                                    _vm._f("number_format")(props.item.efectivo)
-                                  )
+                                  _vm._s(_vm._f("number_format")(item.efectivo))
                               )
                             ]),
                             _vm._v(" "),
                             _c(
                               "td",
-                              { staticClass: "text-xs-right" },
+                              { staticClass: "text-right" },
                               [
                                 _c(
                                   "v-tooltip",
@@ -1350,13 +1335,13 @@ var render = function() {
                                             return [
                                               _c("span", _vm._g({}, on), [
                                                 _vm._v(
-                                                  "\n                                        $" +
+                                                  "\n                                            $" +
                                                     _vm._s(
                                                       _vm._f("number_format")(
-                                                        props.item.tarjeta95
+                                                        item.tarjeta95
                                                       )
                                                     ) +
-                                                    "\n                                    "
+                                                    "\n                                        "
                                                 )
                                               ])
                                             ]
@@ -1374,7 +1359,7 @@ var render = function() {
                                         "$" +
                                           _vm._s(
                                             _vm._f("number_format")(
-                                              props.item.tarjeta
+                                              item.tarjeta
                                             )
                                           )
                                       )
@@ -1385,56 +1370,52 @@ var render = function() {
                               1
                             ),
                             _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
+                            _c("td", { staticClass: "text-right" }, [
                               _vm._v(
                                 "$" +
                                   _vm._s(
                                     _vm._f("number_format")(
-                                      props.item.efectivo_tarjeta
+                                      item.efectivo_tarjeta
                                     )
                                   )
                               )
                             ])
-                          ]
-                        }
-                      },
-                      {
-                        key: "footer",
-                        fn: function() {
-                          return [
-                            _c("td", { attrs: { colspan: "4" } }, [
-                              _c("strong", [_vm._v("TOTAL")])
-                            ]),
-                            _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v(
-                                "$" +
-                                  _vm._s(
-                                    _vm._f("number_format")(_vm.total_efectivo)
-                                  )
-                              )
-                            ]),
-                            _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v(
-                                "$" +
-                                  _vm._s(
-                                    _vm._f("number_format")(_vm.total_tarjeta)
-                                  )
-                              )
-                            ]),
-                            _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v(
-                                "$" + _vm._s(_vm._f("number_format")(_vm.total))
-                              )
-                            ])
-                          ]
-                        },
-                        proxy: true
-                      }
-                    ])
-                  })
+                          ])
+                        }),
+                        _vm._v(" "),
+                        _c("tr", [
+                          _c("td", { attrs: { colspan: "4" } }, [
+                            _c("strong", [_vm._v("TOTAL")])
+                          ]),
+                          _vm._v(" "),
+                          _c("td", { staticClass: "text-right" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(
+                                  _vm._f("number_format")(_vm.total_efectivo)
+                                )
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("td", { staticClass: "text-right" }, [
+                            _vm._v(
+                              "$" +
+                                _vm._s(
+                                  _vm._f("number_format")(_vm.total_tarjeta)
+                                )
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("td", { staticClass: "text-right" }, [
+                            _vm._v(
+                              "$" + _vm._s(_vm._f("number_format")(_vm.total))
+                            )
+                          ])
+                        ])
+                      ],
+                      2
+                    )
+                  ])
                 ],
                 1
               ),
@@ -1447,7 +1428,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "", color: "primary" },
+                      attrs: { text: "", color: "primary" },
                       on: {
                         click: function($event) {
                           _vm.dialog = false
@@ -1460,7 +1441,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "" },
+                      attrs: { text: "" },
                       on: {
                         click: function($event) {
                           return _vm.insertCorte()
@@ -1814,12 +1795,17 @@ Vue.component('index', __webpack_require__(/*! ./Index.vue */ "./resources/js/re
 Vue.component('venta-marca', __webpack_require__(/*! ./VentaMarca.vue */ "./resources/js/reporte_ventas/VentaMarca.vue")["default"]);
 Vue.component('venta-marca-detalle', __webpack_require__(/*! ./VentaMarcaDetalle.vue */ "./resources/js/reporte_ventas/VentaMarcaDetalle.vue")["default"]);
 new Vue({
-  el: '#app'
+  el: '#app',
+  vuetify: new Vuetify({
+    icons: {
+      iconfont: 'mdiSvg'
+    }
+  })
 });
 
 /***/ }),
 
-/***/ 7:
+/***/ 10:
 /*!*************************************************************!*\
   !*** multi ./resources/js/reporte_ventas/reporte_ventas.js ***!
   \*************************************************************/

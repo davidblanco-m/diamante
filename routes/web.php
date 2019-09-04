@@ -31,15 +31,6 @@ Route::post('marcas/deleteMarca', 'MarcasController@deleteMarca');
 Route::post('marcas/getMarcaDescuentoList', 'MarcasController@getMarcaDescuentoList');
 Route::post('marcas/saveMarcaDescuentoList', 'MarcasController@saveMarcaDescuentoList');
 
-/* TIPOS DE PRODUCTOS */
-/*
-Route::get('tiposproductos', 'TiposproductosController@tiposproductos')->name('tiposproductos');
-Route::post('tiposproductos/getTipoproductoList', 'TiposproductosController@getTipoproductoList');
-Route::post('tiposproductos/insertTipoproducto', 'TiposproductosController@insertTipoproducto');
-Route::post('tiposproductos/getTipoproducto', 'TiposproductosController@getTipoproducto');
-Route::post('tiposproductos/updateTipoproducto', 'TiposproductosController@updateTipoproducto');
-Route::post('tiposproductos/deleteTipoproducto', 'TiposproductosController@deleteTipoproducto');
-*/
 /* PRODUCTOS ROUTES */
 
 Route::get('productos', 'ProductosController@productos')->name('productos');
@@ -58,6 +49,18 @@ Route::post('productos/saveProductoImagen', 'ProductosController@saveProductoIma
 
 Route::post('productos/saveProductolistFromExcel', 'ProductosController@saveProductolistFromExcel');
 
+/* LOG PRODUCTOS */
+
+Route::get('log_productos', 'LogProductosController@log_productos')->name('log_productos');
+Route::post('log_productos/getLogStockList', 'LogProductosController@getLogStockList');
+Route::post('log_productos/getMarcaList', 'LogProductosController@getMarcaList');
+
+/* BAJAS */
+
+Route::get('bajas', 'BajasController@bajas')->name('bajas');
+Route::post('bajas/getProductoStock', 'BajasController@getProductoStock');
+Route::post('bajas/baja', 'BajasController@baja');
+
 /* CORTE */
 
 Route::get('corte', 'CorteController@corte')->name('corte');
@@ -71,6 +74,12 @@ Route::get('ventas', 'VentasController@ventas')->name('ventas');
 Route::post('ventas/getCorte', 'VentasController@getCorte');
 Route::post('ventas/getProductoStock', 'VentasController@getProductoStock');
 Route::post('ventas/saveVenta', 'VentasController@saveVenta');
+Route::post('ventas/getLogCargoList', 'VentasController@getLogCargoList');
+
+/* VENTAS DEL DIA */
+
+Route::get('ventas_del_dia', 'VentasDelDiaController@ventas_del_dia')->name('ventas_del_dia');
+Route::post('ventas_del_dia/getVentaAbonoList', 'VentasDelDiaController@getVentaAbonoList');
 
 /* REPORTE VENTAS */
 

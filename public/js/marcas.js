@@ -86,10 +86,10 @@
 /************************************************************************/
 /******/ ({
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/EditDescuento.vue?vue&type=script&lang=js&":
-/*!********************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/EditDescuento.vue?vue&type=script&lang=js& ***!
-  \********************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Descuento.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/Descuento.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -276,10 +276,136 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/EditMarca.vue?vue&type=script&lang=js&":
-/*!****************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/EditMarca.vue?vue&type=script&lang=js& ***!
-  \****************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Index.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/Index.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      status: 1,
+      marcaList: []
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    Global.$on('getMarcaList', function () {
+      _this.getMarcaList();
+    });
+  },
+  methods: {
+    editMarca: function editMarca(id_marca) {
+      Global.$emit('editMarca', id_marca);
+    },
+    getMarcaList: function getMarcaList() {
+      var _this2 = this;
+
+      this.$root.block_ui();
+      axios.post('marcas/getMarcaList', {
+        'status': this.status
+      }).then(function (response) {
+        _this2.marcaList = response.data;
+      })["catch"](function (error) {
+        _this2.$root.show_message('error', 'Oops! Algo salió mal');
+      }).then(function () {
+        _this2.$root.unblock_ui();
+      });
+    },
+    deleteMarca: function deleteMarca(id_marca) {
+      var _this3 = this;
+
+      if (confirm("¿Estás seguro?")) {
+        this.$root.block_ui();
+        axios.post('marcas/deleteMarca', {
+          id_marca: id_marca
+        }).then(function (response) {
+          Global.$emit('getMarcaList');
+
+          _this3.$root.show_message('success', 'La marca fue eliminada correctamente');
+        })["catch"](function (error) {
+          _this3.$root.show_message('error', 'Oops, algo salió mal');
+        }).then(function () {
+          _this3.$root.unblock_ui();
+        });
+      }
+    },
+    editDescuento: function editDescuento(id_marca) {
+      Global.$emit('editDescuento', id_marca);
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Marca.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/Marca.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -439,46 +565,52 @@ __webpack_require__.r(__webpack_exports__);
       return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM, YYYY') : '';
     },
     newMarca: function newMarca() {
-      this.$refs.marcaForm.resetValidation();
+      var _this3 = this;
+
       this.marca = {
         status: true
       };
       this.dialog = true;
       this.saveUrl = 'marcas/insertMarca';
+      setTimeout(function () {
+        _this3.$refs.marcaForm.resetValidation();
+      }, 1);
     },
     editMarca: function editMarca(id_marca) {
-      var _this3 = this;
+      var _this4 = this;
 
-      this.$refs.marcaForm.resetValidation();
       this.saveUrl = 'marcas/updateMarca';
       this.$root.block_ui();
       axios.post('marcas/getMarca', {
         id_marca: id_marca
       }).then(function (response) {
-        _this3.marca = response.data;
-        _this3.dialog = true;
+        _this4.marca = response.data;
+        _this4.dialog = true;
+        setTimeout(function () {
+          _this4.$refs.marcaForm.resetValidation();
+        }, 1);
       })["catch"](function (error) {
-        _this3.$root.show_message('error', 'Oops! Algo salió mal');
+        _this4.$root.show_message('error', 'Oops! Algo salió mal');
       }).then(function () {
-        _this3.$root.unblock_ui();
+        _this4.$root.unblock_ui();
       });
     },
     saveMarca: function saveMarca() {
-      var _this4 = this;
+      var _this5 = this;
 
       if (this.$refs.marcaForm.validate()) {
         this.$root.block_ui();
         axios.post(this.saveUrl, {
           'marca': this.marca
         }).then(function (response) {
-          _this4.dialog = false;
+          _this5.dialog = false;
           Global.$emit('getMarcaList');
 
-          _this4.$root.show_message('success', 'La marca fue guardada correctamente');
+          _this5.$root.show_message('success', 'La marca fue guardada correctamente');
         })["catch"](function (error) {
-          _this4.$root.show_message('error', 'Oops! Algo salió mal');
+          _this5.$root.show_message('error', 'Oops! Algo salió mal');
         }).then(function () {
-          _this4.$root.unblock_ui();
+          _this5.$root.unblock_ui();
         });
       }
     }
@@ -487,145 +619,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Index.vue?vue&type=script&lang=js&":
-/*!************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/Index.vue?vue&type=script&lang=js& ***!
-  \************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-/* harmony default export */ __webpack_exports__["default"] = ({
-  data: function data() {
-    return {
-      status: 1,
-      marcaList: []
-    };
-  },
-  mounted: function mounted() {
-    var _this = this;
-
-    Global.$on('getMarcaList', function () {
-      _this.getMarcaList();
-    });
-  },
-  methods: {
-    editMarca: function editMarca(id_marca) {
-      Global.$emit('editMarca', id_marca);
-    },
-    getMarcaList: function getMarcaList() {
-      var _this2 = this;
-
-      this.block_ui();
-      axios.post('marcas/getMarcaList', {
-        'status': this.status
-      }).then(function (response) {
-        _this2.marcaList = response.data;
-      })["catch"](function (error) {
-        _this2.show_message('error', 'Oops! Algo salió mal');
-      }).then(function () {
-        _this2.unblock_ui();
-      });
-    },
-    deleteMarca: function deleteMarca(id_marca) {
-      var _this3 = this;
-
-      if (confirm("¿Estás seguro?")) {
-        this.block_ui();
-        axios.post('marcas/deleteMarca', {
-          id_marca: id_marca
-        }).then(function (response) {
-          Global.$emit('getMarcaList');
-
-          _this3.show_message('success', 'La marca fue eliminada correctamente');
-        })["catch"](function (error) {
-          _this3.show_message('error', 'Oops, algo salió mal');
-        }).then(function () {
-          _this3.unblock_ui();
-        });
-      }
-    },
-    editDescuento: function editDescuento(id_marca) {
-      Global.$emit('editDescuento', id_marca);
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/EditDescuento.vue?vue&type=template&id=062c6004&":
-/*!************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/EditDescuento.vue?vue&type=template&id=062c6004& ***!
-  \************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Descuento.vue?vue&type=template&id=062d3624&":
+/*!********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/Descuento.vue?vue&type=template&id=062d3624& ***!
+  \********************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -662,118 +659,112 @@ var render = function() {
               _vm._v(" "),
               _c(
                 "v-container",
-                { attrs: { "grid-list-xl": "" } },
+                { staticClass: "pa-6", attrs: { "grid-list-xl": "" } },
                 [
                   _c(
-                    "v-layout",
-                    { attrs: { row: "", wrap: "" } },
+                    "v-row",
                     [
                       _c(
-                        "v-flex",
-                        { attrs: { xs12: "", sm5: "" } },
+                        "v-col",
+                        { attrs: { cols: "12", sm: "12", md: "6" } },
                         [
                           _c(
                             "v-card",
+                            { staticClass: "pa-4" },
                             [
                               _c(
                                 "v-container",
                                 [
                                   _c(
-                                    "v-form",
+                                    "v-row",
+                                    { attrs: { dense: "" } },
                                     [
                                       _c(
-                                        "v-layout",
-                                        { attrs: { row: "", wrap: "" } },
+                                        "v-col",
+                                        { attrs: { cols: "12", sm: "12" } },
+                                        [
+                                          _c("v-text-field", {
+                                            ref: "descripcion",
+                                            attrs: { label: "Descripcion" },
+                                            model: {
+                                              value: _vm.descripcion,
+                                              callback: function($$v) {
+                                                _vm.descripcion = $$v
+                                              },
+                                              expression: "descripcion"
+                                            }
+                                          })
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "v-col",
+                                        { attrs: { cols: "12", sm: "12" } },
+                                        [
+                                          _c("v-text-field", {
+                                            attrs: { label: "Descuento" },
+                                            model: {
+                                              value: _vm.descuento,
+                                              callback: function($$v) {
+                                                _vm.descuento = $$v
+                                              },
+                                              expression: "descuento"
+                                            }
+                                          })
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "v-col",
+                                        { attrs: { cols: "12", sm: "12" } },
+                                        [
+                                          _c("v-select", {
+                                            attrs: {
+                                              items: [
+                                                {
+                                                  value: "porcentaje",
+                                                  text: "Porcentaje"
+                                                },
+                                                {
+                                                  value: "cantidad",
+                                                  text: "Cantidad"
+                                                }
+                                              ],
+                                              "item-text": "text",
+                                              "item-value": "value",
+                                              label: "Tipo de Descuento",
+                                              rules: [_vm.required]
+                                            },
+                                            model: {
+                                              value: _vm.tipo_descuento,
+                                              callback: function($$v) {
+                                                _vm.tipo_descuento = $$v
+                                              },
+                                              expression: "tipo_descuento"
+                                            }
+                                          })
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "v-col",
+                                        { attrs: { cols: "12", sm: "12" } },
                                         [
                                           _c(
-                                            "v-flex",
-                                            { attrs: { xs12: "", sm12: "" } },
-                                            [
-                                              _c("v-text-field", {
-                                                ref: "descripcion",
-                                                attrs: { label: "Descripcion" },
-                                                model: {
-                                                  value: _vm.descripcion,
-                                                  callback: function($$v) {
-                                                    _vm.descripcion = $$v
-                                                  },
-                                                  expression: "descripcion"
+                                            "v-btn",
+                                            {
+                                              staticClass: "ma-0",
+                                              attrs: { dark: "" },
+                                              on: {
+                                                click: function($event) {
+                                                  return _vm.newDescuento()
                                                 }
-                                              })
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-flex",
-                                            { attrs: { xs12: "", sm12: "" } },
-                                            [
-                                              _c("v-text-field", {
-                                                attrs: { label: "Descuento" },
-                                                model: {
-                                                  value: _vm.descuento,
-                                                  callback: function($$v) {
-                                                    _vm.descuento = $$v
-                                                  },
-                                                  expression: "descuento"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-flex",
-                                            { attrs: { xs12: "", sm12: "" } },
-                                            [
-                                              _c("v-select", {
-                                                attrs: {
-                                                  items: [
-                                                    {
-                                                      value: "porcentaje",
-                                                      text: "Porcentaje"
-                                                    },
-                                                    {
-                                                      value: "cantidad",
-                                                      text: "Cantidad"
-                                                    }
-                                                  ],
-                                                  "item-text": "text",
-                                                  "item-value": "value",
-                                                  label: "Tipo de Descuento",
-                                                  rules: [_vm.required]
-                                                },
-                                                model: {
-                                                  value: _vm.tipo_descuento,
-                                                  callback: function($$v) {
-                                                    _vm.tipo_descuento = $$v
-                                                  },
-                                                  expression: "tipo_descuento"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-flex",
-                                            { attrs: { xs12: "", sm12: "" } },
-                                            [
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  staticClass: "ma-0",
-                                                  attrs: { dark: "" },
-                                                  on: {
-                                                    click: function($event) {
-                                                      return _vm.newDescuento()
-                                                    }
-                                                  }
-                                                },
-                                                [_vm._v("Agregar")]
-                                              )
-                                            ],
-                                            1
+                                              }
+                                            },
+                                            [_vm._v("Agregar")]
                                           )
                                         ],
                                         1
@@ -792,81 +783,116 @@ var render = function() {
                       ),
                       _vm._v(" "),
                       _c(
-                        "v-flex",
-                        { attrs: { xs12: "", sm7: "" } },
+                        "v-col",
+                        { attrs: { cols: "12", sm: "12", md: "6" } },
                         [
-                          _c("div", { staticClass: "body-2 mb-3" }, [
+                          _c("div", { staticClass: "subtitle-2 mb-3" }, [
                             _vm._v("Descuentos Actuales")
                           ]),
                           _vm._v(" "),
-                          _c("v-data-table", {
-                            staticClass: "elevation-1",
-                            attrs: {
-                              items: _vm.marcaDescuentoList,
-                              "hide-actions": "",
-                              "hide-headers": ""
-                            },
-                            scopedSlots: _vm._u([
-                              {
-                                key: "items",
-                                fn: function(props) {
-                                  return [
-                                    _c("td", [
-                                      _vm._v(
-                                        "\n\t\t                        \t-" +
-                                          _vm._s(props.item.descuento) +
-                                          _vm._s(
-                                            props.item.tipo_descuento ==
-                                              "porcentaje"
-                                              ? "%"
-                                              : ""
-                                          ) +
-                                          "\n\t\t                        "
-                                      )
-                                    ]),
-                                    _vm._v(" "),
-                                    _c("td", [
-                                      _vm._v(
-                                        "\n\t\t                        \t" +
-                                          _vm._s(props.item.descripcion) +
-                                          "\n\t\t                        "
-                                      )
-                                    ]),
-                                    _vm._v(" "),
+                          _c(
+                            "v-card",
+                            { staticClass: "pa-0" },
+                            [
+                              _c("v-simple-table", [
+                                _c(
+                                  "tbody",
+                                  [
                                     _c(
-                                      "td",
-                                      { staticClass: "text-xs-right" },
+                                      "tr",
+                                      {
+                                        directives: [
+                                          {
+                                            name: "show",
+                                            rawName: "v-show",
+                                            value:
+                                              _vm.marcaDescuentoList.length ==
+                                              0,
+                                            expression:
+                                              "marcaDescuentoList.length == 0"
+                                          }
+                                        ]
+                                      },
                                       [
                                         _c(
-                                          "v-btn",
+                                          "td",
                                           {
-                                            staticClass: "mr-0 ml-0",
-                                            attrs: { icon: "" },
-                                            on: {
-                                              click: function($event) {
-                                                return _vm.deleteDescuento(
-                                                  props.item.id_marca_descuento
-                                                )
-                                              }
-                                            }
+                                            staticClass: "text-center",
+                                            attrs: { colspan: "3" }
                                           },
                                           [
+                                            _vm._v(
+                                              "No se encontraron registros"
+                                            )
+                                          ]
+                                        )
+                                      ]
+                                    ),
+                                    _vm._v(" "),
+                                    _vm._l(_vm.marcaDescuentoList, function(
+                                      item
+                                    ) {
+                                      return _c("tr", { key: item.name }, [
+                                        _c("td", [
+                                          _vm._v(
+                                            "\n\t\t\t\t                        \t-" +
+                                              _vm._s(item.descuento) +
+                                              _vm._s(
+                                                item.tipo_descuento ==
+                                                  "porcentaje"
+                                                  ? "%"
+                                                  : ""
+                                              ) +
+                                              "\n\t\t\t\t                        "
+                                          )
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("td", [
+                                          _vm._v(
+                                            "\n\t\t\t\t                        \t" +
+                                              _vm._s(item.descripcion) +
+                                              "\n\t\t\t\t                        "
+                                          )
+                                        ]),
+                                        _vm._v(" "),
+                                        _c(
+                                          "td",
+                                          { staticClass: "text-xs-right" },
+                                          [
                                             _c(
-                                              "v-icon",
-                                              { attrs: { small: "" } },
-                                              [_vm._v("delete")]
+                                              "v-btn",
+                                              {
+                                                staticClass: "mr-0 ml-0",
+                                                attrs: { icon: "" },
+                                                on: {
+                                                  click: function($event) {
+                                                    return _vm.deleteDescuento(
+                                                      item.id_marca_descuento
+                                                    )
+                                                  }
+                                                }
+                                              },
+                                              [
+                                                _c(
+                                                  "v-icon",
+                                                  { attrs: { small: "" } },
+                                                  [_vm._v("delete")]
+                                                )
+                                              ],
+                                              1
                                             )
                                           ],
                                           1
                                         )
-                                      ],
-                                      1
-                                    )
-                                  ]
-                                }
-                              }
-                            ])
-                          })
+                                      ])
+                                    })
+                                  ],
+                                  2
+                                )
+                              ])
+                            ],
+                            1
+                          )
                         ],
                         1
                       )
@@ -885,7 +911,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "", color: "primary" },
+                      attrs: { text: "", color: "primary" },
                       on: {
                         click: function($event) {
                           _vm.dialog = false
@@ -898,7 +924,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "" },
+                      attrs: { text: "" },
                       on: {
                         click: function($event) {
                           return _vm.saveMarcaDescuentoList()
@@ -927,10 +953,171 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/EditMarca.vue?vue&type=template&id=37478358&":
-/*!********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/EditMarca.vue?vue&type=template&id=37478358& ***!
-  \********************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Index.vue?vue&type=template&id=7bc3a8d8&":
+/*!****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/Index.vue?vue&type=template&id=7bc3a8d8& ***!
+  \****************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c("h1", [_vm._v("Marcas")]),
+      _vm._v(" "),
+      _c("br"),
+      _vm._v(" "),
+      _c(
+        "v-card",
+        [
+          _c(
+            "v-card-title",
+            { staticClass: "pa-0" },
+            [
+              _c("v-select", {
+                attrs: {
+                  filled: "",
+                  "hide-details": "",
+                  items: [
+                    { value: 1, text: "Activas" },
+                    { value: 0, text: "Inactivas" }
+                  ],
+                  "item-text": "text",
+                  "item-value": "value",
+                  label: "Estado"
+                },
+                on: {
+                  change: function($event) {
+                    return _vm.getMarcaList()
+                  }
+                },
+                model: {
+                  value: _vm.status,
+                  callback: function($$v) {
+                    _vm.status = $$v
+                  },
+                  expression: "status"
+                }
+              })
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c("v-data-table", {
+            attrs: {
+              headers: [
+                { text: "Código", value: "codigo" },
+                { text: "Marca", value: "marca" },
+                { text: "Nombre del Responsable", value: "nombre_responsable" },
+                { text: "Celular", value: "celular" },
+                { text: "Email", value: "email" },
+                {
+                  text: "Acciones",
+                  value: "acciones",
+                  align: "center",
+                  sortable: false
+                }
+              ],
+              items: _vm.marcaList,
+              "items-per-page": 100
+            },
+            scopedSlots: _vm._u([
+              {
+                key: "item.acciones",
+                fn: function(ref) {
+                  var item = ref.item
+                  return [
+                    _c(
+                      "v-btn",
+                      {
+                        staticClass: "mr-0 ml-0",
+                        attrs: { icon: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.editDescuento(item.id_marca)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { small: "" } }, [
+                          _vm._v("arrow_downward")
+                        ])
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-btn",
+                      {
+                        staticClass: "mr-0 ml-0",
+                        attrs: { icon: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.editMarca(item.id_marca)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { small: "" } }, [_vm._v("edit")])
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-btn",
+                      {
+                        staticClass: "mr-0 ml-0",
+                        attrs: { icon: "" },
+                        on: {
+                          click: function($event) {
+                            return _vm.deleteMarca(item.id_marca)
+                          }
+                        }
+                      },
+                      [
+                        _c("v-icon", { attrs: { small: "" } }, [
+                          _vm._v("delete")
+                        ])
+                      ],
+                      1
+                    )
+                  ]
+                }
+              }
+            ])
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("input", { ref: "jaja", attrs: { type: "text" } }),
+      _vm._v(" "),
+      _c("marca"),
+      _vm._v(" "),
+      _c("descuento")
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Marca.vue?vue&type=template&id=664f8d42&":
+/*!****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/Marca.vue?vue&type=template&id=664f8d42& ***!
+  \****************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -986,14 +1173,15 @@ var render = function() {
                 [
                   _c(
                     "v-container",
+                    { attrs: { "grid-list-xl": "" } },
                     [
                       _c(
-                        "v-layout",
-                        { attrs: { row: "", wrap: "" } },
+                        "v-row",
+                        { attrs: { dense: "" } },
                         [
                           _c(
-                            "v-flex",
-                            { attrs: { xs12: "", sm6: "" } },
+                            "v-col",
+                            { attrs: { cols: "12", sm: "12", md: "6" } },
                             [
                               _c("v-text-field", {
                                 ref: "marcaNombre",
@@ -1014,8 +1202,8 @@ var render = function() {
                           ),
                           _vm._v(" "),
                           _c(
-                            "v-flex",
-                            { attrs: { xs12: "", sm6: "" } },
+                            "v-col",
+                            { attrs: { cols: "12", sm: "12", md: "6" } },
                             [
                               _c("v-text-field", {
                                 attrs: {
@@ -1035,8 +1223,8 @@ var render = function() {
                           ),
                           _vm._v(" "),
                           _c(
-                            "v-flex",
-                            { attrs: { xs12: "", sm6: "" } },
+                            "v-col",
+                            { attrs: { cols: "12", sm: "12", md: "6" } },
                             [
                               _c("v-text-field", {
                                 attrs: {
@@ -1060,8 +1248,8 @@ var render = function() {
                           ),
                           _vm._v(" "),
                           _c(
-                            "v-flex",
-                            { attrs: { xs12: "", sm6: "" } },
+                            "v-col",
+                            { attrs: { cols: "12", sm: "12", md: "6" } },
                             [
                               _c("v-switch", {
                                 attrs: { label: "Estado" },
@@ -1078,8 +1266,8 @@ var render = function() {
                           ),
                           _vm._v(" "),
                           _c(
-                            "v-flex",
-                            { attrs: { xs12: "", sm6: "" } },
+                            "v-col",
+                            { attrs: { cols: "12", sm: "12", md: "6" } },
                             [
                               _c(
                                 "v-dialog",
@@ -1156,7 +1344,7 @@ var render = function() {
                                       _c(
                                         "v-btn",
                                         {
-                                          attrs: { flat: "", color: "primary" },
+                                          attrs: { text: "", color: "primary" },
                                           on: {
                                             click: function($event) {
                                               _vm.datepickerDialog = false
@@ -1169,7 +1357,7 @@ var render = function() {
                                       _c(
                                         "v-btn",
                                         {
-                                          attrs: { flat: "", color: "primary" },
+                                          attrs: { text: "", color: "primary" },
                                           on: {
                                             click: function($event) {
                                               _vm.datepickerDialog = false
@@ -1189,8 +1377,8 @@ var render = function() {
                           ),
                           _vm._v(" "),
                           _c(
-                            "v-flex",
-                            { attrs: { xs12: "", sm6: "" } },
+                            "v-col",
+                            { attrs: { cols: "12", sm: "12", md: "6" } },
                             [
                               _c("v-text-field", {
                                 attrs: {
@@ -1210,8 +1398,8 @@ var render = function() {
                           ),
                           _vm._v(" "),
                           _c(
-                            "v-flex",
-                            { attrs: { xs12: "", sm6: "" } },
+                            "v-col",
+                            { attrs: { cols: "12", sm: "12", md: "6" } },
                             [
                               _c("v-text-field", {
                                 attrs: {
@@ -1232,8 +1420,8 @@ var render = function() {
                           ),
                           _vm._v(" "),
                           _c(
-                            "v-flex",
-                            { attrs: { xs12: "", sm6: "" } },
+                            "v-col",
+                            { attrs: { cols: "12", sm: "12", md: "6" } },
                             [
                               _c("v-text-field", {
                                 attrs: {
@@ -1273,7 +1461,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "", color: "primary" },
+                      attrs: { text: "", color: "primary" },
                       on: {
                         click: function($event) {
                           _vm.dialog = false
@@ -1286,7 +1474,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "" },
+                      attrs: { text: "" },
                       on: {
                         click: function($event) {
                           return _vm.saveMarca()
@@ -1304,197 +1492,6 @@ var render = function() {
         ],
         1
       )
-    ],
-    1
-  )
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Index.vue?vue&type=template&id=7bc3a8d8&":
-/*!****************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/marcas/Index.vue?vue&type=template&id=7bc3a8d8& ***!
-  \****************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c(
-    "div",
-    [
-      _c("h1", [_vm._v("Marcas")]),
-      _vm._v(" "),
-      _c("br"),
-      _vm._v(" "),
-      _c(
-        "v-card",
-        [
-          _c(
-            "v-card-title",
-            { staticClass: "pa-0" },
-            [
-              _c(
-                "v-layout",
-                { attrs: { row: "", wrap: "" } },
-                [
-                  _c(
-                    "v-flex",
-                    { staticClass: "pa-2", attrs: { xs12: "", sm12: "" } },
-                    [
-                      _c("v-select", {
-                        attrs: {
-                          box: "",
-                          "hide-details": "",
-                          items: [
-                            { value: 1, text: "Activas" },
-                            { value: 0, text: "Inactivas" }
-                          ],
-                          "item-text": "text",
-                          "item-value": "value",
-                          label: "Estado"
-                        },
-                        on: {
-                          change: function($event) {
-                            return _vm.getMarcaList()
-                          }
-                        },
-                        model: {
-                          value: _vm.status,
-                          callback: function($$v) {
-                            _vm.status = $$v
-                          },
-                          expression: "status"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("v-data-table", {
-            attrs: {
-              headers: [
-                { text: "Código", value: "codigo" },
-                { text: "Marca", value: "marca" },
-                { text: "Nombre del Responsable", value: "nombre_responsable" },
-                { text: "Celular", value: "celular" },
-                { text: "Email", value: "email" },
-                {
-                  text: "Acciones",
-                  value: "acciones",
-                  align: "center",
-                  sortable: false
-                }
-              ],
-              items: _vm.marcaList,
-              "rows-per-page-items": [50, 80, 100]
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "items",
-                fn: function(props) {
-                  return [
-                    _c("td", [_vm._v(_vm._s(props.item.codigo))]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(props.item.marca))]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(props.item.nombre_responsable))]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(props.item.celular))]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(props.item.email))]),
-                    _vm._v(" "),
-                    _c(
-                      "td",
-                      { staticClass: "justify-center layout" },
-                      [
-                        _c(
-                          "v-btn",
-                          {
-                            staticClass: "mr-0 ml-0",
-                            attrs: { icon: "" },
-                            on: {
-                              click: function($event) {
-                                return _vm.editDescuento(props.item.id_marca)
-                              }
-                            }
-                          },
-                          [
-                            _c("v-icon", { attrs: { small: "" } }, [
-                              _vm._v("arrow_downward")
-                            ])
-                          ],
-                          1
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "v-btn",
-                          {
-                            staticClass: "mr-0 ml-0",
-                            attrs: { icon: "" },
-                            on: {
-                              click: function($event) {
-                                return _vm.editMarca(props.item.id_marca)
-                              }
-                            }
-                          },
-                          [
-                            _c("v-icon", { attrs: { small: "" } }, [
-                              _vm._v("edit")
-                            ])
-                          ],
-                          1
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "v-btn",
-                          {
-                            staticClass: "mr-0 ml-0",
-                            attrs: { icon: "" },
-                            on: {
-                              click: function($event) {
-                                return _vm.deleteMarca(props.item.id_marca)
-                              }
-                            }
-                          },
-                          [
-                            _c("v-icon", { attrs: { small: "" } }, [
-                              _vm._v("delete")
-                            ])
-                          ],
-                          1
-                        )
-                      ],
-                      1
-                    )
-                  ]
-                }
-              }
-            ])
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c("edit-marca"),
-      _vm._v(" "),
-      _c("edit-descuento")
     ],
     1
   )
@@ -1613,86 +1610,17 @@ function normalizeComponent (
 
 /***/ }),
 
-/***/ "./resources/js/marcas/EditDescuento.vue":
-/*!***********************************************!*\
-  !*** ./resources/js/marcas/EditDescuento.vue ***!
-  \***********************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _EditDescuento_vue_vue_type_template_id_062c6004___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EditDescuento.vue?vue&type=template&id=062c6004& */ "./resources/js/marcas/EditDescuento.vue?vue&type=template&id=062c6004&");
-/* harmony import */ var _EditDescuento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EditDescuento.vue?vue&type=script&lang=js& */ "./resources/js/marcas/EditDescuento.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _EditDescuento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _EditDescuento_vue_vue_type_template_id_062c6004___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _EditDescuento_vue_vue_type_template_id_062c6004___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "resources/js/marcas/EditDescuento.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./resources/js/marcas/EditDescuento.vue?vue&type=script&lang=js&":
-/*!************************************************************************!*\
-  !*** ./resources/js/marcas/EditDescuento.vue?vue&type=script&lang=js& ***!
-  \************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EditDescuento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./EditDescuento.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/EditDescuento.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EditDescuento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/marcas/EditDescuento.vue?vue&type=template&id=062c6004&":
-/*!******************************************************************************!*\
-  !*** ./resources/js/marcas/EditDescuento.vue?vue&type=template&id=062c6004& ***!
-  \******************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EditDescuento_vue_vue_type_template_id_062c6004___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./EditDescuento.vue?vue&type=template&id=062c6004& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/EditDescuento.vue?vue&type=template&id=062c6004&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EditDescuento_vue_vue_type_template_id_062c6004___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EditDescuento_vue_vue_type_template_id_062c6004___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./resources/js/marcas/EditMarca.vue":
+/***/ "./resources/js/marcas/Descuento.vue":
 /*!*******************************************!*\
-  !*** ./resources/js/marcas/EditMarca.vue ***!
+  !*** ./resources/js/marcas/Descuento.vue ***!
   \*******************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _EditMarca_vue_vue_type_template_id_37478358___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EditMarca.vue?vue&type=template&id=37478358& */ "./resources/js/marcas/EditMarca.vue?vue&type=template&id=37478358&");
-/* harmony import */ var _EditMarca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EditMarca.vue?vue&type=script&lang=js& */ "./resources/js/marcas/EditMarca.vue?vue&type=script&lang=js&");
+/* harmony import */ var _Descuento_vue_vue_type_template_id_062d3624___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Descuento.vue?vue&type=template&id=062d3624& */ "./resources/js/marcas/Descuento.vue?vue&type=template&id=062d3624&");
+/* harmony import */ var _Descuento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Descuento.vue?vue&type=script&lang=js& */ "./resources/js/marcas/Descuento.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -1702,9 +1630,9 @@ __webpack_require__.r(__webpack_exports__);
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _EditMarca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _EditMarca_vue_vue_type_template_id_37478358___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _EditMarca_vue_vue_type_template_id_37478358___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _Descuento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Descuento_vue_vue_type_template_id_062d3624___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Descuento_vue_vue_type_template_id_062d3624___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
   null,
@@ -1714,38 +1642,38 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "resources/js/marcas/EditMarca.vue"
+component.options.__file = "resources/js/marcas/Descuento.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./resources/js/marcas/EditMarca.vue?vue&type=script&lang=js&":
+/***/ "./resources/js/marcas/Descuento.vue?vue&type=script&lang=js&":
 /*!********************************************************************!*\
-  !*** ./resources/js/marcas/EditMarca.vue?vue&type=script&lang=js& ***!
+  !*** ./resources/js/marcas/Descuento.vue?vue&type=script&lang=js& ***!
   \********************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EditMarca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./EditMarca.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/EditMarca.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EditMarca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Descuento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Descuento.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Descuento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Descuento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./resources/js/marcas/EditMarca.vue?vue&type=template&id=37478358&":
+/***/ "./resources/js/marcas/Descuento.vue?vue&type=template&id=062d3624&":
 /*!**************************************************************************!*\
-  !*** ./resources/js/marcas/EditMarca.vue?vue&type=template&id=37478358& ***!
+  !*** ./resources/js/marcas/Descuento.vue?vue&type=template&id=062d3624& ***!
   \**************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EditMarca_vue_vue_type_template_id_37478358___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./EditMarca.vue?vue&type=template&id=37478358& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/EditMarca.vue?vue&type=template&id=37478358&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EditMarca_vue_vue_type_template_id_37478358___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Descuento_vue_vue_type_template_id_062d3624___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Descuento.vue?vue&type=template&id=062d3624& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Descuento.vue?vue&type=template&id=062d3624&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Descuento_vue_vue_type_template_id_062d3624___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EditMarca_vue_vue_type_template_id_37478358___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Descuento_vue_vue_type_template_id_062d3624___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -1820,6 +1748,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/marcas/Marca.vue":
+/*!***************************************!*\
+  !*** ./resources/js/marcas/Marca.vue ***!
+  \***************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Marca_vue_vue_type_template_id_664f8d42___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Marca.vue?vue&type=template&id=664f8d42& */ "./resources/js/marcas/Marca.vue?vue&type=template&id=664f8d42&");
+/* harmony import */ var _Marca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Marca.vue?vue&type=script&lang=js& */ "./resources/js/marcas/Marca.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Marca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Marca_vue_vue_type_template_id_664f8d42___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Marca_vue_vue_type_template_id_664f8d42___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/marcas/Marca.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/marcas/Marca.vue?vue&type=script&lang=js&":
+/*!****************************************************************!*\
+  !*** ./resources/js/marcas/Marca.vue?vue&type=script&lang=js& ***!
+  \****************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Marca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Marca.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Marca.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Marca_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/marcas/Marca.vue?vue&type=template&id=664f8d42&":
+/*!**********************************************************************!*\
+  !*** ./resources/js/marcas/Marca.vue?vue&type=template&id=664f8d42& ***!
+  \**********************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Marca_vue_vue_type_template_id_664f8d42___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Marca.vue?vue&type=template&id=664f8d42& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/marcas/Marca.vue?vue&type=template&id=664f8d42&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Marca_vue_vue_type_template_id_664f8d42___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Marca_vue_vue_type_template_id_664f8d42___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/marcas/marcas.js":
 /*!***************************************!*\
   !*** ./resources/js/marcas/marcas.js ***!
@@ -1828,10 +1825,15 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 Vue.component('index', __webpack_require__(/*! ./Index.vue */ "./resources/js/marcas/Index.vue")["default"]);
-Vue.component('edit-marca', __webpack_require__(/*! ./EditMarca.vue */ "./resources/js/marcas/EditMarca.vue")["default"]);
-Vue.component('edit-descuento', __webpack_require__(/*! ./EditDescuento.vue */ "./resources/js/marcas/EditDescuento.vue")["default"]);
+Vue.component('marca', __webpack_require__(/*! ./Marca.vue */ "./resources/js/marcas/Marca.vue")["default"]);
+Vue.component('descuento', __webpack_require__(/*! ./Descuento.vue */ "./resources/js/marcas/Descuento.vue")["default"]);
 new Vue({
   el: '#app',
+  vuetify: new Vuetify({
+    icons: {
+      iconfont: 'mdiSvg'
+    }
+  }),
   mounted: function mounted() {
     Global.$emit('getMarcaList');
   }

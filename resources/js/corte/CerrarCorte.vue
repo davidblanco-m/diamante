@@ -15,8 +15,8 @@
 
 	        <v-card-actions>
 	            <v-spacer></v-spacer>
-	            <v-btn flat color="primary" @click="dialog = false;">Cancelar</v-btn>
-	            <v-btn flat @click="cerrarCorte()">Guardar</v-btn>
+	            <v-btn text color="primary" @click="dialog = false;">Cancelar</v-btn>
+	            <v-btn text @click="cerrarCorte()">Guardar</v-btn>
 	        </v-card-actions>
 	  	</v-card>
 	</v-dialog>

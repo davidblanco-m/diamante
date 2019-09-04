@@ -81,7 +81,7 @@
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 5);
+/******/ 	return __webpack_require__(__webpack_require__.s = 6);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -95,10 +95,6 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-//
-//
-//
-//
 //
 //
 //
@@ -404,6 +400,16 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -477,6 +483,7 @@ __webpack_require__.r(__webpack_exports__);
 
         _this3.total_venta += importe - descuento;
       });
+      console.log(this.venta);
     },
     generateDinero: function generateDinero() {
       var _this4 = this;
@@ -591,30 +598,16 @@ var render = function() {
               _c(
                 "v-container",
                 [
-                  _c(
-                    "v-layout",
-                    { attrs: { row: "", wrap: "" } },
-                    [
-                      _c(
-                        "v-flex",
-                        { attrs: { xs12: "", sm12: "" } },
-                        [
-                          _c("v-text-field", {
-                            attrs: { label: "Cantidad Inicial" },
-                            model: {
-                              value: _vm.corte.cantidad_inicial,
-                              callback: function($$v) {
-                                _vm.$set(_vm.corte, "cantidad_inicial", $$v)
-                              },
-                              expression: "corte.cantidad_inicial"
-                            }
-                          })
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
+                  _c("v-text-field", {
+                    attrs: { label: "Cantidad Inicial" },
+                    model: {
+                      value: _vm.corte.cantidad_inicial,
+                      callback: function($$v) {
+                        _vm.$set(_vm.corte, "cantidad_inicial", $$v)
+                      },
+                      expression: "corte.cantidad_inicial"
+                    }
+                  })
                 ],
                 1
               ),
@@ -627,7 +620,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "", color: "primary" },
+                      attrs: { text: "", color: "primary" },
                       on: {
                         click: function($event) {
                           _vm.dialog = false
@@ -640,7 +633,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "" },
+                      attrs: { text: "" },
                       on: {
                         click: function($event) {
                           return _vm.insertCorte()
@@ -734,7 +727,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "", color: "primary" },
+                      attrs: { text: "", color: "primary" },
                       on: {
                         click: function($event) {
                           _vm.dialog = false
@@ -747,7 +740,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "" },
+                      attrs: { text: "" },
                       on: {
                         click: function($event) {
                           return _vm.cerrarCorte()
@@ -809,7 +802,7 @@ var render = function() {
               expression: "currentCorte=='' || currentCorte==null"
             }
           ],
-          attrs: { value: true, color: "info", icon: "info", outline: "" }
+          attrs: { value: true, color: "info", icon: "info", outlined: "" }
         },
         [_vm._v("\n        No tienes un corte abierto\n    ")]
       ),
@@ -844,15 +837,15 @@ var render = function() {
                 value: true,
                 color: "success",
                 icon: "check_circle",
-                outline: ""
+                outlined: ""
               }
             },
             [
               _c(
-                "v-layout",
-                { attrs: { row: "", wrap: "" } },
+                "v-row",
+                { attrs: { "no-gutters": "" } },
                 [
-                  _c("v-flex", { attrs: { xs12: "", sm6: "" } }, [
+                  _c("v-col", { staticClass: "grow" }, [
                     _vm._v(
                       "\n                Corte " +
                         _vm._s(_vm.currentCorte.id_corte) +
@@ -860,20 +853,13 @@ var render = function() {
                     )
                   ]),
                   _vm._v(" "),
-                  _c(
-                    "v-flex",
-                    {
-                      staticClass: "text-xs-right",
-                      attrs: { xs12: "", sm6: "" }
-                    },
-                    [
-                      _vm._v(
-                        "\n                Fecha Apertura: " +
-                          _vm._s(_vm.currentCorte.fecha_abrir) +
-                          "\n            "
-                      )
-                    ]
-                  )
+                  _c("v-col", { staticClass: "shrink text-no-wrap" }, [
+                    _vm._v(
+                      "\n                Fecha Apertura: " +
+                        _vm._s(_vm.currentCorte.fecha_abrir) +
+                        "\n            "
+                    )
+                  ])
                 ],
                 1
               )
@@ -881,8 +867,6 @@ var render = function() {
             1
           )
         : _vm._e(),
-      _vm._v(" "),
-      _c("br"),
       _vm._v(" "),
       _c(
         "v-container",
@@ -895,16 +879,15 @@ var render = function() {
               expression: "currentCorte!='' && currentCorte!=null"
             }
           ],
-          attrs: { fluid: "", "grid-list-xl": "", "pa-0": "" }
+          attrs: { "grid-list-xl": "", "pa-0": "" }
         },
         [
           _c(
-            "v-layout",
-            { attrs: { row: "", wrap: "" } },
+            "v-row",
             [
               _c(
-                "v-flex",
-                { attrs: { xs12: "", sm6: "" } },
+                "v-col",
+                { attrs: { cols: "12", sm: "12", md: "6" } },
                 [
                   _c(
                     "v-toolbar",
@@ -913,21 +896,48 @@ var render = function() {
                     1
                   ),
                   _vm._v(" "),
-                  _c("v-data-table", {
-                    staticClass: "elevation-1",
-                    attrs: {
-                      headers: [
-                        { text: "Marca", value: "marca" },
-                        { text: "Importe", value: "importe", align: "right" }
-                      ],
-                      items: _vm.venta,
-                      "hide-actions": ""
-                    },
-                    scopedSlots: _vm._u([
-                      {
-                        key: "items",
-                        fn: function(props) {
-                          return [
+                  _c("v-simple-table", { staticClass: "elevation-1" }, [
+                    _c("thead", [
+                      _c("tr", [
+                        _c(
+                          "th",
+                          {
+                            staticClass: "text-left",
+                            staticStyle: { width: "100%" }
+                          },
+                          [_vm._v("Marca")]
+                        ),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-left" }, [
+                          _vm._v("Importe")
+                        ])
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "tbody",
+                      [
+                        _c("tr", [
+                          _c(
+                            "td",
+                            {
+                              directives: [
+                                {
+                                  name: "show",
+                                  rawName: "v-show",
+                                  value: _vm.venta.length == 0,
+                                  expression: "venta.length == 0"
+                                }
+                              ],
+                              staticClass: "text-center",
+                              attrs: { colspan: "2" }
+                            },
+                            [_vm._v("No se encontraron registros")]
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _vm._l(_vm.venta, function(item) {
+                          return _c("tr", { key: item.marca }, [
                             _c("td", [
                               _c(
                                 "a",
@@ -935,48 +945,41 @@ var render = function() {
                                   on: {
                                     click: function($event) {
                                       return _vm.generateVentaDetalle(
-                                        props.item.id_marca
+                                        item.id_marca
                                       )
                                     }
                                   }
                                 },
-                                [_vm._v(_vm._s(props.item.marca))]
+                                [_vm._v(_vm._s(item.marca))]
                               )
                             ]),
                             _vm._v(" "),
                             _c("td", { staticClass: "text-xs-right" }, [
                               _vm._v(
-                                "$" +
-                                  _vm._s(
-                                    props.item.importe - props.item.descuento
-                                  )
+                                "$" + _vm._s(item.importe - item.descuento)
                               )
                             ])
-                          ]
-                        }
-                      },
-                      {
-                        key: "footer",
-                        fn: function() {
-                          return [
-                            _c("td", [_c("strong", [_vm._v("TOTAL")])]),
-                            _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("$" + _vm._s(_vm.total_venta))
-                            ])
-                          ]
-                        },
-                        proxy: true
-                      }
-                    ])
-                  })
+                          ])
+                        }),
+                        _vm._v(" "),
+                        _c("tr", [
+                          _c("td", [_c("strong", [_vm._v("TOTAL")])]),
+                          _vm._v(" "),
+                          _c("td", { staticClass: "text-xs-right" }, [
+                            _vm._v("$" + _vm._s(_vm.total_venta))
+                          ])
+                        ])
+                      ],
+                      2
+                    )
+                  ])
                 ],
                 1
               ),
               _vm._v(" "),
               _c(
-                "v-flex",
-                { attrs: { xs12: "", sm6: "" } },
+                "v-col",
+                { attrs: { cols: "12", sm: "12", md: "6" } },
                 [
                   _c(
                     "v-toolbar",
@@ -985,44 +988,67 @@ var render = function() {
                     1
                   ),
                   _vm._v(" "),
-                  _c("v-data-table", {
-                    staticClass: "elevation-1",
-                    attrs: {
-                      headers: [
-                        { text: "Tipo", value: "marca" },
-                        { text: "Importe", value: "importe", align: "right" }
+                  _c("v-simple-table", { staticClass: "elevation-1" }, [
+                    _c("thead", [
+                      _c("tr", [
+                        _c(
+                          "th",
+                          {
+                            staticClass: "text-left",
+                            staticStyle: { width: "100%" }
+                          },
+                          [_vm._v("Tipo")]
+                        ),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-left" }, [
+                          _vm._v("Importe")
+                        ])
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "tbody",
+                      [
+                        _c("tr", [
+                          _c(
+                            "td",
+                            {
+                              directives: [
+                                {
+                                  name: "show",
+                                  rawName: "v-show",
+                                  value: _vm.dinero.length == 0,
+                                  expression: "dinero.length == 0"
+                                }
+                              ],
+                              staticClass: "text-center",
+                              attrs: { colspan: "2" }
+                            },
+                            [_vm._v("No se encontraron registros")]
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _vm._l(_vm.dinero, function(item) {
+                          return _c("tr", { key: item.marca }, [
+                            _c("td", [_vm._v(_vm._s(item.tipo))]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-xs-right" }, [
+                              _vm._v("$" + _vm._s(item.importe))
+                            ])
+                          ])
+                        }),
+                        _vm._v(" "),
+                        _c("tr", [
+                          _c("td", [_c("strong", [_vm._v("TOTAL")])]),
+                          _vm._v(" "),
+                          _c("td", { staticClass: "text-xs-right" }, [
+                            _vm._v("$" + _vm._s(_vm.total_dinero))
+                          ])
+                        ])
                       ],
-                      items: _vm.dinero,
-                      "hide-actions": ""
-                    },
-                    scopedSlots: _vm._u([
-                      {
-                        key: "items",
-                        fn: function(props) {
-                          return [
-                            _c("td", [_vm._v(_vm._s(props.item.tipo))]),
-                            _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("$" + _vm._s(props.item.importe))
-                            ])
-                          ]
-                        }
-                      },
-                      {
-                        key: "footer",
-                        fn: function() {
-                          return [
-                            _c("td", [_c("strong", [_vm._v("TOTAL")])]),
-                            _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("$" + _vm._s(_vm.total_dinero))
-                            ])
-                          ]
-                        },
-                        proxy: true
-                      }
-                    ])
-                  })
+                      2
+                    )
+                  ])
                 ],
                 1
               )
@@ -1056,82 +1082,105 @@ var render = function() {
               _c(
                 "v-container",
                 [
-                  _c("v-data-table", {
-                    attrs: {
-                      headers: [
-                        { text: "Producto", value: "producto" },
-                        { text: "Código de Barras", value: "cbarra" },
-                        { text: "Fecha", value: "fecha" },
-                        { text: "Importe", value: "importe", align: "right" },
-                        {
-                          text: "Descuento",
-                          value: "descuento",
-                          align: "right"
-                        },
-                        { text: "Total", value: "total", align: "right" }
-                      ],
-                      items: _vm.venta_detalle,
-                      "hide-actions": "",
-                      flat: ""
-                    },
-                    scopedSlots: _vm._u([
-                      {
-                        key: "items",
-                        fn: function(props) {
-                          return [
+                  _c("v-simple-table", [
+                    _c("thead", [
+                      _c("tr", [
+                        _c("th", { staticClass: "text-left" }, [
+                          _vm._v("Producto")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-left" }, [
+                          _vm._v("Código de Barras")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-left" }, [
+                          _vm._v("Fecha")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-right" }, [
+                          _vm._v("Importe")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-right" }, [
+                          _vm._v("Descuento")
+                        ]),
+                        _vm._v(" "),
+                        _c("th", { staticClass: "text-right" }, [
+                          _vm._v("Total")
+                        ])
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "tbody",
+                      [
+                        _c("tr", [
+                          _c(
+                            "td",
+                            {
+                              directives: [
+                                {
+                                  name: "show",
+                                  rawName: "v-show",
+                                  value: _vm.venta_detalle.length == 0,
+                                  expression: "venta_detalle.length == 0"
+                                }
+                              ],
+                              staticClass: "text-center",
+                              attrs: { colspan: "2" }
+                            },
+                            [_vm._v("No se encontraron registros")]
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _vm._l(_vm.venta_detalle, function(item) {
+                          return _c("tr", { key: item.marca }, [
                             _c("td", [
                               _vm._v(
-                                "\n                            " +
-                                  _vm._s(props.item.producto.nombre) +
-                                  "\n                            "
+                                "\n                                " +
+                                  _vm._s(item.producto.nombre) +
+                                  "\n                                "
                               ),
                               _c("br"),
                               _vm._v(" "),
                               _c("small", [
-                                _vm._v(_vm._s(props.item.producto.descripcion))
+                                _vm._v(_vm._s(item.producto.descripcion))
                               ])
                             ]),
                             _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(props.item.cbarra))]),
+                            _c("td", [_vm._v(_vm._s(item.cbarra))]),
                             _vm._v(" "),
-                            _c("td", [_vm._v(_vm._s(props.item.fecha))]),
+                            _c("td", [_vm._v(_vm._s(item.fecha))]),
                             _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("$" + _vm._s(props.item.importe))
+                            _c("td", { staticClass: "text-right" }, [
+                              _vm._v("$" + _vm._s(item.importe))
                             ]),
                             _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("-$" + _vm._s(props.item.descuento))
+                            _c("td", { staticClass: "text-right" }, [
+                              _vm._v("-$" + _vm._s(item.descuento))
                             ]),
                             _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
+                            _c("td", { staticClass: "text-right" }, [
                               _vm._v(
-                                "$" +
-                                  _vm._s(
-                                    props.item.importe - props.item.descuento
-                                  )
+                                "$" + _vm._s(item.importe - item.descuento)
                               )
                             ])
-                          ]
-                        }
-                      },
-                      {
-                        key: "footer",
-                        fn: function() {
-                          return [
-                            _c("td", { attrs: { colspan: "5" } }, [
-                              _c("strong", [_vm._v("TOTAL")])
-                            ]),
-                            _vm._v(" "),
-                            _c("td", { staticClass: "text-xs-right" }, [
-                              _vm._v("$" + _vm._s(_vm.total_venta_detalle))
-                            ])
-                          ]
-                        },
-                        proxy: true
-                      }
-                    ])
-                  })
+                          ])
+                        }),
+                        _vm._v(" "),
+                        _c("tr", [
+                          _c("td", { attrs: { colspan: "5" } }, [
+                            _c("strong", [_vm._v("TOTAL")])
+                          ]),
+                          _vm._v(" "),
+                          _c("td", { staticClass: "text-right" }, [
+                            _vm._v("$" + _vm._s(_vm.total_venta_detalle))
+                          ])
+                        ])
+                      ],
+                      2
+                    )
+                  ])
                 ],
                 1
               ),
@@ -1144,7 +1193,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "", color: "primary" },
+                      attrs: { text: "", color: "primary" },
                       on: {
                         click: function($event) {
                           _vm.dialog = false
@@ -1157,7 +1206,7 @@ var render = function() {
                   _c(
                     "v-btn",
                     {
-                      attrs: { flat: "" },
+                      attrs: { text: "" },
                       on: {
                         click: function($event) {
                           return _vm.insertCorte()
@@ -1511,12 +1560,17 @@ Vue.component('abrir-corte', __webpack_require__(/*! ./AbrirCorte.vue */ "./reso
 Vue.component('cerrar-corte', __webpack_require__(/*! ./CerrarCorte.vue */ "./resources/js/corte/CerrarCorte.vue")["default"]);
 Vue.component('index', __webpack_require__(/*! ./Index.vue */ "./resources/js/corte/Index.vue")["default"]);
 new Vue({
-  el: '#app'
+  el: '#app',
+  vuetify: new Vuetify({
+    icons: {
+      iconfont: 'mdiSvg'
+    }
+  })
 });
 
 /***/ }),
 
-/***/ 5:
+/***/ 6:
 /*!*******************************************!*\
   !*** multi ./resources/js/corte/corte.js ***!
   \*******************************************/

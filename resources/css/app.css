@@ -5,21 +5,21 @@
 /* LOGIN BG */
 
 .body_login [data-app="true"]{
-	background: url('../img/login_bg.jpg') !important;
-	background-size: cover !important;
+    background: url('../img/login_bg.jpg') !important;
+    background-size: cover !important;
 }
 
 .body_login .v-card__text{
     padding: 90px 50px 50px 50px !important;
 }
 
- .body_login .v-card__text .v-btn--absolute{
+.body_login .v-card__text .v-btn--absolute{
     left: 50%;
-    top: -45px;
+    top: -45px !important;
     margin-left: -45px;
     height: 90px;
     width: 90px;
- }
+}
 
 .body_login .v-card__text h2{
     text-align: center;

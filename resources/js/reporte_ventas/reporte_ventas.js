@@ -5,5 +5,11 @@ Vue.component('venta-marca-detalle', require('./VentaMarcaDetalle.vue').default)
 
 new Vue({
     el: '#app',
+
+    vuetify: new Vuetify({
+  		icons: {
+    		iconfont: 'mdiSvg',
+  		},
+	}),
 });
 
