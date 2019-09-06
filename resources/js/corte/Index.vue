@@ -138,11 +138,11 @@
                         <tr>
                             <td colspan="2" v-show="venta_detalle.length == 0" class="text-center">No se encontraron registros</td>
                         </tr>
-                        <tr v-for="item in venta_detalle" :key="item.marca">
+                        <tr v-for="item in venta_detalle" :key="item.marca" v-bind:class="[item.naturaleza=='A' ? 'red--text' : '']">
                             <td>
-                                {{ item.producto.nombre }}
+                                {{ item.nombre }}
                                 <br>
-                                <small>{{ item.producto.descripcion }}</small>
+                                <small>{{ item.descripcion }}</small>
                             </td>
                             <td>{{ item.cbarra }}</td>
                             <td>{{ item.fecha }}</td>
@@ -279,6 +279,9 @@
                         var descuento   = row.naturaleza == 'A' ? parseFloat(row.descuento*-1) : parseFloat(row.descuento);
 
                         this.venta_detalle.push({
+                            nombre      : row.nombre,
+                            descripcion : row.descripcion,
+                            naturaleza  : row.naturaleza,
                             producto    : row.producto,
                             cbarra      : row.cbarra,
                             importe     : importe,
