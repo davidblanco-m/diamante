@@ -138,6 +138,8 @@
 									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(50);">50</v-btn>
 									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(100);">100</v-btn>
 									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(200);">200</v-btn>
+									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(300);">300</v-btn>
+									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(400);">400</v-btn>
 									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(500);">500</v-btn>
 						        </div>
 							</v-col>

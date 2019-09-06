@@ -31,7 +31,7 @@
     
     <v-container grid-list-xl pa-0 v-show="currentCorte!='' && currentCorte!=null">
         <v-row>
-            <v-col cols="12" sm="12" md="6">
+            <v-col cols="12" sm="12" md="6" class="ventas_por_marca">
 
             <!--
             /* ====================================================================== *
@@ -58,13 +58,13 @@
                             <td>
                                 <a @click="generateVentaDetalle(item.id_marca)">{{ item.marca }}</a>
                             </td>
-                            <td class="text-xs-right">${{ item.importe - item.descuento }}</td>
+                            <td class="text-right">${{ item.importe - item.descuento }}</td>
                         </tr>
                         <tr>
                             <td>
                                 <strong>TOTAL</strong>
                             </td>
-                            <td class="text-xs-right">${{total_venta}}</td>
+                            <td class="text-right">${{total_venta}}</td>
                         </tr>
                     </tbody>
                 </v-simple-table>
@@ -96,13 +96,13 @@
                         </tr>
                         <tr v-for="item in dinero" :key="item.marca">
                             <td>{{ item.tipo }}</td>
-                            <td class="text-xs-right">${{ item.importe }}</td>
+                            <td class="text-right">${{ item.importe }}</td>
                         </tr>
                         <tr>
                             <td>
                                 <strong>TOTAL</strong>
                             </td>
-                            <td class="text-xs-right">${{total_dinero}}</td>
+                            <td class="text-right">${{total_dinero}}</td>
                         </tr>
                     </tbody>
                 </v-simple-table>
@@ -241,8 +241,6 @@
 
                     this.total_venta += (importe-descuento);
                 });
-
-                console.log(this.venta);
             },
 
             generateDinero : function(){

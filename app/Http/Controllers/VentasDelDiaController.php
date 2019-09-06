@@ -4,13 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use App\Venta;
+use App\ProductoStock;
+use App\LogStock;
+use App\Corte;
 use DB;
+use Auth;
 
 class VentasDelDiaController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin');
+        $this->middleware('role:admin,cajero');
     }
 
     public function ventas_del_dia(){
@@ -24,16 +29,20 @@ class VentasDelDiaController extends Controller{
         $output = DB::select("
             select 
                 vc.id_venta_cargo,
+                vc.cbarra,
                 p.id_producto,
                 p.nombre,
-                (vc.importe-vc.descuento) as importe,
+                if(vc.naturaleza='C', 1, -1) * (vc.importe-vc.descuento) as importe,
                 (select marca from marca where id_marca=p.id_marca) as marca,
 
-                va.importe as abono_importe,
+                if(va.naturaleza='A', 1, -1) * (va.importe) as abono_importe,
                 va.tipo as abono_tipo,
+                va.descripcion as abono_descripcion,
 
                 v.fecha as venta_fecha,
-                v.id_venta
+                v.id_venta,
+                v.devuelta,
+                v.id_venta_devuelta
             from 
                 venta_cargo vc
                 left join producto p        on p.id_producto = vc.id_producto
@@ -45,6 +54,102 @@ class VentasDelDiaController extends Controller{
         ", [$from_date, $till_date]);
 
         return $output;
+    }
+
+    public function devolver(){
+        try{
+            DB::beginTransaction();
+
+            /* GET VENTA */
+
+            $venta              = Venta::find(request('id_venta'));
+            $venta->devuelta    = true;
+            $venta->save();
+
+            /* GET CORTE */
+
+            $corte              = Corte::whereNull('fecha_cerrar')->first();
+
+            /* NEW CARGOS */
+
+            $new_cargos = [];
+            foreach ($venta->venta_cargo_list->toArray() as $row) {
+                $row['naturaleza']  = 'A';
+                $new_cargos[]       = $row; 
+            }
+
+            /* NEW ABONOS */
+
+            $new_abonos = [];
+            foreach ($venta->venta_abono_list->toArray() as $row) {
+                $row['naturaleza']  = 'C';
+                //$row['tipo']        = 'efectivo'; // se debe regresar de la misma manera en la que se cobró
+                $row['descripcion'] = request('motivo');
+                $new_abonos[]       = $row; 
+            }
+
+            $output = $new_abonos;
+
+            /* NEW VENTA */
+
+            $new_venta          = Venta::create([
+                                    'id_user'           => Auth::id(),
+                                    'id_corte'          => $corte->id_corte,
+                                    'fecha'             => Carbon::now(),
+                                    'id_venta_devuelta' => $venta->id_venta
+                                ]);
+
+            $new_venta->venta_cargo_list()->createMany($new_cargos);
+            $new_venta->venta_abono_list()->createMany($new_abonos);
+
+            /* REGRESAR EXISTENCIA */
+
+            $msg = '';
+            foreach ($venta->venta_cargo_list->toArray() as $row) {
+                
+                // check if cbarra already exists in another product
+
+                $test       = ProductoStock::where('id_producto', '!=', $row['id_producto'])->where('cbarra', $row['cbarra'])->first();
+                if($test){
+                    $msg    = "No se puede regresar  porque el codigo de barra ".$row['cbarra']." ya lo tiene otro producto diferente";
+                    break;
+                }
+
+                // save producto stock
+
+                ProductoStock::create([
+                    'id_producto_stock'     => null,
+                    'id_producto'           => $row['id_producto'],
+                    'cbarra'                => $row['cbarra'],
+                ]);
+
+                // save log
+
+                $this->log($row['id_producto'], 'Alta', 'Regresar Existencia Por Devolución', $row['cbarra']);
+            }
+
+            /* COMMIT OR ROLLBACK */
+
+            if($msg != ''){
+                DB::rollback();
+                return $msg;
+            }
+
+            DB::commit();
+        }catch(\Exception $e){       
+            DB::rollback();
+            abort(500, $e->getMessage());
+        }
+    }
+
+    private function log($id_producto, $transaccion, $descripcion, $cbarras){
+        LogStock::create([
+            'id_producto'       => $id_producto,
+            'id_user'           => Auth::id(),
+            'transaccion'       => $transaccion,
+            'descripcion'       => $descripcion,
+            'cbarra'            => $cbarras
+        ]);
     }
 
 }

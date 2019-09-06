@@ -43,7 +43,7 @@
             </v-list-item>
         @endif
 
-        @if (Auth::user()->role == 'admin')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
             <v-list-item onclick="window.location.href = 'corte';" @click="">
                 <v-list-item-action><v-icon>attach_money</v-icon></v-list-item-action>
                 <v-list-item-content>
@@ -61,7 +61,7 @@
             </v-list-item>
         @endif
 
-        @if (Auth::user()->role == 'admin')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
             <v-list-item onclick="window.location.href = 'ventas_del_dia';" @click="">
                 <v-list-item-action><v-icon>today</v-icon></v-list-item-action>
                 <v-list-item-content>

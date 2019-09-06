@@ -20,7 +20,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="item in venta" :key="item.id_venta">
+                        <tr v-for="item in venta" :key="item.id_venta" v-bind:class="[item.naturaleza=='A' ? 'red--text' : '']">
                             <td>
                                 {{ item.nombre }}
                                 <br>
@@ -107,6 +107,9 @@
                         var tarjeta     = row.tarjeta ? parseFloat(row.importe-row.descuento) : 0;
                         var efectivo    = !row.tarjeta ? parseFloat(row.importe-row.descuento) : 0;
 
+                        tarjeta         = row.naturaleza == 'A' ? tarjeta*-1 : tarjeta;
+                        efectivo        = row.naturaleza == 'A' ? efectivo*-1 : efectivo;
+
                         var new_obj = {
                             'id_producto'       : row.id_producto,
                             'nombre'            : row.nombre,
@@ -115,6 +118,7 @@
                             'cbarra'            : row.cbarra,
                             'precio'            : row.importe,
                             'descuento'         : row.descuento,
+                            'naturaleza'        : row.naturaleza,
                             'tarjeta'           : tarjeta,
                             'tarjeta95'         : tarjeta * 0.95,
                             'efectivo'          : efectivo,

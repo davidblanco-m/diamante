@@ -181,11 +181,13 @@
                         var tarjeta     = row.tarjeta ? parseFloat(row.importe) : 0;
                         var efectivo    = !row.tarjeta ? parseFloat(row.importe) : 0;
 
+                        var cantidad    = parseFloat(row.cantidad);
+
                         if(found == undefined){
                             var new_obj = {
                                 'id_marca'          : row.id_marca,
                                 'marca'             : row.marca,
-                                'cantidad'          : row.cantidad,
+                                'cantidad'          : cantidad,
                                 'tarjeta'           : tarjeta,
                                 'tarjeta95'         : tarjeta * 0.95,
                                 'efectivo'          : efectivo,
@@ -194,7 +196,7 @@
 
                             this.venta.push(new_obj);
                         }else{
-                            found.cantidad          += row.cantidad;
+                            found.cantidad          += cantidad;
                             found.tarjeta           += tarjeta;
                             found.tarjeta95         += tarjeta * 0.95;
                             found.efectivo          += efectivo;

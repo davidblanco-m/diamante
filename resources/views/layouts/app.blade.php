@@ -20,9 +20,11 @@
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"> 
     
     @auth
-        @if (Auth::user()->role != 'admin')
+        @if (Auth::user()->role == 'cajero')
             <style scoped>
-                .marca_producto{
+                .marca_producto,
+                .ventas_por_marca,
+                .boton_devolver{
                     display: none !important;
                 }
             </style>

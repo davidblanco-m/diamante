@@ -44,33 +44,75 @@
 	<v-simple-table>
         <thead>
             <tr>
+                <th class="text-left">ID</th>
                 <th class="text-left">Fecha</th>
                 <th class="text-left">Tipo</th>
-                <th class="text-left">Productos</th>
                 <th class="text-right">Importe</th>
-
+                <th class="text-left">Productos</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
-            <tr v-for="item in venta" :key="item.id_venta">
-                <td>{{ item.venta_fecha }}</td>
-                <td>{{ item.abono_tipo }}</td>
+            <tr v-for="item in venta" :key="item.id_venta" v-bind:class="[item.id_venta_devuelta>0 ? 'red--text' : '']">
                 <td>
-                    <v-row dense v-for="item2 in item.productoList" :key="item.id_venta_cargo">
+                    {{item.id_venta}}
+                </td>
+                <td>
+                    {{ item.venta_fecha }}
+                    <br>
+                    <div class="abono_descripcion">
+                        {{ item.abono_descripcion }}
+                    </div>
+                </td>
+                <td>{{ item.abono_tipo }}</td>
+                <td class="text-right">
+                    ${{ item.abono_importe | number_format }}
+                </td>
+                <td>
+                    <v-row dense v-for="item2 in item.productoList" :key="item.id_venta_cargo" style="background: #f7f7f7; padding: 5px 10px;">
                         <v-col cols="12" sm="10" md="10">
                             {{item2.nombre}}
                             <br>
-                            <div class="marca_producto">de {{item2.marca}}</div>
+                            <div class="marca_producto">[{{item2.cbarra}}] de {{item2.marca}}</div>
                         </v-col>
                         <v-col cols="12" sm="2" md="2" class="text-right">
                             ${{item2.importe}} 
                         </v-col>
                     </v-row>
                 </td>
-                <td class="text-right">${{ item.abono_importe | number_format }}</td>
+                <td class="text-right">
+                    <v-btn class="boton_devolver" v-show="item.devuelta==0 && item.id_venta_devuelta==null" x-small dark @click="openDevolver(item.id_venta)">Devolver</v-btn>
+                    <span v-show="item.id_venta_devuelta>0">Devolución de {{item.id_venta_devuelta}}</span>
+                    <span v-show="item.devuelta==1">Ya fue devuelta</span>
+                </td>
             </tr>
         </tbody>
   </v-simple-table>
+
+<!--
+/* ====================================================================== *
+        CONFIRM DEVOLUCION
+ * ====================================================================== */
+--> 
+
+    <v-dialog v-model="dialogDevolucion" width="340px">
+        <v-card>
+            <v-card-title class="grey lighten-4 py-4 title">Devolución</v-card-title>
+            
+            <v-container>
+                <v-text-field 
+                    v-model="motivo_devolucion" 
+                    label="Escribe un motivo de la devolución" 
+                ></v-text-field>
+            </v-container>
+
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn text color="primary" @click="dialogDevolucion = false;">Cancelar</v-btn>
+                <v-btn text @click="devolver()">Devolver</v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
 
 </div>
 </template>
@@ -88,6 +130,9 @@
                 /* vars */
 
                 venta               : [],
+                id_venta_devolucion : '',
+                motivo_devolucion   : '',
+                dialogDevolucion    : false,
 
             }
         },
@@ -114,11 +159,14 @@
 
                         if(found === undefined){
                             output.push({
-                                id_venta        : row.id_venta,
-                                venta_fecha     : row.venta_fecha,
-                                abono_tipo      : row.abono_tipo,
-                                abono_importe   : row.abono_importe,
-                                productoList    : response.data.filter(obj => obj.id_venta+'' === row.id_venta+'')
+                                id_venta            : row.id_venta,
+                                venta_fecha         : row.venta_fecha,
+                                abono_tipo          : row.abono_tipo,
+                                abono_descripcion   : row.abono_descripcion,
+                                abono_importe       : row.abono_importe,
+                                devuelta            : row.devuelta,
+                                id_venta_devuelta   : row.id_venta_devuelta,
+                                productoList        : response.data.filter(obj => obj.id_venta+'' === row.id_venta+'')
                             })
                         }
                     });
@@ -131,12 +179,47 @@
 	            });
 	        },
 
+            openDevolver : function(id_venta){
+                this.id_venta_devolucion    = id_venta;
+                this.dialogDevolucion       = true;
+            },
+
+            devolver : function(){
+                if(this.motivo_devolucion == ''){
+                    alert('Debes escribir el motivo de la devolución')
+                    return false;
+                }
+
+                if(!confirm("¿Estás seguro?")){
+                    return false;
+                }
+
+                this.$root.block_ui();
+                axios.post('ventas_del_dia/devolver', {
+                    'id_venta'  : this.id_venta_devolucion,
+                    'motivo'    : this.motivo_devolucion
+                }).then(response => {
+                    if(response.data == ''){ // no errors
+                        this.dialogDevolucion = false;
+                        this.getVentaAbonoList();
+                        this.$root.show_message('success', 'La venta fue devuelta correctamente');
+                    }else{ // errors found :(
+                        this.$root.show_message('error', response.data);
+                    }
+                }).catch(error => {
+                    this.$root.show_message('error', 'Oops! Algo salió mal');
+                }).then(() => {
+                    this.$root.unblock_ui();
+                });
+            },
+
         },
     }
 </script>        
 
 <style scoped>
-    .marca_producto{
+    .marca_producto,
+    .abono_descripcion{
         color: rgba(0,0,0,.54); 
         font-size: 11px;
         line-height: 11px;
