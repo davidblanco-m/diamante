@@ -49,7 +49,7 @@ class ReporteVentasController extends Controller{
         $output = DB::select("
             select 
                 p.id_producto,
-                p.nombre,
+                vc.nombre,
                 exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
                 /*count(*) as cantidad,*/
                 sum( if(vc.naturaleza='C', 1, -1) * (cantidad) ) as cantidad,
@@ -73,8 +73,8 @@ class ReporteVentasController extends Controller{
         $output = DB::select("
             select 
                 p.id_producto,
-                p.nombre,
-                p.descripcion,
+                vc.nombre,
+                vc.descripcion,
                 exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
                 vc.cantidad,
                 vc.naturaleza,

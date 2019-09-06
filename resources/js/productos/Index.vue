@@ -192,7 +192,7 @@
                         'id_marca'  : this.currentMarca.id_marca,
                         'status'    : this.status
                     }).then(response => {
-                        this.search         = '';
+                        //this.search         = '';
                         this.productoList   = response.data;
                     }).catch(error => {
                         this.$root.show_message('error', 'Oops! Algo salió mal');
