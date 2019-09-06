@@ -96,7 +96,7 @@
 
 						<br>
 
-						<v-btn block dark @click="baja()">Dar de baja</v-btn>
+						<v-btn block color="red" dark @click="baja()">Dar de baja</v-btn>
 					</v-container>
 	        	</v-card>
 
@@ -183,7 +183,7 @@
 	                	this.$root.show_message('error', response.data);
 	                	this.cbarra = '';
 	                }else{
-		                this.productoStockList.push(response.data);
+		                this.productoStockList.unshift(response.data);
 		                this.cbarra = '';
 	                }
 	            }).catch(error => {

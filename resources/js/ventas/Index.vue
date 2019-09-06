@@ -389,7 +389,7 @@
 		                	'marcaDescuentoList'  	: response.data.marcaDescuentoList,
 		                };
 
-		                this.ventaCargoList.push(new_cargo);
+		                this.ventaCargoList.unshift(new_cargo);
 		                this.current_id_venta_cargo++;
 		                this.cbarra = '';
 	                }
