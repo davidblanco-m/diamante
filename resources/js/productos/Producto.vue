@@ -84,7 +84,7 @@
 	            this.saveUrl   	= 'productos/insertProducto';
 
                 setTimeout(() => { this.$refs.productoForm.resetValidation(); }, 1);
-	            setTimeout(() => { $(this.$refs.productoNombre.$el).find('input').focus(); }, 200)
+	            setTimeout(() => { this.$refs.productoNombre.focus(); }, 200);
 	        },
 
 	        editProducto : function(id_producto){
@@ -97,8 +97,8 @@
 	                this.producto           = response.data;
 	                this.dialog     = true;
 
-	                setTimeout(() => { $(this.$refs.productoNombre.$el).find('input').focus(); }, 200)
                     setTimeout(() => { this.$refs.productoForm.resetValidation(); }, 1);
+                    setTimeout(() => { this.$refs.productoNombre.focus(); }, 200);
 	            }).catch(error => {
 	                this.$root.show_message('error', 'Oops! Algo salió mal');
 	            }).then(() => {

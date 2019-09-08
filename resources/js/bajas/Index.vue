@@ -28,7 +28,7 @@
 							<v-list>
 								<v-list-item>
 									<v-list-item-action>
-										<v-btn icon @click="removeProducto(row.id_venta_cargo)" class="mr-0 ml-0">
+										<v-btn icon @click="removeProducto(row.id_producto_stock)" class="mr-0 ml-0">
 											<v-icon small>cancel</v-icon>
 										</v-btn>
 									</v-list-item-action>
@@ -168,8 +168,8 @@
 		        PRODUCTOS
 		 * ====================================================================== */
 
-		 	removeProducto : function(id_venta_cargo){
-		 		this.productoStockList =	 this.productoStockList.filter((obj) => { return obj.id_venta_cargo+"" != id_venta_cargo+""; });
+		 	removeProducto : function(id_producto_stock){
+		 		this.productoStockList =	 this.productoStockList.filter((obj) => { return obj.id_producto_stock+"" != id_producto_stock+""; });
 		 	},
 
         	addProducto : function(){
