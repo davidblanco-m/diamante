@@ -115,6 +115,10 @@
 	                    this.dialog    = false;
 	                    Global.$emit('getProductoList');
 
+                        if(this.saveUrl == 'productos/insertProducto'){
+                            Global.$emit('addProductoStock', response.data);
+                        }
+
 	                    this.$root.show_message('success', 'El producto fue guardado correctamente');
 	                }).catch(error => {
 	                    this.$root.show_message('error', 'Oops! Algo salió mal');

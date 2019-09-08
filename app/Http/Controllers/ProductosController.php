@@ -48,7 +48,9 @@ class ProductosController extends Controller{
     }
     
     public function insertProducto(){
-        Producto::create(request('producto'));
+        $producto = Producto::create(request('producto'));
+
+        return $producto->id_producto;
     }
 
     public function getProducto(){
