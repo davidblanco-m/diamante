@@ -1,8 +1,10 @@
 <v-app-bar app fixed clipped-left dark>
     <v-app-bar-nav-icon @click.stop="showSidebar = !showSidebar"></v-app-bar-nav-icon>
     <v-toolbar-title onclick="location.href='./';" style="cursor: pointer;">
-        <img src="img/logo_white.png" height="15px" />&nbsp;
-        Diamante
+        @if (env('STORE_LOGO_WHITE') != '')
+            <img src="{{ env('STORE_LOGO_WHITE') }}" height="15px" />&nbsp;
+        @endif
+        {{ env('STORE_NAME') }}
     </v-toolbar-title>
     <v-spacer></v-spacer>
     <v-btn icon onclick="document.logoutForm.submit()" @click="">

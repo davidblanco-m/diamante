@@ -13,10 +13,10 @@
                     <v-card class="elevation-12">
                         <v-card-text class="text-center" style="color: rgba(0,0,0,.87);">
                             <v-btn fab top dark absolute large color="white">
-                                <img src="img/logo.png" height="40px" />
+                                <img src="{{ env('STORE_LOGO') }}" height="40px" />
                             </v-btn>
                             
-                            <div class="headline mb-3">Diamante</div>
+                            <div class="headline mb-3">{{ env('STORE_NAME') }}</div>
                             <div class="subtitle-1 font-weight-regular mb-12">Venta y Gestión de Productos</div>
 
                             <v-form id="login_form" method="POST" action="{{ route('login') }}">
@@ -36,9 +36,9 @@
                             </v-form>
 
                             <div class="mt-12">
-                                Contáctanos: <a href="https://www.instagram.com/punto.diamante/" target="_blank">punto.diamante</a>
+                                Contáctanos: <a href="{{ env('STORE_CONTACT') }}" target="_blank">{{ env('STORE_NAME') }}</a>
                                 <br>
-                                © Punto Diamante 
+                                © Diamante
                             </div>
                         </v-card-text>
                     </v-card>
