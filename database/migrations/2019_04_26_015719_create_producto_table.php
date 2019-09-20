@@ -15,7 +15,6 @@ class CreateProductoTable extends Migration
     {
         Schema::create('producto', function (Blueprint $table) {
             $table->bigIncrements('id_producto');
-            $table->unsignedBigInteger('id_tipoproducto');
             $table->unsignedBigInteger('id_marca');
             $table->string('nombre');
             $table->string('descripcion');
@@ -26,7 +25,6 @@ class CreateProductoTable extends Migration
         });
 
         Schema::table('producto', function($table) {
-           $table->foreign('id_tipoproducto')->references('id_tipoproducto')->on('tipoproducto');
            $table->foreign('id_marca')->references('id_marca')->on('marca');
        });
     }

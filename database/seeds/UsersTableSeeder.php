@@ -16,6 +16,7 @@ class UsersTableSeeder extends Seeder
             'email' 	=> 'ale_bailey@hotmail.com',
             'username' 	=> 'bailey',
             'password' 	=> bcrypt('alejandra'),
+            'role'      => 'cajero',
         ]);
 
         // David Blanco - admin - diamantin
