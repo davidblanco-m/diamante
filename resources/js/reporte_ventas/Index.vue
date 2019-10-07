@@ -84,7 +84,7 @@
 	        class="elevation-1" 
 	        hide-default-footer
             disable-pagination
-            mobile-breakpoint="0"
+            :mobile-breakpoint="0"
 	    >
             <template v-slot:item.marca="{ item }">
                 <a @click="getVentaMarca(item.id_marca, item.marca)">{{ item.marca }}</a>
