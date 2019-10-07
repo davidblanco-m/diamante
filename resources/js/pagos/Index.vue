@@ -121,7 +121,7 @@
             </div>
 
             <div class="text-right mt-5" v-show="pago_marca != ''">
-                <v-icon left dark color="success" class="ma-0">check_circle</v-icon> Pagado
+                <v-icon left dark color="success" class="ma-0">check_circle</v-icon> Pagado el {{pago_marca.created_at}}
                 
                 <v-btn color="info" @click="enviar_comprobante()" small class="float-left">Enviar Comprobante</v-btn>
             </div>
@@ -289,10 +289,10 @@
                 var celular     = this.pago_marca.marca.celular;
                 var finicial    = this.pago_marca.pago.fecha_inicial;
                 var ffinal      = this.pago_marca.pago.fecha_final;
-                var total       = this.pago_marca.total;
+                var total       = Vue.filter('number_format')(this.pago_marca.total);
                 var fentregado  = this.pago_marca.created_at;
 
-                var texto       = "Hola "+responsable+"!\n\n La quincena del "+finicial+" al "+ffinal+" vendiste un total de $*"+total+"*\n El cual te fue entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
+                var texto       = "Hola "+responsable+"!\n\n La quincena del "+finicial+" al "+ffinal+" vendiste un total de *$"+total+"*\n El cual te fue entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
                 window.open("https://web.whatsapp.com/send?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             }
 
