@@ -3,7 +3,7 @@
 @section('content')
     
     @push('bottom_scripts')
-        <script src="{{ asset('js/corte.js') }}"></script>
+        <script src="{{ asset('js/corte.js') }}?version={{ env('APP_VERSION') }}"></script>
     @endpush
 
     <index></index>

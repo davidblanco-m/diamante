@@ -3,7 +3,7 @@
 @section('content')
     
     @push('bottom_scripts')
-        <script src="{{ asset('js/ventas_del_dia.js') }}"></script>
+        <script src="{{ asset('js/ventas_del_dia.js') }}?version={{ env('APP_VERSION') }}"></script>
     @endpush
 
     <index></index>

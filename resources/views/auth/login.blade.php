@@ -48,7 +48,7 @@
     </v-content>
 
     @push('bottom_scripts')
-        <script src="{{ asset('js/login.js') }}"></script>
+        <script src="{{ asset('js/login.js') }}?version={{ env('APP_VERSION') }}"></script>
     @endpush
 
 @endsection

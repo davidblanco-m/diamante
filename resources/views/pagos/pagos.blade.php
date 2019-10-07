@@ -3,7 +3,7 @@
 @section('content')
     
     @push('bottom_scripts')
-        <script src="{{ asset('js/pagos.js') }}"></script>
+        <script src="{{ asset('js/pagos.js') }}?version={{ env('APP_VERSION') }}"></script>
     @endpush
 
     <index></index>

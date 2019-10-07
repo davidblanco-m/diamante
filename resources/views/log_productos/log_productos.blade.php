@@ -3,7 +3,7 @@
 @section('content')
 
 	@push('bottom_scripts')
-	    <script src="{{ asset('js/log_productos.js') }}"></script>
+	    <script src="{{ asset('js/log_productos.js') }}?version={{ env('APP_VERSION') }}"></script>
 	@endpush
 
 	<index></index>
