@@ -77,6 +77,7 @@
             class="elevation-1" 
             hide-default-footer
             disable-pagination
+            mobile-breakpoint="0"
         >
             <template v-slot:item.producto="{ item }">
                 <a @click="getVentaMarcaDetalle(item.id_producto)">

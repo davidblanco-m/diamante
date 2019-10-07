@@ -15,7 +15,6 @@
         <v-col class="grow">
             <v-dialog
                 v-model="date_dialog"
-                full-width
                 width="290px"
             >
                 <template v-slot:activator="{ on }">
@@ -48,7 +47,7 @@
                 <th class="text-left">Fecha</th>
                 <th class="text-left">Tipo</th>
                 <th class="text-right">Importe</th>
-                <th class="text-left">Productos</th>
+                <th class="text-left" style="min-width: 300px;">Productos</th>
                 <th></th>
             </tr>
         </thead>

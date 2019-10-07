@@ -15,7 +15,6 @@
         <v-col class="grow">
             <v-dialog
                 v-model="from_date_dialog"
-                full-width
                 width="290px"
             >
                 <template v-slot:activator="{ on }">
@@ -35,7 +34,6 @@
         <v-col class="grow">
             <v-dialog
                 v-model="till_date_dialog"
-                full-width
                 width="290px"
             >
                 <template v-slot:activator="{ on }">

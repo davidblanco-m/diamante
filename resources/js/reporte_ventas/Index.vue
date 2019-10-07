@@ -22,7 +22,6 @@
             <v-col class="grow">
                 <v-dialog
                     v-model="from_date_dialog"
-                    full-width
                     width="290px"
                 >
                     <template v-slot:activator="{ on }">
@@ -42,7 +41,6 @@
             <v-col class="grow">
                 <v-dialog
                     v-model="till_date_dialog"
-                    full-width
                     width="290px"
                 >
                     <template v-slot:activator="{ on }">
@@ -86,6 +84,7 @@
 	        class="elevation-1" 
 	        hide-default-footer
             disable-pagination
+            mobile-breakpoint="0"
 	    >
             <template v-slot:item.marca="{ item }">
                 <a @click="getVentaMarca(item.id_marca, item.marca)">{{ item.marca }}</a>

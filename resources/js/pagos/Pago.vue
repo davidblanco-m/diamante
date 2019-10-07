@@ -23,7 +23,6 @@
 			                        <v-col cols="12" sm="12">
 				                        <v-dialog
 						                    v-model="fecha_inicial_dialog"
-						                    full-width
 						                    width="290px"
 						                >
 						                    <template v-slot:activator="{ on }">
@@ -42,7 +41,6 @@
 						            <v-col cols="12" sm="12">
 				                        <v-dialog
 						                    v-model="fecha_final_dialog"
-						                    full-width
 						                    width="290px"
 						                >
 						                    <template v-slot:activator="{ on }">

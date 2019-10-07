@@ -43,7 +43,6 @@
                         <v-col cols="12" sm="12" md="6">
                             <v-dialog
                                 v-model="datepickerDialog"
-                                full-width
                                 width="290px"
                             >
                                 <template v-slot:activator="{ on }">
