@@ -69,7 +69,7 @@
 			        </v-col>
 			        <v-col cols="12" sm="12" md="6">
 						
-						<div class="subtitle-2 mb-3">Últimass 10 fechas de pago</div>
+						<div class="subtitle-2 mb-3">Últimas 10 fechas de pago</div>
 
 						<v-card class="pa-0">
 							<v-simple-table>

@@ -254,30 +254,34 @@
             },
 
             pagar : function(){
-                var pago_marca   = {
-                    id_pago     : this.currentPago.id_pago,
-                    id_marca    : this.currentMarca.id_marca,
-                    efectivo    : this.total_efectivo,
-                    tarjeta     : this.total_tarjeta,
-                    total       : this.total,
-                };
+                if(confirm("¿Estás seguro?")){
 
-                this.$root.block_ui();
-                axios.post('pagos/pagar',{
-                    pago_marca   : pago_marca,
-                }).then(response => {
-                    if(response.data == ''){ // no errors
-                        this.$root.show_message('success', 'Se guardó el pago correctamente');
-                    }else{ // errors found :(
-                        this.$root.show_message('error', response.data);
-                    }
+                    var pago_marca   = {
+                        id_pago     : this.currentPago.id_pago,
+                        id_marca    : this.currentMarca.id_marca,
+                        efectivo    : this.total_efectivo,
+                        tarjeta     : this.total_tarjeta,
+                        total       : this.total,
+                    };
 
-                    this.getPagoMarca();
-                }).catch(error => {
-                    this.$root.show_message('error', 'Oops! Algo salió mal');
-                }).then(() => {
-                    this.$root.unblock_ui();
-                });
+                    this.$root.block_ui();
+                    axios.post('pagos/pagar',{
+                        pago_marca   : pago_marca,
+                    }).then(response => {
+                        if(response.data == ''){ // no errors
+                            this.$root.show_message('success', 'Se guardó el pago correctamente');
+                        }else{ // errors found :(
+                            this.$root.show_message('error', response.data);
+                        }
+
+                        this.getPagoMarca();
+                    }).catch(error => {
+                        this.$root.show_message('error', 'Oops! Algo salió mal');
+                    }).then(() => {
+                        this.$root.unblock_ui();
+                    });
+
+                }
             },
 
             enviar_comprobante : function(){
@@ -288,7 +292,7 @@
                 var total       = this.pago_marca.total;
                 var fentregado  = this.pago_marca.created_at;
 
-                var texto       = "Hola "+responsable+"!\n\n La quincena del "+finicial+" al "+ffinal+" vendiste un total de *"+total+"*\n El cual te fue entregado el *"+fentregado+"* \n\n Nos alegra que seas parte de nuestro equipo. \n\n _Este es un comprobante de pago_ ";
+                var texto       = "Hola "+responsable+"!\n\n La quincena del "+finicial+" al "+ffinal+" vendiste un total de $*"+total+"*\n El cual te fué entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
                 window.open("https://web.whatsapp.com/send?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             }
 
