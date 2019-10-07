@@ -71,7 +71,7 @@
         </v-app>
     </div>
     
-    <script src="{{ asset('js/bootstrap.js') }}"></script>
+    <script src="{{ asset('js/bootstrap.js?v=2') }}"></script>
     @stack('bottom_scripts')
 </body>
 </html>
