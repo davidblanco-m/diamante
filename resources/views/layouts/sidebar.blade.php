@@ -1,9 +1,10 @@
 <v-navigation-drawer
-      clipped
-      fixed
-      v-model="showSidebar"
-      app
-      dark
+        temporary
+        clipped
+        fixed
+        v-model="showSidebar"
+        app
+        dark
     >
 
     <v-list dense>

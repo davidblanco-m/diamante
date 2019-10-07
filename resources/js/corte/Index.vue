@@ -163,7 +163,7 @@
 
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn text color="primary" @click="dialog = false;">Cancelar</v-btn>
+                <v-btn text color="primary" @click="dialog = false;">Cerrar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>

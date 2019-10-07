@@ -88,37 +88,37 @@
             </template>
 
             <template v-slot:item.acciones="{ item }">
-                
-                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="getProductoStock(item.id_producto)">
-                    <span class="v-btn__content">
-                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">list_alt</i>
-                    </span>
-                </button> 
+                <div class="text-no-wrap">
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="getProductoStock(item.id_producto)">
+                        <span class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">list_alt</i>
+                        </span>
+                    </button> 
 
-                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="addProductoStock(item.id_producto)">
-                    <span class="v-btn__content">
-                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">cloud_upload</i>
-                    </span>
-                </button> 
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="addProductoStock(item.id_producto)">
+                        <span class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">cloud_upload</i>
+                        </span>
+                    </button> 
 
-                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="removeProductoStock(item.id_producto)">
-                    <span class="v-btn__content">
-                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">cloud_download</i>
-                    </span>
-                </button> 
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="removeProductoStock(item.id_producto)">
+                        <span class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">cloud_download</i>
+                        </span>
+                    </button> 
 
-                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="editProducto(item.id_producto)">
-                    <span class="v-btn__content">
-                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">edit</i>
-                    </span>
-                </button> 
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="editProducto(item.id_producto)">
+                        <span class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">edit</i>
+                        </span>
+                    </button> 
 
-                <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="deleteProducto(item.id_producto)">
-                    <span class="v-btn__content">
-                        <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">delete</i>
-                    </span>
-                </button>
-
+                    <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="deleteProducto(item.id_producto)">
+                        <span class="v-btn__content">
+                            <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">delete</i>
+                        </span>
+                    </button>
+                </div>
             </template>
         </v-data-table>
         
