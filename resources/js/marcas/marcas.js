@@ -11,9 +11,5 @@ new Vue({
     		iconfont: 'mdiSvg',
   		},
 	}),
-
-    mounted(){
-        Global.$emit('getMarcaList');
-    },
 });
 

@@ -3,7 +3,7 @@
 
 	<div class="text-right">
         <br>
-        <v-btn @click="importProductoList()" color="info ma-0" small text-right>
+        <v-btn @click="importProductoList()" color="info" small text-right>
             <v-icon left dark>cloud_upload</v-icon> 
             Importar Productos Nuevos
         </v-btn>

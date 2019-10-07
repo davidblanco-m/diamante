@@ -24,5 +24,6 @@ mix
 	.js('resources/js/ventas_del_dia/ventas_del_dia.js', 'public/js/')
 	.js('resources/js/bajas/bajas.js', 'public/js/')
 	.js('resources/js/reporte_ventas/reporte_ventas.js', 'public/js/')
+	.js('resources/js/pagos/pagos.js', 'public/js/')
 	
    	.styles('resources/css/app.css', 'public/css/app.css');

@@ -22,7 +22,7 @@
                     <v-text-field
                         :value="formattedDate(from_date)"
                         label="Fecha Inicial"
-                        prepend-icon="event"
+                        outlined
                         readonly
                         v-on="on"
                         hide-details
@@ -42,7 +42,7 @@
                     <v-text-field
                         :value="formattedDate(till_date)"
                         label="Fecha Final"
-                        prepend-icon="event"
+                        outlined
                         readonly
                         v-on="on"
                         hide-details
@@ -56,6 +56,7 @@
             <v-combobox 
                 :items="marcaList" 
                 item-text="marca" 
+                outlined
                 hide-details
                 label="Marca"
                 v-model="marca"
@@ -140,7 +141,7 @@
 
                     this.getLogSockList();
                 }).catch(error => {
-                    this.show_message('error', 'Oops! Algo salió mal');
+                    this.$root.show_message('error', 'Oops! Algo salió mal');
                 }).then(() => {
                     this.$root.unblock_ui();
                 });
@@ -155,7 +156,7 @@
                 }).then(response => {
                     this.logStockList              = response.data;
                 }).catch(error => {
-                    this.show_message('error', 'Oops! Algo salió mal');
+                    this.$root.show_message('error', 'Oops! Algo salió mal');
                 }).then(() => {
                     this.$root.unblock_ui();
                 });

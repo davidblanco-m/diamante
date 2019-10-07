@@ -11,15 +11,18 @@
  * ====================================================================== */
 -->
     
-<v-combobox 
-    v-model="currentMarca" 
-    :items="marcaList" 
-    item-text="marca" 
-    label="Marca" 
-    prepend-icon="loyalty"
-    @change="getProductoList()"
->
-</v-combobox>
+    <v-combobox 
+        v-model="currentMarca" 
+        :items="marcaList" 
+        item-text="marca" 
+        label="Marca" 
+        outlined
+        hide-details
+        @change="getProductoList()"
+    >
+    </v-combobox>
+
+    <br>
 
     <v-alert :value="true" color="info" icon="info" outlined v-if="currentMarca=='' || currentMarca==null">
         Selecciona una marca
@@ -175,13 +178,13 @@
             },
 
             getData : function(){
-                this.block_ui();
+                this.$root.block_ui();
                 axios.post('productos/getData').then(response => {
                     this.marcaList              = response.data['marcaList'];
                 }).catch(error => {
-                    this.show_message('error', 'Oops! Algo salió mal');
+                    this.$root.show_message('error', 'Oops! Algo salió mal');
                 }).then(() => {
-                    this.unblock_ui();
+                    this.$root.unblock_ui();
                 });
             },
 

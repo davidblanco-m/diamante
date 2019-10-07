@@ -164,7 +164,6 @@
             <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn text color="primary" @click="dialog = false;">Cancelar</v-btn>
-                <v-btn text @click="insertCorte()">Guardar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -241,6 +240,8 @@
 
                     this.total_venta += (importe-descuento);
                 });
+
+                this.venta.sort((a,b) => { return (b.importe-b.descuento) - (a.importe-a.descuento); });
             },
 
             generateDinero : function(){

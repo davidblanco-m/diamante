@@ -20,9 +20,9 @@
             >
                 <template v-slot:activator="{ on }">
                     <v-text-field
+                        outlined
                         :value="formattedDate(date)"
                         label="Fecha Inicial"
-                        prepend-icon="event"
                         readonly
                         v-on="on"
                         hide-details

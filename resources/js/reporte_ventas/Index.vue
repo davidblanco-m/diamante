@@ -29,7 +29,7 @@
                         <v-text-field
                             :value="formattedDate(from_date)"
                             label="Fecha Inicial"
-                            prepend-icon="event"
+                            outlined
                             readonly
                             v-on="on"
                             hide-details
@@ -49,7 +49,7 @@
                         <v-text-field
                             :value="formattedDate(till_date)"
                             label="Fecha Final"
-                            prepend-icon="event"
+                            outlined
                             readonly
                             v-on="on"
                             hide-details

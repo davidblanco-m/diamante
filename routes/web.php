@@ -88,3 +88,14 @@ Route::get('reporte_ventas', 'ReporteVentasController@reporte_ventas')->name('re
 Route::post('reporte_ventas/getVentaPorMarca', 'ReporteVentasController@getVentaPorMarca');
 Route::post('reporte_ventas/getVentaMarca', 'ReporteVentasController@getVentaMarca');
 Route::post('reporte_ventas/getVentaMarcaDetalle', 'ReporteVentasController@getVentaMarcaDetalle');
+
+/* LOG PRODUCTOS */
+
+Route::get('pagos', 'PagosController@pagos')->name('pagos');
+Route::post('pagos/getData', 'PagosController@getData');
+Route::post('pagos/getPagoMarca', 'PagosController@getPagoMarca');
+Route::post('pagos/getVenta', 'PagosController@getVenta');
+Route::post('pagos/getPagoList', 'PagosController@getPagoList');
+Route::post('pagos/deletePago', 'PagosController@deletePago');
+Route::post('pagos/insertPago', 'PagosController@insertPago');
+Route::post('pagos/pagar', 'PagosController@pagar');

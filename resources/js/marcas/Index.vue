@@ -49,8 +49,6 @@
         </v-data-table>
     </v-card>
 
-    <input type="text" ref="jaja">
-
     <marca></marca>
     <descuento></descuento>
 
@@ -70,6 +68,8 @@
             Global.$on('getMarcaList', () => {
                 this.getMarcaList();
             });
+
+            this.getMarcaList();
         },
 
         methods: {

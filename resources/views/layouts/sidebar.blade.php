@@ -5,7 +5,10 @@
       app
       dark
     >
+
     <v-list dense>
+
+        <v-subheader class="grey--text text--darken-1">MARCAS Y PRODUCTOS</v-subheader>
         
         @if (Auth::user()->role == 'admin')
             <v-list-item onclick="window.location.href = 'marcas';" @click="">
@@ -26,6 +29,15 @@
         @endif
 
         @if (Auth::user()->role == 'admin')
+            <v-list-item onclick="window.location.href = 'bajas';" @click="">
+                <v-list-item-action><v-icon>arrow_downward</v-icon></v-list-item-action>
+                <v-list-item-content>
+                    <v-list-item-title>Bajas</v-list-item-title>
+                </v-list-item-content>
+            </v-list-item>
+        @endif
+
+        @if (Auth::user()->role == 'admin')
             <v-list-item onclick="window.location.href = 'log_productos';" @click="">
                 <v-list-item-action><v-icon>history</v-icon></v-list-item-action>
                 <v-list-item-content>
@@ -34,14 +46,7 @@
             </v-list-item>
         @endif
 
-        @if (Auth::user()->role == 'admin')
-            <v-list-item onclick="window.location.href = 'bajas';" @click="">
-                <v-list-item-action><v-icon>arrow_downward</v-icon></v-list-item-action>
-                <v-list-item-content>
-                    <v-list-item-title>Bajas</v-list-item-title>
-                </v-list-item-content>
-            </v-list-item>
-        @endif
+        <v-subheader class="grey--text text--darken-1">VENTAS</v-subheader>
 
         @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
             <v-list-item onclick="window.location.href = 'corte';" @click="">
@@ -61,6 +66,8 @@
             </v-list-item>
         @endif
 
+        <v-subheader class="grey--text text--darken-1">REPORTES</v-subheader>
+
         @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
             <v-list-item onclick="window.location.href = 'ventas_del_dia';" @click="">
                 <v-list-item-action><v-icon>today</v-icon></v-list-item-action>
@@ -75,6 +82,15 @@
                 <v-list-item-action><v-icon>show_chart</v-icon></v-list-item-action>
                 <v-list-item-content>
                     <v-list-item-title>Reporte de Ventas</v-list-item-title>
+                </v-list-item-content>
+            </v-list-item>
+        @endif
+
+        @if (Auth::user()->role == 'admin')
+            <v-list-item onclick="window.location.href = 'pagos';" @click="">
+                <v-list-item-action><v-icon>money</v-icon></v-list-item-action>
+                <v-list-item-content>
+                    <v-list-item-title>Pagos</v-list-item-title>
                 </v-list-item-content>
             </v-list-item>
         @endif
