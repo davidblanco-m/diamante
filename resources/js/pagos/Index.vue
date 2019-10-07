@@ -159,6 +159,17 @@
         },
 
         methods: {
+            formattedDate : function(date){
+                return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM YYYY') : '';
+            },
+
+            formattedDateWithoutYear : function(date){
+                return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM') : '';
+            },
+
+            formattedDateTime : function(date){
+                return date ? moment(date, 'YYYY-MM-DD HH:mm:ss').format('DD MMMM YYYY [a la(s)] hh:mm a') : '';
+            },
 
             getData : function(){
                 this.$root.block_ui();
@@ -288,12 +299,12 @@
             enviar_comprobante : function(){
                 var responsable = this.pago_marca.marca.nombre_responsable;
                 var celular     = this.pago_marca.marca.celular;
-                var finicial    = this.pago_marca.pago.fecha_inicial;
-                var ffinal      = this.pago_marca.pago.fecha_final;
+                var finicial    = this.formattedDateWithoutYear(this.pago_marca.pago.fecha_inicial);
+                var ffinal      = this.formattedDate(this.pago_marca.pago.fecha_final);
                 var total       = Vue.filter('number_format')(this.pago_marca.total);
-                var fentregado  = this.pago_marca.created_at;
+                var fentregado  = this.formattedDateTime(this.pago_marca.created_at);
 
-                var texto       = "Hola "+responsable+"!\n\n La quincena del "+finicial+" al "+ffinal+" vendiste un total de *$"+total+"*\n El cual te fue entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
+                var texto       = "Hola "+responsable+"!\n\n La quincena del *"+finicial+"* al *"+ffinal+"* vendiste un total de *$"+total+"*\n\n El cual te fue entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
                 window.open("https://web.whatsapp.com/send?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             }
 
