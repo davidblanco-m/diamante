@@ -26,6 +26,6 @@
         "jquery": "^3.4.1",
         "moment": "^2.24.0",
         "vue-numeral-filter": "^1.1.1",
-        "vuetify": "^2.0.6"
+        "vuetify": "^2.1.1"
     }
 }
