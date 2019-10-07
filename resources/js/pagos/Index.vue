@@ -292,7 +292,7 @@
                 var total       = this.pago_marca.total;
                 var fentregado  = this.pago_marca.created_at;
 
-                var texto       = "Hola "+responsable+"!\n\n La quincena del "+finicial+" al "+ffinal+" vendiste un total de $*"+total+"*\n El cual te fué entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
+                var texto       = "Hola "+responsable+"!\n\n La quincena del "+finicial+" al "+ffinal+" vendiste un total de $*"+total+"*\n El cual te fue entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
                 window.open("https://web.whatsapp.com/send?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             }
 
