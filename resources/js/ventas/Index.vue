@@ -433,27 +433,30 @@
 		 	pagar : function(){
 
 		 		var ventaAbonoList 	= [];
-		 		var cambio 			= (this.efectivo-this.total) > 0 ? this.efectivo-this.total : 0;
-		 		var efectivo 		= this.efectivo - cambio;
-		 		var tarjeta 		= parseFloat(this.tarjeta);
+		 		var efectivo 		= this.efectivo=='' ? 0 : parseFloat(this.efectivo);
+		 		var tarjeta 		= this.tarjeta=='' ? 0 : parseFloat(this.tarjeta);
+		 		var cambio 			= (efectivo-this.total) > 0 ? efectivo-this.total : 0;
+
+		 		efectivo 			= efectivo - cambio;
 
 		 		if(this.ventaCargoList.length <= 0){
 		 			this.$root.show_message('error', 'Debes agregar cargos antes de hacer una venta');
 		 			return;
 		 		}
 
-		 		if(efectivo+tarjeta > this.total){
-		 			this.$root.show_message('error', 'No puedes pagar mas del total (Efectivo - Cambio + Tarjeta es mas que el total a pagar)');
-		 			return;
-		 		}
 		 		if(efectivo+tarjeta < this.total){
-		 			this.$root.show_message('error', 'Debes agregar al menos una forma de pago');
+		 			this.$root.show_message('error', 'Debes agregar una forma de pago que cubra el total');
 		 			return;	
 		 		}
 
 		 		if(efectivo > 0 && tarjeta > 0){
 		 			this.$root.show_message('error', 'Solo puedes pagar con una forma de pago, no puedes mezclar tarjeta con efectivo');
 		 			return;		
+		 		}
+
+		 		if(efectivo+tarjeta > this.total){
+		 			this.$root.show_message('error', 'No puedes pagar mas del total');
+		 			return;
 		 		}
 
 		 		if(efectivo!='' && efectivo > 0){
