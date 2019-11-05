@@ -9,7 +9,9 @@
 
     <v-list dense>
 
-        <v-subheader class="grey--text text--darken-1">MARCAS Y PRODUCTOS</v-subheader>
+        @if (Auth::user()->role == 'admin')
+            <v-subheader class="grey--text text--darken-1">MARCAS Y PRODUCTOS</v-subheader>
+        @endif
         
         @if (Auth::user()->role == 'admin')
             <v-list-item onclick="window.location.href = 'marcas';" @click="">
@@ -47,7 +49,9 @@
             </v-list-item>
         @endif
 
-        <v-subheader class="grey--text text--darken-1">VENTAS</v-subheader>
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
+            <v-subheader class="grey--text text--darken-1">VENTAS</v-subheader>
+        @endif
 
         @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
             <v-list-item onclick="window.location.href = 'corte';" @click="">
@@ -67,7 +71,9 @@
             </v-list-item>
         @endif
 
-        <v-subheader class="grey--text text--darken-1">REPORTES</v-subheader>
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
+            <v-subheader class="grey--text text--darken-1">REPORTES</v-subheader>
+        @endif
 
         @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
             <v-list-item onclick="window.location.href = 'ventas_del_dia';" @click="">
@@ -92,6 +98,24 @@
                 <v-list-item-action><v-icon>money</v-icon></v-list-item-action>
                 <v-list-item-content>
                     <v-list-item-title>Pagos</v-list-item-title>
+                </v-list-item-content>
+            </v-list-item>
+        @endif
+
+        @if (Auth::user()->role == 'admin')
+            <v-list-item onclick="window.location.href = 'mensualidad';" @click="">
+                <v-list-item-action><v-icon>calendar_today</v-icon></v-list-item-action>
+                <v-list-item-content>
+                    <v-list-item-title>Mensualidad</v-list-item-title>
+                </v-list-item-content>
+            </v-list-item>
+        @endif
+
+        @if (Auth::user()->role == 'admin')
+            <v-list-item onclick="window.location.href = 'reporte_marcas';" @click="">
+                <v-list-item-action><v-icon>bar_chart</v-icon></v-list-item-action>
+                <v-list-item-content>
+                    <v-list-item-title>Reporte de Marcas</v-list-item-title>
                 </v-list-item-content>
             </v-list-item>
         @endif

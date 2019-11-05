@@ -23,21 +23,18 @@
 
                         <v-col cols="12" sm="12" md="6">
                             <v-text-field 
-                                v-model="marca.codigo" 
-                                :rules="[required, maxChars]" 
-                                label="Código" 
-                            ></v-text-field>
-                        </v-col>
-
-                        <v-col cols="12" sm="12" md="6">
-                            <v-text-field 
                                 v-model="marca.nombre_responsable" 
                                 :rules="[required, maxChars]" 
                                 label="Nombre del Responsable" 
                             ></v-text-field>
                         </v-col>
+
                         <v-col cols="12" sm="12" md="6">
-                            <v-switch v-model="marca.status" label="Estado"></v-switch>
+                            <v-text-field 
+                                v-model="marca.lugar_nacimiento" 
+                                :rules="[required, maxChars]" 
+                                label="Lugar de Nacimiento" 
+                            ></v-text-field>
                         </v-col>
 
                         <v-col cols="12" sm="12" md="6">
@@ -69,14 +66,6 @@
                                 </v-date-picker>
                             </v-dialog>
                         </v-col>
-
-                        <v-col cols="12" sm="12" md="6">
-                            <v-text-field 
-                                v-model="marca.lugar_nacimiento" 
-                                :rules="[required, maxChars]" 
-                                label="Lugar de Nacimiento" 
-                            ></v-text-field>
-                        </v-col>
                         
                         <v-col cols="12" sm="12" md="6">
                             <v-text-field 
@@ -92,6 +81,39 @@
                                 v-model="marca.email" 
                                 :rules="[required, maxChars, email]" 
                                 label="Email" 
+                            ></v-text-field>
+                        </v-col>
+
+                         <v-col cols="12" sm="12" md="6">
+                            <v-text-field 
+                                v-model="marca.comentarios" 
+                                :rules="[maxCharsLong]" 
+                                label="Comentarios" 
+                            ></v-text-field>
+                        </v-col>
+
+                        <v-col cols="12" sm="12" md="6">
+                            <v-switch v-model="marca.status" label="Estado"></v-switch>
+                        </v-col>
+
+                        <v-col cols="12" sm="12" md="6">
+                            <v-select
+                                :items="[
+                                    { value: 'normal', text: 'Normal' },
+                                    { value: 'porcentaje', text: 'Porcentaje' },
+                                ]"
+                                item-text="text"
+                                item-value="value"
+                                v-model="marca.plan"
+                                label="Plan"
+                            ></v-select>
+                        </v-col>
+
+                        <v-col cols="12" sm="12" md="6">
+                            <v-text-field 
+                                v-model="marca.mensualidad" 
+                                :rules="[required, maxChars, number]" 
+                                label="Mensualidad" 
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -122,7 +144,9 @@
 
 		        required            : v => !!v || 'Este campo es obligatorio',
 		        maxChars            : v => !!v && v.length <= 255 || 'Debes escribir menos de 255 caracteres',
+                maxCharsLong        : v => !v || (!!v && v.length <= 800) || 'Debes escribir menos de 800 caracteres',
 		        email               : v => !!v && /.+@.+/.test(v) || 'El e-mail debe ser válido',
+                number              : v => !!v && ( !isNaN(v-parseFloat(v)) ) || 'Solo puedes ingresar números',
             }
         },
 

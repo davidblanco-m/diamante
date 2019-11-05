@@ -25,5 +25,7 @@ mix
 	.js('resources/js/bajas/bajas.js', 'public/js/')
 	.js('resources/js/reporte_ventas/reporte_ventas.js', 'public/js/')
 	.js('resources/js/pagos/pagos.js', 'public/js/')
+	.js('resources/js/mensualidad/mensualidad.js', 'public/js/')
+	.js('resources/js/reporte_marcas/reporte_marcas.js', 'public/js/')
 	
    	.styles('resources/css/app.css', 'public/css/app.css');

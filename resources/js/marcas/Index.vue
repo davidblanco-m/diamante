@@ -30,7 +30,6 @@
                     <th>Marca</th>
                     <th>Nombre del Responsable</th>
                     <th>Celular</th>
-                    <th>Pagos</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -39,28 +38,6 @@
                     <td>{{item.marca}}</td>
                     <td>{{item.nombre_responsable}}</td>
                     <td>{{item.celular}}</td>
-                    <td>
-                        
-                        <span v-for="row in item.pagos.slice().reverse()" :key="row.id_pago" class="mr-1">
-
-                            <v-tooltip top>
-                                <template v-slot:activator="{ on }">
-                                    <span v-on="on">
-                                        
-                                        <v-icon small v-bind:color="row.pagado ? 'green' : 'gray'">
-                                            {{ row.pagado ? 'check_circle' : 'cancel' }}
-                                        </v-icon>
-
-                                    </span>
-                                </template>
-                                <span>
-                                    {{row.descripcion}}
-                                </span>
-                            </v-tooltip>
-
-                        </span>
-
-                    </td>
                     <td>
                         <v-btn icon @click="editDescuento(item.id_marca)" class="mr-0 ml-0">
                             <v-icon small>arrow_downward</v-icon>
@@ -110,7 +87,6 @@
                 axios.post('marcas/getMarcaList', {
                     'status' : this.status
                 }).then(response => {
-                    console.log(response.data);
                     this.marcaList = response.data;
                 }).catch(error => {
                     this.$root.show_message('error', 'Oops! Algo salió mal');

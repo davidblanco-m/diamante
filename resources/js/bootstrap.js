@@ -90,6 +90,18 @@
         return numeral(value).format("0,0.00"); // displaying other groupings/separators is possible, look at the docs
     });
 
+     Vue.filter("datetime_format", function (value) {
+        return value ? moment(value, 'YYYY-MM-DD HH:mm:ss').format('DD MMMM YYYY [a la(s)] hh:mm a') : '';; // displaying other groupings/separators is possible, look at the docs
+    });
+
+     Vue.filter("date_format", function (value) {
+        return value ? moment(value, 'YYYY-MM-DD HH:mm:ss').format('DD MMMM YYYY') : '';; // displaying other groupings/separators is possible, look at the docs
+    });
+
+    Vue.filter("time_format", function (value) {
+        return value ? moment(value, 'YYYY-MM-DD HH:mm:ss').format('hh:mm a') : '';; // displaying other groupings/separators is possible, look at the docs
+    });
+
 /* ====================================================================== *
         MOMENT JS
  * ====================================================================== */   

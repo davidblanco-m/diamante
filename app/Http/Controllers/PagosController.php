@@ -22,7 +22,7 @@ class PagosController extends Controller{
 
     public function getData(){
         return [
-            'marcaList'         => Marca::where('status', true)->orderBy('marca', 'DESC')->get(),
+            'marcaList'         => Marca::where('status', true)->orderBy('marca', 'ASC')->get(),
             'pagoList'          => Pago::orderBy('fecha_inicial', 'DESC')->get(),
         ];
     }

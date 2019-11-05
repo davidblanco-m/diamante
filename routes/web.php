@@ -89,7 +89,7 @@ Route::post('reporte_ventas/getVentaPorMarca', 'ReporteVentasController@getVenta
 Route::post('reporte_ventas/getVentaMarca', 'ReporteVentasController@getVentaMarca');
 Route::post('reporte_ventas/getVentaMarcaDetalle', 'ReporteVentasController@getVentaMarcaDetalle');
 
-/* LOG PRODUCTOS */
+/* PAGOS */
 
 Route::get('pagos', 'PagosController@pagos')->name('pagos');
 Route::post('pagos/getData', 'PagosController@getData');
@@ -99,3 +99,20 @@ Route::post('pagos/getPagoList', 'PagosController@getPagoList');
 Route::post('pagos/deletePago', 'PagosController@deletePago');
 Route::post('pagos/insertPago', 'PagosController@insertPago');
 Route::post('pagos/pagar', 'PagosController@pagar');
+
+/* MENSUDALIDAD */
+
+Route::get('mensualidad', 'MensualidadController@mensualidad')->name('mensualidad');
+Route::post('mensualidad/getData', 'MensualidadController@getData');
+Route::post('mensualidad/getMensualidad', 'MensualidadController@getMensualidad');
+Route::post('mensualidad/pagar', 'MensualidadController@pagar');
+
+/* REPORTE MARCAS */
+
+Route::get('reporte_marcas', 'ReporteMarcasController@reporte_marcas')->name('reporte_marcas');
+Route::post('reporte_marcas/getMarcaList', 'ReporteMarcasController@getMarcaList');
+
+
+
+
+
