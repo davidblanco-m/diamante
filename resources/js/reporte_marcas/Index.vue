@@ -50,26 +50,28 @@
                     </td>
                     <td class="text-center">
                         
-                        <span v-for="row in item.mensualidades.slice().reverse()" :key="row.cont" class="mr-1">
+                        <div v-show="item.plan !== 'porcentaje'">
+                            <span v-for="row in item.mensualidades.slice().reverse()" :key="row.cont" class="mr-1">
 
-                            <v-tooltip top>
-                                <template v-slot:activator="{ on }">
-                                    <span v-on="on">
+                                <v-tooltip top>
+                                    <template v-slot:activator="{ on }">
+                                        <span v-on="on">
 
-                                        <v-icon small color="green" v-show="row.status=='pagado'">check_circle</v-icon>
-                                        <v-icon small color="gray" v-show="row.status=='aun_no_le_toca'">cancel</v-icon>
-                                        <v-icon small color="red" v-show="row.status=='no_pagado'">warning</v-icon>
+                                            <v-icon small color="green" v-show="row.status=='pagado'">check_circle</v-icon>
+                                            <v-icon small color="gray" v-show="row.status=='aun_no_le_toca'">cancel</v-icon>
+                                            <v-icon small color="red" v-show="row.status=='no_pagado'" @click="recordatorio_mensualidad(item.celular, row.descripcion)">warning</v-icon>
 
+                                        </span>
+                                    </template>
+                                    <span>
+                                        {{getMonthYear(row.descripcion)}}
+                                        <br>
+                                        {{ row.status=='pagado' ? 'Ya pagó' : (row.status=='aun_no_le_toca' ? 'Aún no le toca pagar' : 'No ha pagado') }}
                                     </span>
-                                </template>
-                                <span>
-                                    {{getMonthYear(row.descripcion)}}
-                                    <br>
-                                    {{ row.status=='pagado' ? 'Ya pagó' : (row.status=='aun_no_le_toca' ? 'Aún no le toca pagar' : 'No ha pagado') }}
-                                </span>
-                            </v-tooltip>
+                                </v-tooltip>
 
-                        </span>
+                            </span>
+                        </div>
 
                     </td>
                 </tr>
@@ -100,7 +102,6 @@
             getMarcaList : function(){
                 this.$root.block_ui();
                 axios.post('reporte_marcas/getMarcaList').then(response => {
-                    console.log(response.data);
                     this.marcaList = response.data;
                 }).catch(error => {
                     this.$root.show_message('error', 'Oops! Algo salió mal');
@@ -109,6 +110,10 @@
                 });
             },
 
+            recordatorio_mensualidad : function(celular, mes){
+                var texto       = "Hola, nos gustaría recordarte que está pendiente el pago de la mensualidad de *"+ this.getMonthYear(mes) +"* \n\n ¡Muchas gracias! ";
+                window.open("https://web.whatsapp.com/send?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+            },
         },
     }
 </script>

@@ -22,7 +22,7 @@ class MensualidadController extends Controller{
 
     public function getData(){
         $months = [];
-        foreach (CarbonPeriod::create(Carbon::parse('2019-10-01'), '1 month', Carbon::today()) as $month) {
+        foreach (CarbonPeriod::create(Carbon::parse('2019-11-01'), '1 month', Carbon::today()) as $month) {
             array_unshift($months, $month->format('Y-m-d'));
         }
 
