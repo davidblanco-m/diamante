@@ -7,23 +7,46 @@
     
     <v-card>
 
+        <v-card-title class="pa-0">
+
+            <v-select
+                filled
+                hide-details
+                :items="[
+                    { value: '*', text: 'Todas' },
+                    { value: 'pago_pendiente', text: 'Con Pago Pendiente' },
+                    { value: 'mensualidad_pendiente', text: 'Con Mensualidad Pendiente' },
+                ]"
+                item-text="text"
+                item-value="value"
+                v-model="type"
+                @change="filtered_marcaList()"
+                label="Tipo"
+            ></v-select>
+
+        </v-card-title>
+
         <v-simple-table class="elevation-1">
             <thead>
                 <tr>
                     <th>Marca</th>
-                    <th>Nombre del Responsable</th>
                     <th>Fecha Ingreso</th>
-                    <th>Celular</th>
+                    <th style="width: 25%;">Comentarios</th>
                     <th class="text-center">Pagos</th>
                     <th class="text-center">Mensualidad</th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="item in marcaList" :key="item.id_marca">
-                    <td>{{item.marca}}</td>
-                    <td>{{item.nombre_responsable}}</td>
-                    <td>{{item.created_at | date_format}}</td>
-                    <td>{{item.celular}}</td>
+                <tr v-for="item in filtered_marcaList()" :key="item.id_marca">
+                    <td>
+                        {{item.marca}}
+                        <small style="display: block;" class="grey--text text--darken-1">{{item.nombre_responsable}}</small>
+                    </td>
+                    <td>
+                        {{item.created_at | date_format}}
+                        <small style="display: block;" class="grey--text text--darken-1" v-show="item.plan == 'normal'">Mensualidad: ${{item.mensualidad}}</small>
+                    </td>
+                    <td>{{item.comentarios}}</td>
                     <td class="text-center">
                         
                         <span v-for="row in item.pagos.slice().reverse()" :key="row.cont" class="mr-1">
@@ -34,7 +57,7 @@
 
                                         <v-icon small color="green" v-show="row.status=='pagado'">check_circle</v-icon>
                                         <v-icon small color="gray" v-show="row.status=='sin_venta'">cancel</v-icon>
-                                        <v-icon small color="red" v-show="row.status=='no_pagado'">warning</v-icon>
+                                        <v-icon small color="red" v-show="row.status=='no_pagado'" @click="recordatorio_pago(item.celular, row.descripcion)">warning</v-icon>
 
                                     </span>
                                 </template>
@@ -86,6 +109,7 @@
     export default {
         data(){
             return {
+                type            : '*',
                 marcaList       : [],
             }
         },
@@ -99,6 +123,40 @@
                 return date ? moment(date, 'YYYY-MM-DD').format('MMMM YYYY') : '';
             },
 
+            filtered_marcaList : function(){
+                var output = [];
+                
+                if(this.type == '*'){
+
+                    output = this.marcaList;
+
+                }else if(this.type == 'pago_pendiente'){
+
+                    this.marcaList.forEach((row) => {
+                        var found = row.pagos.filter(obj => obj.status=='no_pagado')[0];
+                        
+                        if(found !== undefined){
+                            output.push(row);
+                        }
+                    });
+
+                }else if(this.type == 'mensualidad_pendiente'){
+
+                    this.marcaList.forEach((row) => {
+                        if(row.plan !== 'porcentaje'){ // solo aplica para plan normal
+                            var found = row.mensualidades.filter(obj => obj.status=='no_pagado')[0];
+                            
+                            if(found !== undefined){
+                                output.push(row);
+                            }
+                        }
+                    });
+
+                }
+
+                return output;
+            },
+
             getMarcaList : function(){
                 this.$root.block_ui();
                 axios.post('reporte_marcas/getMarcaList').then(response => {
@@ -110,9 +168,24 @@
                 });
             },
 
+            recordatorio_pago : function(celular, quincena){
+                var WhatsAppUrl = 'https://web.whatsapp.com/send';
+                if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
+                    WhatsAppUrl = 'https://api.whatsapp.com/send'; 
+                }
+
+                var texto       = "Hola, nos gustaría recordarte que tenemos pendiente entregarte el pago de *"+ quincena +"*, favor de pasar lo antes posible a punto diamante. \n\n ¡Muchas gracias! ";
+                window.open(WhatsAppUrl+"?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+            },
+
             recordatorio_mensualidad : function(celular, mes){
+                var WhatsAppUrl = 'https://web.whatsapp.com/send';
+                if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
+                    WhatsAppUrl = 'https://api.whatsapp.com/send'; 
+                }
+
                 var texto       = "Hola, nos gustaría recordarte que está pendiente el pago de la mensualidad de *"+ this.getMonthYear(mes) +"* \n\n ¡Muchas gracias! ";
-                window.open("https://web.whatsapp.com/send?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+                window.open(WhatsAppUrl+"?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             },
         },
     }

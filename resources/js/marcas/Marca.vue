@@ -195,6 +195,9 @@
 	        },
 
 	        saveMarca : function(){
+
+                console.log(this.marca)
+
 	            if (this.$refs.marcaForm.validate()) {
 	                this.$root.block_ui();
 	                axios.post(this.saveUrl, {

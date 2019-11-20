@@ -289,6 +289,11 @@
             },
 
             enviar_comprobante : function(){
+                var WhatsAppUrl = 'https://web.whatsapp.com/send';
+                if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
+                    WhatsAppUrl = 'https://api.whatsapp.com/send'; 
+                }
+
                 var responsable = this.pago_marca.marca.nombre_responsable;
                 var celular     = this.pago_marca.marca.celular;
                 var finicial    = this.formattedDateWithoutYear(this.pago_marca.pago.fecha_inicial);
@@ -297,7 +302,7 @@
                 var fentregado  = Vue.filter('datetime_format')(this.pago_marca.created_at);
 
                 var texto       = "Hola "+responsable+"!\n\n La quincena del *"+finicial+"* al *"+ffinal+"* vendiste un total de *$"+total+"*\n\n El cual te fue entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
-                window.open("https://web.whatsapp.com/send?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+                window.open(WhatsAppUrl+"?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             }
 
         },
