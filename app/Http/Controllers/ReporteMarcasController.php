@@ -187,7 +187,7 @@ class ReporteMarcasController extends Controller{
 
         }else{ // si no es el mes actual, entonces definitivamente tiene que pagar
             
-            if(Carbon::parse($month)->gt(Carbon::parse($fecha_ingreso))){ // revisar si el mes es mayor a la fecha en la que ingresó (luego sale que debe meses en los que aun no entraba a la tienda)
+            if(Carbon::parse($month)->gte(Carbon::parse($fecha_ingreso)->firstOfMonth())){ // revisar si el mes es mayor o igual al mes en el que ingresó (luego sale que debe meses en los que aun no entraba a la tienda)
                 $output = true;    
             }else{
                 $output = false;
