@@ -29,6 +29,7 @@
         <v-simple-table class="elevation-1">
             <thead>
                 <tr>
+                    <th></th>
                     <th>Marca</th>
                     <th>Fecha Ingreso</th>
                     <th style="width: 25%;">Comentarios</th>
@@ -38,6 +39,23 @@
             </thead>
             <tbody>
                 <tr v-for="item in filtered_marcaList()" :key="item.id_marca">
+                    <td>
+                        <button type="button" class="mr-0 ml-0 v-btn v-btn--icon v-btn--round theme--light v-size--default" @click="go_to_pagos(item.id_marca)">
+                            <span class="v-btn__content">
+                                <!--<i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">send</i>-->
+                                P
+                            </span>
+                        </button> 
+
+                        &nbsp;
+                        
+                        <button type="button" class="mr-0 ml-0 v-btn v-btn--icon v-btn--round theme--light v-size--default" @click="go_to_mensualidad(item.id_marca)" v-show="item.plan !== 'porcentaje'">
+                            <span class="v-btn__content">
+                                <!--<i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">send</i>-->
+                                M
+                            </span>
+                        </button> 
+                    </td>
                     <td>
                         {{item.marca}}
                         <small style="display: block;" class="grey--text text--darken-1">{{item.nombre_responsable}}</small>
@@ -176,6 +194,20 @@
 
                 var texto       = "Hola, nos gustaría recordarte que tenemos pendiente entregarte el pago de *"+ quincena +"*, favor de pasar lo antes posible a punto diamante. \n\n ¡Muchas gracias! ";
                 window.open(WhatsAppUrl+"?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+            },
+
+            go_to_pagos : function(marca){
+                var url     = window.location.href;
+                var urlBase = url.substring(0, url.lastIndexOf('/')+1);
+
+                window.open(urlBase+"pagos?marca="+marca, '_blank')  
+            },
+
+            go_to_mensualidad : function(marca){
+                var url     = window.location.href;
+                var urlBase = url.substring(0, url.lastIndexOf('/')+1);
+
+                window.open(urlBase+"mensualidad?marca="+marca, '_blank')  
             },
 
             recordatorio_mensualidad : function(celular, mes){

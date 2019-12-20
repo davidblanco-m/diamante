@@ -137,6 +137,7 @@
     export default {
         data(){
             return {
+                default_id_marca        : '',
                 currentMarca            : '',
                 marcaList               : [],
                 currentPago             : '',
@@ -156,6 +157,9 @@
             Global.$on('getData', () => {
                 this.getData();
             });
+
+            var url                 = new URL(window.location.href);
+            this.default_id_marca   = url.searchParams.get("marca");
         },
 
         methods: {
@@ -171,6 +175,12 @@
 
                     if(this.pagoList.length > 0){
                         this.currentPago = this.pagoList[0];
+                    }
+
+                    if(this.default_id_marca != ''){ // set default
+                        var found               = this.marcaList.filter((obj) => { return obj.id_marca+'' === this.default_id_marca+''; })[0];
+                        this.currentMarca       = found !== undefined ? found : '';
+                        this.default_id_marca   = '';
                     }
 
                     this.getPagoMarca();
