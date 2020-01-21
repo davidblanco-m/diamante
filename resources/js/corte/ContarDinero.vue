@@ -8,7 +8,7 @@
         </v-btn>
     </div>
 	
-	<v-dialog v-model="dialog" width="840px">
+	<v-dialog v-model="dialog" width="840px" persistent>
 	    <v-card>
 	        <v-card-title class="grey lighten-4 py-4 title">Contar dinero</v-card-title>
 	        
