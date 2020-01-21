@@ -69,7 +69,6 @@
                     </tbody>
                 </v-simple-table>
 
-
             </v-col>
             <v-col cols="12" sm="12" md="6">
 
@@ -106,6 +105,8 @@
                         </tr>
                     </tbody>
                 </v-simple-table>
+
+                <contar-dinero :dinero="dinero"></contar-dinero>
 
             </v-col>
         </v-row>
