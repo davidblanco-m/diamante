@@ -153,6 +153,9 @@
 
 	        abrirConteo : function(){
 
+	        	// Reiniciar cantidad extra
+	        	this.extra = 0;
+
 	        	// Reinciar denominaciones y conteo
 	        	this.denominaciones = [{importe:500, conteo:''}, {importe:200, conteo:''}, {importe:100, conteo:''}, {importe:50, conteo:''}, {importe:20, conteo:''}, {importe:10, conteo:''}, {importe:5, conteo:''}, {importe:2, conteo:''}, {importe:1, conteo:''}, {importe:.5, conteo:''} ];
 
