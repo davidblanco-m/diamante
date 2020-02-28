@@ -94,19 +94,10 @@
         @endif
 
         @if (Auth::user()->role == 'admin')
-            <v-list-item onclick="window.location.href = 'pagos';" @click="">
+            <v-list-item onclick="window.location.href = 'pagos_y_mensualidad';" @click="">
                 <v-list-item-action><v-icon>money</v-icon></v-list-item-action>
                 <v-list-item-content>
-                    <v-list-item-title>Pagos</v-list-item-title>
-                </v-list-item-content>
-            </v-list-item>
-        @endif
-
-        @if (Auth::user()->role == 'admin')
-            <v-list-item onclick="window.location.href = 'mensualidad';" @click="">
-                <v-list-item-action><v-icon>calendar_today</v-icon></v-list-item-action>
-                <v-list-item-content>
-                    <v-list-item-title>Mensualidad</v-list-item-title>
+                    <v-list-item-title>Pagos y Mensualidad</v-list-item-title>
                 </v-list-item-content>
             </v-list-item>
         @endif

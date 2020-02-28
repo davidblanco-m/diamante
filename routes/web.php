@@ -91,21 +91,17 @@ Route::post('reporte_ventas/getVentaMarcaDetalle', 'ReporteVentasController@getV
 
 /* PAGOS */
 
-Route::get('pagos', 'PagosController@pagos')->name('pagos');
-Route::post('pagos/getData', 'PagosController@getData');
-Route::post('pagos/getPagoMarca', 'PagosController@getPagoMarca');
-Route::post('pagos/getVenta', 'PagosController@getVenta');
-Route::post('pagos/getPagoList', 'PagosController@getPagoList');
-Route::post('pagos/deletePago', 'PagosController@deletePago');
-Route::post('pagos/insertPago', 'PagosController@insertPago');
-Route::post('pagos/pagar', 'PagosController@pagar');
-
-/* MENSUDALIDAD */
-
-Route::get('mensualidad', 'MensualidadController@mensualidad')->name('mensualidad');
-Route::post('mensualidad/getData', 'MensualidadController@getData');
-Route::post('mensualidad/getMensualidad', 'MensualidadController@getMensualidad');
-Route::post('mensualidad/pagar', 'MensualidadController@pagar');
+Route::get('pagos_y_mensualidad', 'PagosYMensualidadController@pagos_y_mensualidad')->name('pagos_y_mensualidad');
+Route::post('pagos_y_mensualidad/getData', 'PagosYMensualidadController@getData');
+Route::post('pagos_y_mensualidad/getMarcaResumen', 'PagosYMensualidadController@getMarcaResumen');
+Route::post('pagos_y_mensualidad/getPagoMarca', 'PagosYMensualidadController@getPagoMarca');
+Route::post('pagos_y_mensualidad/getVenta', 'PagosYMensualidadController@getVenta');
+Route::post('pagos_y_mensualidad/getPagoList', 'PagosYMensualidadController@getPagoList');
+Route::post('pagos_y_mensualidad/deletePago', 'PagosYMensualidadController@deletePago');
+Route::post('pagos_y_mensualidad/insertPago', 'PagosYMensualidadController@insertPago');
+Route::post('pagos_y_mensualidad/pagar', 'PagosYMensualidadController@pagar');
+Route::post('pagos_y_mensualidad/getMensualidad', 'PagosYMensualidadController@getMensualidad');
+Route::post('pagos_y_mensualidad/pagarMensualidad', 'PagosYMensualidadController@pagarMensualidad');
 
 /* REPORTE MARCAS */
 

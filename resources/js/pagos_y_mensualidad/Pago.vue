@@ -132,7 +132,7 @@
 
 	        getPagoList : function(id_marca){
 	            this.$root.block_ui();
-	            axios.post('pagos/getPagoList').then(response => {
+	            axios.post('pagos_y_mensualidad/getPagoList').then(response => {
 
 	            	this.pagoList 		= response.data;
 	               	this.pago  			= { 
@@ -154,7 +154,7 @@
 	        deletePago : function(id_pago){
 	            if(confirm("¿Estás seguro?")){
 	                this.$root.block_ui();
-	                axios.post('pagos/deletePago', {
+	                axios.post('pagos_y_mensualidad/deletePago', {
 	                    id_pago : id_pago
 	                }).then(response => {
 	                    this.pagoList       = response.data;
@@ -176,7 +176,7 @@
 
 	        insertPago : function(){
 	            this.$root.block_ui();
-	            axios.post('pagos/insertPago', {
+	            axios.post('pagos_y_mensualidad/insertPago', {
 	                'pago'       : this.pago,
 	            }).then(response => {
 	            	

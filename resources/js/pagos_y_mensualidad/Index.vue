@@ -1,0 +1,195 @@
+<template>
+<div>
+
+    <h1>Pagos y Mensualidades</h1>
+
+    <br>
+
+<!-- 
+/* ====================================================================== *
+        MARCA LIST
+ * ====================================================================== */
+-->
+    
+    <v-row>
+        <v-col class="grow">
+            <v-combobox 
+                outlined
+                hide-details
+                v-model="currentMarca" 
+                :items="marcaList" 
+                item-text="marca" 
+                label="Marca" 
+                @change="refreshResumen(); refreshTab();"
+            >
+            </v-combobox>
+        </v-col>
+        <v-col class="grow">
+            <marca-resumen v-show="currentMarca!='' && currentMarca!=null"></marca-resumen>
+        </v-col>
+    </v-row>
+
+    <br><br>
+    <v-divider></v-divider>
+    <br><br>
+
+    <v-alert :value="true" color="info" icon="info" outlined v-show="currentMarca=='' || currentMarca==null">
+        Selecciona una marca
+    </v-alert>
+
+    <div v-show="currentMarca!='' && currentMarca!=null">
+
+    <!-- 
+    /* ====================================================================== *
+            TABS
+     * ====================================================================== */
+    -->
+
+        <v-row>
+            <v-col md="8" sm="6">
+
+                <v-tabs v-model="tab" @change="refreshTab()" background-color="grey lighten-4">
+                    <v-tab>Pagos</v-tab>
+                    <v-tab>Mensualidad</v-tab>
+                </v-tabs>
+
+            </v-col>
+            <v-col md="4" sm="6" v-show="tab==0">
+
+                <v-combobox 
+                    class="mt-1"
+                    dense
+                    outlined
+                    hide-details
+                    v-model="currentPago" 
+                    :items="pagoList" 
+                    item-text="descripcion" 
+                    label="Pago" 
+                    @change="refreshTab()"
+                >
+                </v-combobox>
+
+            </v-col>
+            <v-col md="4" sm="6" v-show="tab==1">
+
+                <v-combobox 
+                    class="mt-1"
+                    dense
+                    outlined
+                    hide-details
+                    v-model="currentMonth" 
+                    :items="monthList" 
+                    label="Mensualidad" 
+                    @change="refreshTab()"
+                >
+                    <template v-slot:selection="data">
+                        {{ getMonthYear(data.item) }}
+                    </template>
+                    <template v-slot:item="data">
+                        {{ getMonthYear(data.item) }} 
+                    </template>
+                </v-combobox>
+
+            </v-col>
+        </v-row>
+
+        <br>
+
+    <!-- 
+    /* ====================================================================== *
+            PAGOS O MENSUALIDAD
+     * ====================================================================== */
+    -->
+
+        <pagos v-show="tab==0"></pagos>
+        <pago v-show="tab==0"></pago>
+        <mensualidad v-show="tab==1"></mensualidad>
+
+    </div>
+
+</div>
+</template>
+
+<script>
+    export default {
+        data(){
+            return {
+                default_id_marca        : '',
+                currentMarca            : '',
+                marcaList               : [],
+                tab                     : 0, // 0 or 1 (pagos o mensualidad)
+
+                currentPago             : '',
+                pagoList                : [],
+                currentMonth            : '',
+                monthList               : [],
+
+                pago_marca              : '',
+                venta                   : [],
+                total_tarjeta           : 0,
+                total_efectivo          : 0,
+                total                   : 0,
+            }
+        },
+
+        mounted() {
+            this.getData();
+
+            Global.$on('getData', () => {
+                this.getData();
+            });
+
+            var url                 = new URL(window.location.href);
+            this.default_id_marca   = url.searchParams.get("marca");
+        },
+
+        methods: {
+            getMonthYear : function(date){
+                return date ? moment(date, 'YYYY-MM-DD').format('MMMM YYYY') : '';
+            },
+
+            getData : function(){
+                this.$root.block_ui();
+                axios.post('pagos_y_mensualidad/getData').then(response => {
+                    this.marcaList      = response.data['marcaList'];
+                    this.pagoList       = response.data['pagoList'];
+                    this.monthList      = response.data['monthList'];
+                    
+                    if(this.pagoList.length > 0){
+                        this.currentPago = this.pagoList[0];
+                    }
+
+                    if(this.monthList.length > 0){
+                        this.currentMonth = this.monthList[0];
+                    }
+
+                    if(this.default_id_marca != ''){ // set default
+                        var found               = this.marcaList.filter((obj) => { return obj.id_marca+'' === this.default_id_marca+''; })[0];
+                        this.currentMarca       = found !== undefined ? found : '';
+                        this.default_id_marca   = '';
+                    }
+
+                    this.refreshResumen();
+                    this.refreshTab();
+                }).catch(error => {
+                    this.$root.show_message('error', 'Oops! Algo salió mal');
+                }).then(() => {
+                    this.$root.unblock_ui();
+                });
+            },
+
+            refreshResumen : function(){
+                Global.$emit('getMarcaResumen', this.currentMarca);
+            },
+
+            refreshTab : function(){
+                if(this.tab == 0){
+                    Global.$emit('getPagoMarca', this.currentMarca, this.currentPago);
+                }else if(this.tab == 1){
+                    Global.$emit('getMensualidad', this.currentMarca, this.currentMonth);
+                }
+            }
+
+        },
+    }
+</script>

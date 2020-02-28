@@ -32,39 +32,20 @@ class ReporteMarcasController extends Controller{
         $cont           = 0;
 
         foreach ($pagoList as $row_pago) {
-        	$marcas_con_venta = $this->get_marcas_con_venta($row_pago->fecha_inicial, $row_pago->fecha_final); // marcas que tuvieron venta en la fecha de pago actual
+        	$marcas_con_venta = pagos_hlpr_get_marcas_con_venta($row_pago->fecha_inicial, $row_pago->fecha_final); // marcas que tuvieron venta en la fecha de pago actual
 
             foreach ($marcaList as $row_marca) {
                 $cont++;
 
-            	$pagado 	= $this->esta_pagado($row_marca->id_marca, $row_pago->id_pago, $pagoMarcaList);
-            	$status 	= '';
-
-	            if($pagado){
-	                $status = 'pagado';
-	            }else{
-
-	            	if($this->tiene_venta($row_marca->id_marca, $marcas_con_venta)){
-	            		$status = 'no_pagado';
-	            	}else{
-	            		$status = 'sin_venta';
-	            	}
-
-	            }
-
-	            $pagos 		= isset($row_marca->pagos) ? $row_marca->pagos : [];
-            	$pagos[] 	= [
-				                'id'            => $cont,
-				                'descripcion'   => $row_pago->descripcion,
-				                'status'        => $status,
-				            ];
-	            $row_marca->pagos = $pagos;
+                $pagos              = isset($row_marca->pagos) ? $row_marca->pagos : [];
+                $pagos[]            = pagos_hlpr_get_pago($cont, $row_marca->id_marca, $row_pago, $pagoMarcaList, $marcas_con_venta);
+                $row_marca->pagos   = $pagos;
             }
         }
 
     /* AGREGAR MENSUALIDADES A LA LISTA DE MARCAS */    
 
-    $months             = $this->get_months(); // trae los últimos 5 meses
+    $months             = mensualidad_hlpr_get_months(); // trae los últimos 5 meses
     $mensualidadList    = Mensualidad::whereIn('fecha', $months)->with('marca')->get(); // trae todos las mensualidades realizadas en los ultimos 5 meses
     $cont               = 0;
 
@@ -73,28 +54,9 @@ class ReporteMarcasController extends Controller{
         foreach ($marcaList as $row_marca) {
             $cont++;
 
-            $pagado     = $this->mensualidad_pagada($row_marca->id_marca, $month, $mensualidadList);
-            $status     = '';
-
-            if($pagado){
-                $status = 'pagado';
-            }else{
-
-                if($this->ya_le_toca_pagar($month, $row_marca->created_at)){
-                    $status = 'no_pagado';
-                }else{
-                    $status = 'aun_no_le_toca';
-                }
-
-            }
-
-            $mensualidades      = isset($row_marca->mensualidades) ? $row_marca->mensualidades : [];
-            $mensualidades[]    = [
-                                    'id'            => $cont, 
-                                    'descripcion'   => $month,
-                                    'status'        => $status,
-                                ];
-            $row_marca->mensualidades = $mensualidades;
+            $mensualidades              = isset($row_marca->mensualidades) ? $row_marca->mensualidades : [];
+            $mensualidades[]            = mensualidad_hlpr_get_mensualidad($cont, $row_marca->id_marca, $row_marca->created_at, $month, $mensualidadList);
+            $row_marca->mensualidades   = $mensualidades;
         }
 
     }
@@ -107,17 +69,6 @@ class ReporteMarcasController extends Controller{
 /* ====================================================================== *
         FUNCIONES PARA AGREGAR PAGOS A LAS MARCAS
  * ====================================================================== */   
-
-    public function esta_pagado($id_marca, $id_pago, $pagoMarcaList){
-        $found = false;
-        foreach ($pagoMarcaList as $row) {
-            if($row->id_pago == $id_pago && $row->id_marca == $id_marca){
-                $found = true;
-            }
-        }
-
-        return $found;
-    }
 
     public function get_marcas_con_venta($from, $till){
         $from_date = Carbon::parse($from)->startOfDay();
@@ -135,6 +86,17 @@ class ReporteMarcasController extends Controller{
         ", [$from_date, $till_date]);
 
         return $output;
+    }
+
+    public function esta_pagado($id_marca, $id_pago, $pagoMarcaList){
+        $found = false;
+        foreach ($pagoMarcaList as $row) {
+            if($row->id_pago == $id_pago && $row->id_marca == $id_marca){
+                $found = true;
+            }
+        }
+
+        return $found;
     }
 
     public function tiene_venta($id_marca, $marcas_con_venta){
