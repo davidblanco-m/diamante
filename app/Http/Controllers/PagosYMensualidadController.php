@@ -164,23 +164,33 @@ class PagosYMensualidadController extends Controller{
  * ====================================================================== */    
 
     public function getMensualidad(){
-        $test = Mensualidad::where('fecha', request('fecha'))->where('id_marca', request('id_marca'))->with('marca')->first();
+        $mensualidad = Mensualidad::where('fecha', request('fecha'))->where('id_marca', request('id_marca'))->with('marca')->first();
 
-        if($test){ // revisar si el pago ya existe
-            return $test;
-        }else{
-            return '';
+        if(!$mensualidad){ // revisar si el pago ya existe
+            $mensualidad = '';
         }
+
+         return [
+            'mensualidad'   => $mensualidad,
+            'marca'         => Marca::find(request('id_marca'))
+        ];
     }
 
     public function pagarMensualidad(){
         $mensualidad = request('mensualidad');
 
-        $test = Mensualidad::where('fecha', request('fecha'))->where('id_marca', request('id_marca'))->first();
+        $test = Mensualidad::where('fecha', request('fecha'))->where('id_marca', $mensualidad['id_marca'])->first();
         if($test){ // revisar si el pago ya existe
             return "Este pagó ya fue realizado anteriormente";
         }else{
             Mensualidad::create($mensualidad);
+
+            // Se debe hacer el ajuste al pagar la mensualidad 
+            $marca = Marca::find($mensualidad['id_marca']);
+            if(!$marca->ajuste){
+                $marca->ajuste = true;
+                $marca->save();
+            }
         }
     }
 

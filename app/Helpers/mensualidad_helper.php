@@ -49,7 +49,8 @@
 
         if(Carbon\Carbon::parse($month)->format('Y-m') === Carbon\Carbon::today()->format('Y-m')){ // si es el mes actual revisar si ya le toca pagar
         
-            if( (float)Carbon\Carbon::today()->format('d') >= (float)Carbon\Carbon::parse($fecha_ingreso)->format('d') ){
+            //if( (float)Carbon\Carbon::today()->format('d') >= (float)Carbon\Carbon::parse($fecha_ingreso)->format('d') ){
+            if( (float)Carbon\Carbon::today()->format('d') >= 8 ){ // si ya es 8 del mes o mas ya tiene que pagar
                 $output = true;
             }else{
                 $output = false;

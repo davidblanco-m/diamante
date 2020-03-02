@@ -12,7 +12,7 @@
 -->
     
     <v-row>
-        <v-col class="grow">
+        <v-col md="6" sm="12" cols="12">
             <v-combobox 
                 outlined
                 hide-details
@@ -24,14 +24,14 @@
             >
             </v-combobox>
         </v-col>
-        <v-col class="grow">
-            <marca-resumen v-show="currentMarca!='' && currentMarca!=null"></marca-resumen>
+        <v-col md="6" sm="12" cols="12" v-show="currentMarca!='' && currentMarca!=null">
+            <marca-resumen></marca-resumen>
         </v-col>
     </v-row>
 
-    <br><br>
+    <br>
     <v-divider></v-divider>
-    <br><br>
+    <br>
 
     <v-alert :value="true" color="info" icon="info" outlined v-show="currentMarca=='' || currentMarca==null">
         Selecciona una marca
@@ -46,7 +46,7 @@
     -->
 
         <v-row>
-            <v-col md="8" sm="6">
+            <v-col md="8" sm="6" cols="12">
 
                 <v-tabs v-model="tab" @change="refreshTab()" background-color="grey lighten-4">
                     <v-tab>Pagos</v-tab>
@@ -54,25 +54,26 @@
                 </v-tabs>
 
             </v-col>
-            <v-col md="4" sm="6" v-show="tab==0">
+            <v-col md="4" sm="6" cols="12" v-show="tab==0">
 
-                <v-combobox 
+                <v-select 
                     class="mt-1"
                     dense
                     outlined
                     hide-details
                     v-model="currentPago" 
+                    return-object
                     :items="pagoList" 
                     item-text="descripcion" 
                     label="Pago" 
                     @change="refreshTab()"
                 >
-                </v-combobox>
+                </v-select>
 
             </v-col>
             <v-col md="4" sm="6" v-show="tab==1">
 
-                <v-combobox 
+                <v-select 
                     class="mt-1"
                     dense
                     outlined
@@ -88,7 +89,7 @@
                     <template v-slot:item="data">
                         {{ getMonthYear(data.item) }} 
                     </template>
-                </v-combobox>
+                </v-select>
 
             </v-col>
         </v-row>

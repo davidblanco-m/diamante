@@ -95,6 +95,7 @@
             </template>
 
             <template v-slot:item.tarjeta="{ item }">
+
                 <v-tooltip top>
                     <template v-slot:activator="{ on }">
                         <span v-on="on">
@@ -103,10 +104,24 @@
                     </template>
                     <span>${{ item.tarjeta | number_format }}</span>
                 </v-tooltip>
+
             </template>
 
             <template v-slot:item.efectivo_tarjeta="{ item }">
-                ${{ item.efectivo_tarjeta | number_format }}
+                
+                <v-tooltip top>
+                    <template v-slot:activator="{ on }">
+                        <span v-on="on">
+                            ${{ item.efectivo_tarjeta | number_format }}
+                        </span>
+                    </template>
+                    <span>
+                        Marca: {{ item.parte_marca | number_format }}
+                        <br>
+                        PD: {{ item.parte_pd | number_format }}
+                    </span>
+                </v-tooltip>
+                
             </template>
 
 	        <template v-slot:body.append>
@@ -176,9 +191,17 @@
                     this.venta          = [];
 
                     output.forEach((row) => {
-                        var found       = this.venta.filter(obj => obj.id_marca+"" == row.id_marca+"")[0];
-                        var tarjeta     = row.tarjeta ? parseFloat(row.importe) : 0;
-                        var efectivo    = !row.tarjeta ? parseFloat(row.importe) : 0;
+                        var found               = this.venta.filter(obj => obj.id_marca+"" == row.id_marca+"")[0];
+                        var tarjeta             = row.tarjeta ? parseFloat(row.importe) : 0;
+                        var efectivo            = !row.tarjeta ? parseFloat(row.importe) : 0;
+                        var efectivo_tarjeta    = (tarjeta * 0.95) + efectivo;
+                        var parte_marca         = efectivo_tarjeta;
+                        var parte_pd            = 0;
+
+                        if(row.plan == 'porcentaje'){
+                            parte_marca     = ( efectivo_tarjeta * (100-parseFloat(row.mensualidad)) ) / 100;
+                            parte_pd        = ( efectivo_tarjeta * parseFloat(row.mensualidad) ) / 100;
+                        }
 
                         var cantidad    = parseFloat(row.cantidad);
 
@@ -186,11 +209,14 @@
                             var new_obj = {
                                 'id_marca'          : row.id_marca,
                                 'marca'             : row.marca,
+                                'plan'              : row.plan,
                                 'cantidad'          : cantidad,
                                 'tarjeta'           : tarjeta,
                                 'tarjeta95'         : tarjeta * 0.95,
                                 'efectivo'          : efectivo,
-                                'efectivo_tarjeta'  : (tarjeta * 0.95) + efectivo
+                                'efectivo_tarjeta'  : efectivo_tarjeta,
+                                'parte_marca'       : parte_marca,
+                                'parte_pd'          : parte_pd,
                             };
 
                             this.venta.push(new_obj);
@@ -199,7 +225,7 @@
                             found.tarjeta           += tarjeta;
                             found.tarjeta95         += tarjeta * 0.95;
                             found.efectivo          += efectivo;
-                            found.efectivo_tarjeta  += (tarjeta * 0.95) + efectivo;
+                            found.efectivo_tarjeta  += efectivo_tarjeta;
                         }
                     });
 

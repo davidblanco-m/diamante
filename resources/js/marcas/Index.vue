@@ -29,6 +29,8 @@
                 <tr>
                     <th>Marca</th>
                     <th>Nombre del Responsable</th>
+                    <th>Fecha Ingreso</th>
+                    <th class="text-center">Ajuste</th>
                     <th>Celular</th>
                     <th>Acciones</th>
                 </tr>
@@ -37,6 +39,14 @@
                 <tr v-for="item in marcaList" :key="item.id_marca">
                     <td>{{item.marca}}</td>
                     <td>{{item.nombre_responsable}}</td>
+                    <td>
+                        {{item.created_at | date_format}}
+                        <small style="display: block;" class="grey--text text--darken-1" v-show="item.plan == 'normal'">Mensualidad: ${{item.mensualidad}}</small>
+                    </td>
+                    <td class="text-center">
+                        <v-icon small color="green" v-show="item.ajuste">check_circle</v-icon>
+                        <v-icon small color="red" v-show="!item.ajuste">cancel</v-icon>
+                    </td>
                     <td>{{item.celular}}</td>
                     <td>
                         <v-btn icon @click="editDescuento(item.id_marca)" class="mr-0 ml-0">

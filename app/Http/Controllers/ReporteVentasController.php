@@ -26,6 +26,8 @@ class ReporteVentasController extends Controller{
             select 
                 m.id_marca,
                 m.marca,
+                m.plan,
+                m.mensualidad,
                 exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
                 /*count(*) as cantidad,*/
                 sum( if(vc.naturaleza='C', 1, -1) * (cantidad) ) as cantidad,

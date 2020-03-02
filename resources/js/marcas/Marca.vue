@@ -92,8 +92,12 @@
                             ></v-text-field>
                         </v-col>
 
-                        <v-col cols="12" sm="12" md="6">
+                        <v-col cols="12" sm="12" md="3">
                             <v-switch v-model="marca.status" label="Estado"></v-switch>
+                        </v-col>
+
+                        <v-col cols="12" sm="12" md="3">
+                            <v-switch v-model="marca.ajuste" label="Ajuste de Mensualidad"></v-switch>
                         </v-col>
 
                         <v-col cols="12" sm="12" md="6">
