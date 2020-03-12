@@ -61,6 +61,15 @@ Route::get('bajas', 'BajasController@bajas')->name('bajas');
 Route::post('bajas/getProductoStock', 'BajasController@getProductoStock');
 Route::post('bajas/baja', 'BajasController@baja');
 
+/* APARTADOS */
+
+Route::get('apartados', 'ApartadosController@apartados')->name('apartados');
+Route::post('apartados/getData', 'ApartadosController@getData');
+Route::post('apartados/insertApartado', 'ApartadosController@insertApartado');
+Route::post('apartados/getApartado', 'ApartadosController@getApartado');
+Route::post('apartados/updateApartado', 'ApartadosController@updateApartado');
+Route::post('apartados/deleteApartado', 'ApartadosController@deleteApartado');
+
 /* CORTE */
 
 Route::get('corte', 'CorteController@corte')->name('corte');
@@ -72,7 +81,7 @@ Route::post('corte/cerrarCorte', 'CorteController@cerrarCorte');
 
 Route::get('ventas', 'VentasController@ventas')->name('ventas');
 Route::post('ventas/getCorte', 'VentasController@getCorte');
-Route::post('ventas/getProductoStock', 'VentasController@getProductoStock');
+Route::post('ventas/getCargo', 'VentasController@getCargo');
 Route::post('ventas/saveVenta', 'VentasController@saveVenta');
 Route::post('ventas/getLogCargoList', 'VentasController@getLogCargoList');
 

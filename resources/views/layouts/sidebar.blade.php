@@ -9,7 +9,7 @@
 
     <v-list dense>
 
-        @if (Auth::user()->role == 'admin')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin')
             <v-subheader class="grey--text text--darken-1">MARCAS Y PRODUCTOS</v-subheader>
         @endif
         
@@ -22,7 +22,7 @@
             </v-list-item>
         @endif
         
-        @if (Auth::user()->role == 'admin')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero-admin')
             <v-list-item onclick="window.location.href = 'productos';" @click="">
                 <v-list-item-action><v-icon>storage</v-icon></v-list-item-action>
                 <v-list-item-content>
@@ -31,7 +31,7 @@
             </v-list-item>
         @endif
 
-        @if (Auth::user()->role == 'admin')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero-admin')
             <v-list-item onclick="window.location.href = 'bajas';" @click="">
                 <v-list-item-action><v-icon>arrow_downward</v-icon></v-list-item-action>
                 <v-list-item-content>
@@ -49,11 +49,20 @@
             </v-list-item>
         @endif
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin') 
+            <v-list-item onclick="window.location.href = 'apartados';" @click="">
+                <v-list-item-action><v-icon>assignment_turned_in</v-icon></v-list-item-action>
+                <v-list-item-content>
+                    <v-list-item-title>Apartados</v-list-item-title>
+                </v-list-item-content>
+            </v-list-item>
+        @endif
+
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin')
             <v-subheader class="grey--text text--darken-1">VENTAS</v-subheader>
         @endif
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin')
             <v-list-item onclick="window.location.href = 'corte';" @click="">
                 <v-list-item-action><v-icon>attach_money</v-icon></v-list-item-action>
                 <v-list-item-content>
@@ -62,7 +71,7 @@
             </v-list-item>
         @endif
         
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin')
             <v-list-item onclick="window.location.href = 'ventas';" @click="">
                 <v-list-item-action><v-icon>shopping_cart</v-icon></v-list-item-action>
                 <v-list-item-content>
@@ -71,11 +80,11 @@
             </v-list-item>
         @endif
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin')
             <v-subheader class="grey--text text--darken-1">REPORTES</v-subheader>
         @endif
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero')
+        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin')
             <v-list-item onclick="window.location.href = 'ventas_del_dia';" @click="">
                 <v-list-item-action><v-icon>today</v-icon></v-list-item-action>
                 <v-list-item-content>

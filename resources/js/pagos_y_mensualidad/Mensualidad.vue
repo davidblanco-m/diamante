@@ -214,13 +214,13 @@
                 }
 
                 var responsable = this.mensualidad.marca.nombre_responsable;
-                var celular     = this.mensualidad.marca.celular;
+                var celular     = this.mensualidad.marca.celular_pais + this.mensualidad.marca.celular;
                 var mes    		= this.getMonthYear(this.mensualidad.fecha);
                 var total       = Vue.filter('number_format')(this.mensualidad.mensualidad);
                 var fentregado  = Vue.filter('datetime_format')(this.mensualidad.created_at);
 
                 var texto       = "Hola "+responsable+"!\n\n Pagaste la cantidad *$"+total+"* por la mensualidad de *"+mes+"*\n\n Esta transacción fue realizada el *"+fentregado+"* \n\n ¡Nos alegra contar contigo! \n\n _Este es un comprobante de pago de mensualidad_ ";
-                window.open(WhatsAppUrl+"?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+                window.open(WhatsAppUrl+"?phone="+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             }
 
         },

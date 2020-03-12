@@ -24,6 +24,7 @@
                         outlined
                         readonly
                         v-on="on"
+                        dense
                         hide-details
                     ></v-text-field>
                 </template>
@@ -43,6 +44,7 @@
                         outlined
                         readonly
                         v-on="on"
+                        dense
                         hide-details
                     ></v-text-field>
                 </template>
@@ -51,14 +53,16 @@
         </v-col>
 
         <v-col class="grow">
-            <v-combobox 
+            <v-autocomplete 
                 :items="marcaList" 
                 item-text="marca" 
                 outlined
                 hide-details
                 label="Marca"
                 v-model="marca"
-            ></v-combobox>
+                :return-object="true"
+                dense
+            ></v-autocomplete>
         </v-col>
 
         <v-col class="grow">

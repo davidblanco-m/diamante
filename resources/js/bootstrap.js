@@ -79,6 +79,42 @@
        	}
     });
 
+    // unmask values (like the phone)
+
+    Vue.mixin({
+        data: function() {
+            return {
+                
+            }
+        },
+        methods: {
+            unmask : function(maskedValue, mask){
+
+                if(maskedValue == '' || maskedValue == null) return '';
+                
+                let defaultTokens = ['#', 'X', 'S', 'A', 'a', '!'];
+                let unmaskedValue = '';
+                let isToken;
+
+                for(let i=0; i<maskedValue.length; i++){
+                    isToken = false;
+                    for(let j=0; j<defaultTokens.length; j++){
+                        if (mask[i] == defaultTokens[j]){
+                            isToken = true;
+                        }
+                    }
+
+                    if (isToken){
+                        unmaskedValue += maskedValue[i];
+                    }
+                }
+
+                return unmaskedValue;
+
+            },
+        }
+
+    });
  
 /* ====================================================================== *
         FILTERS

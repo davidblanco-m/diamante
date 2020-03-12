@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 use App\Venta;
 use App\ProductoStock;
+use App\Producto;
 use App\LogStock;
 use App\Corte;
 use DB;
@@ -15,7 +16,7 @@ class VentasDelDiaController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin,cajero');
+        $this->middleware('role:admin,cajero,cajero-admin');
     }
 
     public function ventas_del_dia(){
@@ -106,26 +107,31 @@ class VentasDelDiaController extends Controller{
 
             $msg = '';
             foreach ($venta->venta_cargo_list->toArray() as $row) {
-                
-                // check if cbarra already exists in another product
+                $producto = Producto::where('id_producto', $row['id_producto'])->first();
 
-                $test       = ProductoStock::where('id_producto', '!=', $row['id_producto'])->where('cbarra', $row['cbarra'])->first();
-                if($test){
-                    $msg    = "No se puede regresar  porque el codigo de barra ".$row['cbarra']." ya lo tiene otro producto diferente";
-                    break;
+                if($producto->maneja_stock){ // regresar existencia solo si el producto tiene stock, si no, pues no se hace nada
+
+                    // check if cbarra already exists in another product
+
+                    $test       = ProductoStock::where('id_producto', '!=', $row['id_producto'])->where('cbarra', $row['cbarra'])->first();
+                    if($test){
+                        $msg    = "No se puede regresar  porque el codigo de barra ".$row['cbarra']." ya lo tiene otro producto diferente";
+                        break;
+                    }
+
+                    // save producto stock
+
+                    ProductoStock::create([
+                        'id_producto_stock'     => null,
+                        'id_producto'           => $row['id_producto'],
+                        'cbarra'                => $row['cbarra'],
+                    ]);
+
+                    // save log
+
+                    $this->log($row['id_producto'], 'Alta', 'Regresar Existencia Por Devolución', $row['cbarra']);
+
                 }
-
-                // save producto stock
-
-                ProductoStock::create([
-                    'id_producto_stock'     => null,
-                    'id_producto'           => $row['id_producto'],
-                    'cbarra'                => $row['cbarra'],
-                ]);
-
-                // save log
-
-                $this->log($row['id_producto'], 'Alta', 'Regresar Existencia Por Devolución', $row['cbarra']);
             }
 
             /* COMMIT OR ROLLBACK */

@@ -13,16 +13,17 @@
     
     <v-row>
         <v-col md="6" sm="12" cols="12">
-            <v-combobox 
+            <v-autocomplete 
                 outlined
                 hide-details
                 v-model="currentMarca" 
                 :items="marcaList" 
                 item-text="marca" 
                 label="Marca" 
+                :return-object="true"
                 @change="refreshResumen(); refreshTab();"
             >
-            </v-combobox>
+            </v-autocomplete>
         </v-col>
         <v-col md="6" sm="12" cols="12" v-show="currentMarca!='' && currentMarca!=null">
             <marca-resumen></marca-resumen>

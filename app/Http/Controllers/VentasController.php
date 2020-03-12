@@ -20,7 +20,7 @@ class VentasController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin,cajero');
+        $this->middleware('role:admin,cajero,cajero-admin');
     }
     
     public function ventas(){
@@ -32,46 +32,73 @@ class VentasController extends Controller{
     }
 
 /* ====================================================================== *
-        GET PRODUCTO STOCK
+        GET CARGO
  * ====================================================================== */    
 
-    public function getProductoStock(){
-    	$output 	= '';
-    	$found 		= ProductoStock::
-                        where('cbarra', request('cbarra'))
-                        ->whereNotIn('id_producto_stock', request('currentProductoStockList'))
-                        ->with('producto.marca')
-                        ->first();
+    public function getCargo(){
+        $output             = '';
+        $found              = false;
+        $id_producto_stock  = null;
+        $cbarra             = '';
 
-    	if($found){
+        $productoStock  = ProductoStock::where('cbarra', request('cbarra'))
+                            ->whereNotIn('id_producto_stock', request('currentProductoStockList'))
+                            ->with('producto.marca')
+                            ->first();
+
+        $producto       = Producto::where('cbarra', request('cbarra'))
+                            ->with('marca')
+                            ->first();
+
+        if($productoStock){ // se encontró el cbarra en stock
+            $found              = true;
+            $producto           = $productoStock->producto;
+            $id_producto_stock  = $productoStock->id_producto_stock;
+            $cbarra             = $productoStock->cbarra;
+        }else if($producto){ // se encontró el cbarra en el producto (cuando no maneja stock)
+            $found              = true;
+            $id_producto_stock  = 0;
+            $cbarra             = $producto->cbarra;
+        }
+
+        if($found){
 
             // Descuentos de la marca
-            $marcaDescuentoList = MarcaDescuento::where('id_marca', $found->producto->id_marca)->get();
+            $marcaDescuentoList = MarcaDescuento::where('id_marca', $producto->id_marca)->get();
 
             // Guardar busqueda
-            $corte      =  Corte::whereNull('fecha_cerrar')->first();
+            $corte      = Corte::whereNull('fecha_cerrar')->first();
             $logCargo   = LogCargo::create([
                 'id_corte'          => $corte->id_corte,
-                'id_producto_stock' => $found->id_producto_stock,
-                'id_producto'       => $found->id_producto,
-                'cbarra'            => $found->cbarra,
-                'nombre'            => $found->producto->nombre,
-                'descripcion'       => $found->producto->descripcion,
-                'precio'            => $found->producto->precio,
+                'id_producto_stock' => $id_producto_stock,
+                'id_producto'       => $producto->id_producto,
+                'cbarra'            => $cbarra,
+                'nombre'            => $producto->nombre,
+                'descripcion'       => $producto->descripcion,
+                'precio'            => $producto->precio,
                 'id_user'           => Auth::id(),
             ]);
 
-            // Output
             $output = [
-                'productoStock'         => $found,
+                'id_producto_stock'     => $id_producto_stock,
                 'id_log_cargo'          => $logCargo->id_log_cargo,
-                'marcaDescuentoList'    => $marcaDescuentoList
+                'id_producto'           => $producto->id_producto,
+                'cbarra'                => $cbarra,
+                'nombre'                => $producto->nombre,
+                'descripcion'           => $producto->descripcion,
+                'marca'                 => $producto->marca->marca,
+                'cantidad'              => 1,
+                'importe'               => $producto->precio,
+                'descuento'             => 0,
+                'naturaleza'            => 'C',
+                'marcaDescuentoList'    => $marcaDescuentoList,
             ];
-    	}else{
-    		$output = 'No se encontró existencia de: '.request('cbarra');
-    	}
 
-    	return $output;
+        }else{
+            $output = 'No se encontró existencia de: '.request('cbarra');
+        }
+
+        return $output;
     }
 
 /* ====================================================================== *
@@ -101,12 +128,15 @@ class VentasController extends Controller{
 
             $msg = '';
             foreach (request('ventaCargoList') as $row) {
-                $found      = ProductoStock::where('cbarra', $row['cbarra'])->with('producto')->first();
+                $productoStock      = ProductoStock::where('cbarra', $row['cbarra'])->with('producto')->first();
+                $producto           = Producto::where('cbarra', $row['cbarra'])->first();
 
-                $this->log($found->id_producto, 'Venta', 'Se vendió en el corte '.$corte->id_corte, $found->cbarra);
+                if($productoStock){ // tiene stock
+                    $this->log($productoStock->id_producto, 'Venta', 'Se vendió en el corte '.$corte->id_corte, $productoStock->cbarra);
 
-                if($found){
-                    $found->delete();
+                    $productoStock->delete();
+                }else if($producto){ // no tiene stock, asi que no se disminuye la existencia
+                    $this->log($producto->id_producto, 'Venta', 'Se vendió en el corte '.$corte->id_corte, $producto->cbarra);
                 }else{
                     $msg = 'No se encontró existencia de: '.$row['cbarra'];
                     break;

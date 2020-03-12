@@ -66,15 +66,28 @@
                                 </v-date-picker>
                             </v-dialog>
                         </v-col>
-                        
-                        <v-col cols="12" sm="12" md="6">
+
+                        <v-col cols="12" sm="12" md="2">
+                           <v-select
+                                :items="[
+                                    { value: '+52', text: 'MX' },
+                                    { value: '+1', text: 'USA' },
+                                ]"
+                                item-text="text"
+                                item-value="value"
+                                v-model="marca.celular_pais"
+                                label="Pais"
+                            ></v-select>
+                        </v-col>  
+
+                        <v-col cols="12" sm="12" md="4">
                             <v-text-field 
                                 v-model="marca.celular" 
-                                :rules="[required, maxChars]" 
+                                v-mask="mask"
+                                :rules="[required, maxChars, telefono]" 
                                 label="Celular" 
-                                :mask="'phone'"
                             ></v-text-field>
-                        </v-col>
+                        </v-col>   
                         
                         <v-col cols="12" sm="12" md="6">
                             <v-text-field 
@@ -136,6 +149,8 @@
 </template>
 
 <script>
+    import { mask } from 'vue-the-mask'
+
     export default {
         data(){
             return {
@@ -151,6 +166,8 @@
                 maxCharsLong        : v => !v || (!!v && v.length <= 800) || 'Debes escribir menos de 800 caracteres',
 		        email               : v => !!v && /.+@.+/.test(v) || 'El e-mail debe ser válido',
                 number              : v => !!v && ( !isNaN(v-parseFloat(v)) ) || 'Solo puedes ingresar números',
+                mask                : '(###)-###-####',
+                telefono            : v => (!!v && ( v.length == 14 || 'El teléfono debe tener 10 números')) || true,
             }
         },
 
@@ -199,9 +216,6 @@
 	        },
 
 	        saveMarca : function(){
-
-                console.log(this.marca)
-
 	            if (this.$refs.marcaForm.validate()) {
 	                this.$root.block_ui();
 	                axios.post(this.saveUrl, {

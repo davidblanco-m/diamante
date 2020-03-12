@@ -31,6 +31,7 @@
                     <th>Nombre del Responsable</th>
                     <th>Fecha Ingreso</th>
                     <th class="text-center">Ajuste</th>
+                    <th>País</th>
                     <th>Celular</th>
                     <th>Acciones</th>
                 </tr>
@@ -47,6 +48,7 @@
                         <v-icon small color="green" v-show="item.ajuste">check_circle</v-icon>
                         <v-icon small color="red" v-show="!item.ajuste">cancel</v-icon>
                     </td>
+                    <td>{{item.celular_pais}}</td>
                     <td>{{item.celular}}</td>
                     <td>
                         <v-btn icon @click="editDescuento(item.id_marca)" class="mr-0 ml-0">

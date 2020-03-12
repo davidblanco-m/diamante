@@ -48,7 +48,20 @@
             </td>
             <td class="text-right">${{ total_efectivo | number_format }}</td>
             <td class="text-right">${{ total_tarjeta | number_format }}</td>
-            <td class="text-right">${{ total | number_format }}</td>
+            <td class="text-right">
+                <v-tooltip top>
+                    <template v-slot:activator="{ on }">
+                        <span v-on="on">
+                            ${{ total | number_format }}
+                        </span>
+                    </template>
+                    <span>
+                        Marca: {{ total_parte_marca | number_format }}
+                        <br>
+                        PD: {{ total_parte_pd | number_format }}
+                    </span>
+                </v-tooltip>
+            </td>
         </template>
     </v-data-table>
     
@@ -81,6 +94,8 @@
                 total_tarjeta           : 0,
                 total_efectivo          : 0,
                 total                   : 0,
+                total_parte_marca       : 0,
+                total_parte_pd          : 0,
             }
         },
 
@@ -155,14 +170,21 @@
                         }
                     });
 
-                    this.total_efectivo   = 0;
-                    this.total_tarjeta    = 0;
-                    this.total            = 0;
+                    this.total_efectivo     = 0;
+                    this.total_tarjeta      = 0;
+                    this.total              = 0;
                     this.venta.forEach((row) => {
                         this.total_efectivo   += parseFloat(row.efectivo);
                         this.total_tarjeta    += parseFloat(row.tarjeta95);
                         this.total            += parseFloat(row.efectivo_tarjeta);
                     });
+
+                    this.total_parte_marca         = this.total;
+                    this.total_parte_pd            = 0;
+                    if(this.currentMarca.plan == 'porcentaje'){
+                        this.total_parte_marca     = ( this.total * (100-parseFloat(this.currentMarca.mensualidad)) ) / 100;
+                        this.total_parte_pd        = ( this.total * parseFloat(this.currentMarca.mensualidad) ) / 100;
+                    }
                 }).catch(error => {
                     this.$root.show_message('error', 'Oops! Algo salió mal');
                 }).then(() => {
@@ -182,7 +204,7 @@
                         id_marca    : this.currentMarca.id_marca,
                         efectivo    : this.total_efectivo,
                         tarjeta     : this.total_tarjeta,
-                        total       : this.total,
+                        total       : this.total_parte_marca,
                     };
 
                     this.$root.block_ui();
@@ -214,14 +236,14 @@
                 }
 
                 var responsable = this.pago_marca.marca.nombre_responsable;
-                var celular     = this.pago_marca.marca.celular;
+                var celular     = this.pago_marca.marca.celular_pais + this.pago_marca.marca.celular;
                 var finicial    = this.formattedDateWithoutYear(this.pago_marca.pago.fecha_inicial);
                 var ffinal      = Vue.filter('date_format')(this.pago_marca.pago.fecha_final);
                 var total       = Vue.filter('number_format')(this.pago_marca.total);
                 var fentregado  = Vue.filter('datetime_format')(this.pago_marca.created_at);
 
                 var texto       = "Hola "+responsable+"!\n\n La quincena del *"+finicial+"* al *"+ffinal+"* vendiste un total de *$"+total+"*\n\n El cual te fue entregado el *"+fentregado+"* \n\n ¡Nos alegra que seas parte de nuestro equipo! \n\n _Este es un comprobante de pago_ ";
-                window.open(WhatsAppUrl+"?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+                window.open(WhatsAppUrl+"?phone="+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             }
 
         },

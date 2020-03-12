@@ -23,21 +23,33 @@
 
                         <v-col cols="12" sm="12" md="6">
                             <v-text-field 
-                                v-model="producto.descripcion" 
-                                label="Descripción" 
-                            ></v-text-field>
-                        </v-col>
-
-                        <v-col cols="12" sm="12" md="6">
-                            <v-text-field 
                                 v-model="producto.precio" 
                                 :rules="[required, maxChars]" 
                                 label="Precio" 
                             ></v-text-field>
                         </v-col>
 
-                        <v-col cols="12" sm="12" md="6">
+                        <v-col cols="12" sm="12" md="12">
+                            <v-text-field 
+                                v-model="producto.descripcion" 
+                                label="Descripción" 
+                            ></v-text-field>
+                        </v-col>
+
+                        <v-col cols="12" sm="12" md="3">
                             <v-switch v-model="producto.status" label="Status"></v-switch>
+                        </v-col>
+
+                        <v-col cols="12" sm="12" md="3">
+                            <v-switch v-model="producto.maneja_stock" label="¿Maneja Stock?"></v-switch>
+                        </v-col>
+
+                        <v-col cols="12" sm="12" md="6" v-if="!producto.maneja_stock">
+                            <v-text-field 
+                                v-model="producto.cbarra" 
+                                :rules="[required, maxChars]" 
+                                label="Código de Barra Único" 
+                            ></v-text-field>
                         </v-col>
                     </v-row>
                 </v-container>
@@ -79,7 +91,7 @@
 
         methods: {
 	        newProducto : function(){
-	            this.producto  	= { status : true, id_marca: this.marca.id_marca };
+	            this.producto  	= { status : true, maneja_stock : true, id_marca: this.marca.id_marca };
 	            this.dialog     = true;
 	            this.saveUrl   	= 'productos/insertProducto';
 
@@ -108,18 +120,31 @@
 
 	        saveProducto : function(){
 	            if (this.$refs.productoForm.validate()) {
+
+                    if(this.producto.maneja_stock){
+                       this.producto.cbarra = ''; 
+                    }
+
 	                this.$root.block_ui();
 	                axios.post(this.saveUrl, {
 	                    'producto' : this.producto
 	                }).then(response => {
-	                    this.dialog    = false;
-	                    Global.$emit('getProductoList');
 
-                        if(this.saveUrl == 'productos/insertProducto'){
-                            Global.$emit('addProductoStock', response.data);
+                        if(response.data == 'cbarra_exists'){
+                            this.$root.show_message('error', 'El código de barra ya lo tiene otro producto diferente');
+                        }else{
+
+                            this.dialog    = false;
+                            Global.$emit('getProductoList');
+
+                            if(this.saveUrl == 'productos/insertProducto' && this.producto.maneja_stock){
+                                Global.$emit('addProductoStock', response.data);
+                            }
+
+                            this.$root.show_message('success', 'El producto fue guardado correctamente');
+
                         }
 
-	                    this.$root.show_message('success', 'El producto fue guardado correctamente');
 	                }).catch(error => {
 	                    this.$root.show_message('error', 'Oops! Algo salió mal');
 	                }).then(() => {

@@ -15,7 +15,7 @@ class CorteController extends Controller{
 
     public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin,cajero');
+        $this->middleware('role:admin,cajero,cajero-admin');
     }
     
     public function corte(){

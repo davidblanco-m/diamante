@@ -11,16 +11,17 @@
  * ====================================================================== */
 -->
     
-    <v-combobox 
+    <v-autocomplete 
         v-model="currentMarca" 
         :items="marcaList" 
         item-text="marca" 
         label="Marca" 
         outlined
         hide-details
+        :return-object="true"
         @change="getProductoList()"
     >
-    </v-combobox>
+    </v-autocomplete>
 
     <br>
 
@@ -73,8 +74,9 @@
                 { text: 'Nombre', value: 'nombre', width: '25%' },
                 { text: 'Descripción', value: 'descripcion', width: '35%' },
                 { text: 'Precio', value: 'precio' },
+                { text: '¿Maneja Stock?', value: 'maneja_stock', align: 'center'},
                 { text: 'Existencia', value: 'existencia', align: 'center' },
-                { text: 'Acciones', value: 'acciones', align: 'center', sortable: false },
+                { text: 'Acciones', value: 'acciones', align: 'right', sortable: false },
             ]"
             :items="productoList"
             :search="search"
@@ -82,26 +84,41 @@
             :sort-desc="true"
             hide-default-footer
             disable-pagination
+            :mobile-breakpoint="0"
         >
+            <template v-slot:item.nombre="{ item }">
+                <div>{{ item.nombre }}</div>
+                <small v-show="!item.maneja_stock">cbarra: {{item.cbarra}}</small>
+            </template>
+
+            <template v-slot:item.maneja_stock="{ item }">
+                <v-chip color="green" small dark v-show="item.maneja_stock">
+                    Si
+                </v-chip>
+                <v-chip color="blue" small dark v-show="!item.maneja_stock">
+                    No
+                </v-chip>
+            </template>
+
             <template v-slot:item.existencia="{ item }">
                 {{ item.producto_stock_list.length }}
             </template>
 
             <template v-slot:item.acciones="{ item }">
                 <div class="text-no-wrap">
-                    <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="getProductoStock(item.id_producto)">
+                    <button v-if="item.maneja_stock" type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="getProductoStock(item.id_producto)">
                         <span class="v-btn__content">
                             <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">list_alt</i>
                         </span>
                     </button> 
 
-                    <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="addProductoStock(item.id_producto)">
+                    <button v-if="item.maneja_stock" type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="addProductoStock(item.id_producto)">
                         <span class="v-btn__content">
                             <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">cloud_upload</i>
                         </span>
                     </button> 
 
-                    <button type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="removeProductoStock(item.id_producto)">
+                    <button v-if="item.maneja_stock" type="button" class="mr-0 ml-0 v-btn v-btn--flat v-btn--icon v-btn--round theme--light v-size--default" @click="removeProductoStock(item.id_producto)">
                         <span class="v-btn__content">
                             <i aria-hidden="true" class="v-icon notranslate material-icons theme--light" style="font-size: 16px;">cloud_download</i>
                         </span>

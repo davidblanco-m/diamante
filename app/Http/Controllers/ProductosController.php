@@ -17,7 +17,7 @@ class ProductosController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin');
+        $this->middleware('role:admin,cajero-admin');
     }
 
     public function productos(){
@@ -29,8 +29,14 @@ class ProductosController extends Controller{
  * ====================================================================== */    
     
     public function getData(){
+        $query  = Marca::where('status', true);
+
+        if(Auth::user()->role !== 'admin'){
+            $query->whereNotIn('id_marca', [1, 2, 111, 54, 39, 116, 120]); // Da Accesorios, Lantana, Ambar, Planti, Elle, Lentes de sol
+        }
+
         return [
-            'marcaList'         => Marca::where('status', true)->orderBy('marca', 'DESC')->get(),
+            'marcaList'         => $query->orderBy('marca', 'DESC')->get(),
         ];
     }
 
@@ -48,9 +54,16 @@ class ProductosController extends Controller{
     }
     
     public function insertProducto(){
-        $producto = Producto::create(request('producto'));
 
-        return $producto->id_producto;
+        $new_producto = request('producto');
+
+        if( $new_producto['cbarra'] != '' && $this->check_if_cbarra_exists('', $new_producto['cbarra']) ){
+            return 'cbarra_exists';
+        }else{
+            $producto = Producto::create($new_producto);
+            return $producto->id_producto;
+        }
+
     }
 
     public function getProducto(){
@@ -58,7 +71,28 @@ class ProductosController extends Controller{
     }
 
     public function updateProducto(){
-        return Producto::where('id_producto', request('producto')['id_producto'])->update(request('producto'));
+        $new_producto = request('producto');
+
+        if( $new_producto['cbarra'] != '' && $this->check_if_cbarra_exists($new_producto['id_producto'], $new_producto['cbarra']) ){
+            return 'cbarra_exists';
+        }else{
+
+            try{
+                DB::beginTransaction();
+
+                if(!$new_producto['maneja_stock']){ // Si no tiene stock y tiene registros en la table producto_stock entonces eliminar de ahí
+                    ProductoStock::where('id_producto', $new_producto['id_producto'])->delete();
+                }
+
+                // Actualizar producto
+                $producto = Producto::where('id_producto', $new_producto['id_producto'])->update($new_producto);
+
+                DB::commit();
+            }catch(\Exception $e){       
+                DB::rollback();
+                abort(500, $e->getMessage());
+            }
+        }
     }
 
     public function deleteProducto(){
@@ -86,6 +120,22 @@ class ProductosController extends Controller{
         }
     }
 
+    public function check_if_cbarra_exists($id_producto, $cbarra){
+        $cbarra_found   = false;
+        
+        $test = ProductoStock::where('id_producto', '!=', $id_producto)->where('cbarra', $cbarra)->first();
+        if($test){ // check if cbarra already exists in another product
+            $cbarra_found = true;
+        }
+
+        $test = Producto::where('id_producto', '!=', $id_producto)->where('cbarra', $cbarra)->first();
+        if($test){ // check if cbarra already exists in another product
+            $cbarra_found = true;
+        }
+
+        return $cbarra_found;
+    }
+
 /* ====================================================================== *
         STOCK OF A PRODUCT
  * ====================================================================== */    
@@ -105,8 +155,7 @@ class ProductosController extends Controller{
             foreach (request('productoStockList') as $row) {
                 $row['id_producto_stock'] = null;
 
-                $test = ProductoStock::where('id_producto', '!=', request('id_producto'))->where('cbarra', $row['cbarra'])->first();
-                if($test){ // check if cbarra already exists in another product
+                if( $this->check_if_cbarra_exists(request('id_producto'), $row['cbarra']) ){ // check if cbarra already exists in another product
                     $cbarra_found = $row['cbarra'];
                     break;
                 }
@@ -120,7 +169,7 @@ class ProductosController extends Controller{
 
             if($cbarra_found){
                 DB::rollback();
-                return "El codigo de barra $cbarra_found ya lo tiene otro producto diferente";
+                return "El código de barra $cbarra_found ya lo tiene otro producto diferente";
             }else{
                 DB::commit();
             }

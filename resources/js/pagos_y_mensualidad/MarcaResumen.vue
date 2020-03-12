@@ -20,7 +20,7 @@
 
                                     <v-icon small color="green" v-show="row.status=='pagado'">check_circle</v-icon>
                                     <v-icon small color="gray" v-show="row.status=='sin_venta'">cancel</v-icon>
-                                    <v-icon small color="red" v-show="row.status=='no_pagado'" @click="recordatorio_pago(currentMarca.celular, row.descripcion)">warning</v-icon>
+                                    <v-icon small color="red" v-show="row.status=='no_pagado'" @click="recordatorio_pago(currentMarca.celular_pais + currentMarca.celular, row.descripcion)">warning</v-icon>
 
                                 </span>
                             </template>
@@ -45,7 +45,7 @@
 
                                         <v-icon small color="green" v-show="row.status=='pagado'">check_circle</v-icon>
                                         <v-icon small color="gray" v-show="row.status=='aun_no_le_toca'">cancel</v-icon>
-                                        <v-icon small color="red" v-show="row.status=='no_pagado'" @click="recordatorio_mensualidad(currentMarca.celular, row.descripcion)">warning</v-icon>
+                                        <v-icon small color="red" v-show="row.status=='no_pagado'" @click="recordatorio_mensualidad(currentMarca.celular_pais + currentMarca.celular, row.descripcion)">warning</v-icon>
 
                                     </span>
                                 </template>
@@ -118,7 +118,7 @@
                 }
 
                 var texto       = "Hola, nos gustaría recordarte que tenemos pendiente entregarte el pago de *"+ quincena +"*, favor de pasar lo antes posible a punto diamante. \n\n ¡Muchas gracias! ";
-                window.open(WhatsAppUrl+"?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+                window.open(WhatsAppUrl+"?phone="+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             },
 
             recordatorio_mensualidad : function(celular, mes){
@@ -128,7 +128,7 @@
                 }
 
                 var texto       = "Hola, nos gustaría recordarte que está pendiente el pago de la mensualidad de *"+ this.getMonthYear(mes) +"* \n\n ¡Muchas gracias! ";
-                window.open(WhatsAppUrl+"?phone=+52"+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+                window.open(WhatsAppUrl+"?phone="+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             },
 
         },

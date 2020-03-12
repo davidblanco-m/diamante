@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"> 
     
     @auth
-        @if (Auth::user()->role == 'cajero')
+        @if (Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin')
             <style scoped>
                 .marca_producto,
                 .ventas_por_marca,

@@ -361,7 +361,7 @@
 
         	addProducto : function(){
         		this.$root.block_ui();
-	            axios.post('ventas/getProductoStock', {
+	            axios.post('ventas/getCargo', {
 	                cbarra 						: this.cbarra,
 	                currentProductoStockList 	: this.getCurrentProductoStockList()
 	            }).then(response => {
@@ -370,26 +370,11 @@
 	                	this.$root.show_message('error', response.data);
 	                	this.cbarra = '';
 	                }else{
-	                	var producto_stock 	= response.data.productoStock;
+	                	var new_cargo = response.data;
 
-	                	var new_cargo 		= {
-		                	'id_producto_stock' 	: producto_stock.id_producto_stock,
-		                	'id_log_cargo' 			: response.data.id_log_cargo, 
-		                	'id_venta_cargo' 		: this.current_id_venta_cargo * -1,
-		                	'id_producto' 			: producto_stock.id_producto,
-		                	'cbarra' 				: producto_stock.cbarra,
-		                	'imagen_url'			: producto_stock.producto.imagen_url,
-		                	'nombre' 				: producto_stock.producto.nombre,
-		                	'descripcion' 			: producto_stock.producto.descripcion,
-		                	'marca' 				: producto_stock.producto.marca.marca,
-		                	'cantidad' 				: 1,
-		                	'importe' 				: producto_stock.producto.precio,
-		                	'descuento' 			: 0,
-		                	'naturaleza' 			: 'C',
-		                	'marcaDescuentoList'  	: response.data.marcaDescuentoList,
-		                };
+	                	new_cargo['id_venta_cargo'] = this.current_id_venta_cargo * -1; // this one is not set
 
-		                this.ventaCargoList.unshift(new_cargo);
+		                this.ventaCargoList.unshift(response.data);
 		                this.current_id_venta_cargo++;
 		                this.cbarra = '';
 	                }
