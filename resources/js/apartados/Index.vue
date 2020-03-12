@@ -27,7 +27,7 @@
                             :items="[
                                 { value: 'activo', text: 'Activos' },
                                 { value: 'entregado', text: 'Entregados' },
-                                { value: 'inactivo', text: 'Inactivos' },
+                                { value: 'desactivado', text: 'Desactivados' },
                             ]"
                             item-text="text"
                             item-value="value"
