@@ -19,4 +19,8 @@ class LoginController extends Controller{
         return 'username'; //or return the field which you want to use.
     }
 
+    public function showLoginForm(){
+        return view('login.login');
+    }
+
 }

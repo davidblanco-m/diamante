@@ -84,6 +84,9 @@
         },
 
         mounted() {
+            Global.$on('newProducto', () => {
+                this.newProducto();
+            });
             Global.$on('editProducto', (id_producto) => {
             	this.editProducto(id_producto);
             });

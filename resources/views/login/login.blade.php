@@ -38,7 +38,7 @@
                             <div class="mt-12">
                                 Contáctanos: <a href="{{ env('STORE_CONTACT') }}" target="_blank">{{ env('STORE_NAME') }}</a>
                                 <br>
-                                © Diamante
+                                Punto Diamante © 2020 Todos los derechos reservados.
                             </div>
                         </v-card-text>
                     </v-card>

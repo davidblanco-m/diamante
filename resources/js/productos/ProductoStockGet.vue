@@ -3,7 +3,7 @@
 
 	<v-dialog v-model="dialog" width="500px">
         <v-card>
-            <v-card-title class="grey lighten-4 py-4 title">Existencia Actual</v-card-title>
+            <v-card-title class="grey lighten-4 py-4 title">Existencia Actual <br>{{current_producto.nombre}} | ${{current_producto.precio}}</v-card-title>
             
             <v-container>
                 <v-simple-table>
@@ -38,6 +38,7 @@
             return {
             	dialog     					: false,
 		        current_id_product       	: '',
+                current_producto            : '',
 		        productoStockList       	: [],
             }
         },
@@ -56,7 +57,8 @@
 	            axios.post('productos/getProductoStockList', {
 	                id_producto : id_producto
 	            }).then(response => {
-	                this.productoStockList 	= response.data;
+                    this.current_producto   = response.data['producto']
+	                this.productoStockList 	= response.data['productoStockList'];
 	                this.dialog        		= true;
 	            }).catch(error => {
 	                this.$root.show_message('error', 'Oops! Algo salió mal');

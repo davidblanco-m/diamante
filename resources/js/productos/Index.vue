@@ -11,17 +11,36 @@
  * ====================================================================== */
 -->
     
-    <v-autocomplete 
-        v-model="currentMarca" 
-        :items="marcaList" 
-        item-text="marca" 
-        label="Marca" 
-        outlined
-        hide-details
-        :return-object="true"
-        @change="getProductoList()"
-    >
-    </v-autocomplete>
+    <v-row>
+        <v-col class="grow">
+            <v-autocomplete 
+                v-model="currentMarca" 
+                :items="marcaList" 
+                item-text="marca" 
+                label="Marca" 
+                outlined
+                hide-details
+                :return-object="true"
+                @change="getProductoList()"
+            >
+            </v-autocomplete>
+        </v-col>
+        <v-col class="grow" v-if="currentMarca!='' && currentMarca!=null">
+
+            <span class="marca_producto">
+                <v-text-field
+                    v-model.lazy="cbarra"
+                    append-icon="line_weight"
+                    label="Código de Barra"
+                    outlined
+                    hide-details
+                    ref="cbarra"
+                    @keyup.enter="searchProducto()"
+              ></v-text-field>
+          </span>
+
+        </v-col>
+    </v-row>
 
     <br>
 
@@ -82,9 +101,11 @@
             :search="search"
             :sort-by="'id_producto'"
             :sort-desc="true"
-            hide-default-footer
-            disable-pagination
             :mobile-breakpoint="0"
+            :items-per-page="20"
+            :footer-props="{
+              'items-per-page-options':[15, 20, 30, 50]
+            }"
         >
             <template v-slot:item.nombre="{ item }">
                 <div>{{ item.nombre }}</div>
@@ -158,10 +179,11 @@
             return {
                 currentMarca            : '',
                 marcaList               : [],
+                cbarra                  : '',
 
             	status       	         : 1,
                 search                   : '',
-		        productoList              : [],
+		        productoList             : [],
             }
         },
 
@@ -214,6 +236,34 @@
                     }).then(response => {
                         //this.search         = '';
                         this.productoList   = response.data;
+
+                        setTimeout(() => { this.$refs.cbarra.focus(); }, 200);
+                    }).catch(error => {
+                        this.$root.show_message('error', 'Oops! Algo salió mal');
+                    }).then(() => {
+                        this.$root.unblock_ui();
+                    });
+                }
+            },
+
+            searchProducto : function(){
+                if(this.currentMarca != '' && this.currentMarca != null){
+                    this.$root.block_ui();
+                    axios.post('productos/searchProducto', {
+                        'id_marca'  : this.currentMarca.id_marca,
+                        'cbarra'    : this.cbarra
+                    }).then(response => {
+                        if(typeof response.data === 'string'){
+                            if(response.data === 'new_producto'){
+                                Global.$emit('newProducto');
+                            }else{
+                                this.$root.show_message('error', response.data);
+                            }
+                        }else{
+                            Global.$emit('addProductoStock', response.data.id_producto);
+                        }
+                        
+                        this.cbarra = '';
                     }).catch(error => {
                         this.$root.show_message('error', 'Oops! Algo salió mal');
                     }).then(() => {

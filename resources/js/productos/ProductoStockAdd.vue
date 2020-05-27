@@ -3,25 +3,25 @@
 
 	<v-dialog v-model="dialog" width="500px">
         <v-card>
-            <v-card-title class="grey lighten-4 py-4 title">Agregar Existencia</v-card-title>
+            <v-card-title class="grey lighten-4 py-4 title">Agregar Existencia <br>{{current_producto.nombre}} | ${{current_producto.precio}}</v-card-title>
             
             <v-container>
                 
-                    <v-text-field ref="cbarra" v-model="cbarra" label="Código de Barra" @keyup.enter="newCbarra()"></v-text-field>
-                    
-                    <v-chip 
-                    	close 
-                    	@click:close="deleteCbarra(row.id_producto_stock)" 
-                    	v-for="row in productoStockList" 
-                    	v-bind:key="row.id_producto_stock" 
-                    	class="ma-1"
-                    >
-                        {{row.cbarra}}
-                    </v-chip>
+                <v-text-field ref="cbarra" v-model="cbarra" label="Código de Barra" @keyup.enter="newCbarra()"></v-text-field>
+                
+                <v-chip 
+                	close 
+                	@click:close="deleteCbarra(row.id_producto_stock)" 
+                	v-for="row in productoStockList" 
+                	v-bind:key="row.id_producto_stock" 
+                	class="ma-1"
+                >
+                    {{row.cbarra}}
+                </v-chip>
 
-                    <v-alert :value="true" color="info" icon="info" outlined v-if="productoStockList.length == 0">
-                        Escanea un código de barra
-                    </v-alert>
+                <v-alert :value="true" color="info" icon="info" outlined v-if="productoStockList.length == 0">
+                    Escanea un código de barra
+                </v-alert>
                     
             </v-container>
 
@@ -42,6 +42,7 @@
             return {
             	dialog     					: false,
 		        current_id_product       	: '',
+		        current_producto 			: '',
 		        cbarra           			: '',
 		        productoStockList       	: [],
 		        id_producto_stock 			: 1,
@@ -56,13 +57,25 @@
 
         methods: {
 	        addProductoStock : function(id_producto){
-	            this.current_id_product  	= id_producto;
-	            this.cbarra      			= '';
-	            this.dialog        			= true;
-	            this.productoStockList 		= [];
-	            this.id_producto_stock 		= 1;
+	        	this.$root.block_ui();
+	            axios.post('productos/getProducto', {
+	                id_producto : id_producto
+	            }).then(response => {
+	                this.current_producto       = response.data;
+	                
+	                this.current_id_product  	= id_producto;
+		            this.cbarra      			= '';
+		            this.dialog        			= true;
+		            this.productoStockList 		= [];
+		            this.id_producto_stock 		= 1;
 
-	            setTimeout(()=>{ this.$refs.cbarra.focus(); }, 200)
+		            setTimeout(()=>{ this.$refs.cbarra.focus(); }, 200)
+
+	            }).catch(error => {
+	                this.$root.show_message('error', 'Oops! Algo salió mal');
+	            }).then(() => {
+	                this.$root.unblock_ui();
+	            });
 	        },
 
 	        newCbarra : function(){

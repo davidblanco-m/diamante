@@ -13,7 +13,7 @@
 
 /* LOGIN ROUTES */
 
-Auth::routes();
+Auth::routes(['register' => false, 'reset' => false, 'confirm' => false, 'verify' => false]);
 
 /* INDEX ROUTES */
 
@@ -36,6 +36,7 @@ Route::post('marcas/saveMarcaDescuentoList', 'MarcasController@saveMarcaDescuent
 Route::get('productos', 'ProductosController@productos')->name('productos');
 Route::post('productos/getData', 'ProductosController@getData');
 Route::post('productos/getProductoList', 'ProductosController@getProductoList');
+Route::post('productos/searchProducto', 'ProductosController@searchProducto');
 Route::post('productos/insertProducto', 'ProductosController@insertProducto');
 Route::post('productos/getProducto', 'ProductosController@getProducto');
 Route::post('productos/updateProducto', 'ProductosController@updateProducto');

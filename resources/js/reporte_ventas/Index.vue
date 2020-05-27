@@ -226,6 +226,8 @@
                             found.tarjeta95         += tarjeta * 0.95;
                             found.efectivo          += efectivo;
                             found.efectivo_tarjeta  += efectivo_tarjeta;
+                            found.parte_marca       += parte_marca;
+                            found.parte_pd          += parte_pd;
                         }
                     });
 

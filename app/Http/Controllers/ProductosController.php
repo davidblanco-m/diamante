@@ -52,6 +52,38 @@ class ProductosController extends Controller{
             ->orderBy('nombre', 'DESC')
             ->get();
     }
+
+    public function searchProducto(){
+        $output         = '';
+        $productoStock  = ProductoStock::where('cbarra', request('cbarra'))
+                            ->with('producto.marca')
+                            ->first();
+        $producto       = Producto::where('cbarra', request('cbarra'))
+                            ->with('marca')
+                            ->first();
+
+        if($productoStock){ // se encontró el cbarra en stock
+            if($productoStock->producto->marca->id_marca."" !== request('id_marca').""){
+                $output     = 'El código de barras '.request('cbarra').' pertence a la marca: '.$productoStock->producto->marca->marca;
+            }
+
+            $producto           = $productoStock->producto;
+        }else if($producto){ // se encontró el cbarra en el producto (cuando no maneja stock)
+            if($producto->marca->id_marca."" !== request('id_marca').""){
+                $output     = 'El código de barras "'.request('cbarra').'" pertence a la marca: '.$producto->marca->marca;
+            }
+        }          
+
+        if($output === ''){
+            if($producto){
+                $output = $producto;
+            }else{
+                $output = 'new_producto';
+            }
+        }
+
+        return $output;
+    }
     
     public function insertProducto(){
 
@@ -141,9 +173,10 @@ class ProductosController extends Controller{
  * ====================================================================== */    
 
     public function getProductoStockList(){
-        return ProductoStock::
-            where('id_producto', request('id_producto'))
-            ->get();
+        return [
+            'producto'          => Producto::find(request('id_producto')),
+            'productoStockList' => ProductoStock::where('id_producto', request('id_producto'))->get(),
+        ];
     }
 
     public function insertProductoStockList(){
