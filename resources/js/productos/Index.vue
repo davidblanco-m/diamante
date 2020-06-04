@@ -253,14 +253,15 @@
                         'id_marca'  : this.currentMarca.id_marca,
                         'cbarra'    : this.cbarra
                     }).then(response => {
-                        if(typeof response.data === 'string'){
-                            if(response.data === 'new_producto'){
-                                Global.$emit('newProducto');
-                            }else{
-                                this.$root.show_message('error', response.data);
-                            }
+                        
+                        if(response.data['msg'] === 'new_producto'){
+                            Global.$emit('newProducto');
+                        }else if(response.data['msg'] === 'found_in_stock'){
+                            Global.$emit('addProductoStock', response.data['producto'].id_producto);
+                        }else if(response.data['msg'] === 'found_without_stock'){
+                            Global.$emit('editProducto', response.data['producto'].id_producto);
                         }else{
-                            Global.$emit('addProductoStock', response.data.id_producto);
+                            this.$root.show_message('error', response.data['msg']);
                         }
                         
                         this.cbarra = '';

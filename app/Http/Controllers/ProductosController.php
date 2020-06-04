@@ -54,7 +54,7 @@ class ProductosController extends Controller{
     }
 
     public function searchProducto(){
-        $output         = '';
+        $msg         = '';
         $productoStock  = ProductoStock::where('cbarra', request('cbarra'))
                             ->with('producto.marca')
                             ->first();
@@ -64,25 +64,25 @@ class ProductosController extends Controller{
 
         if($productoStock){ // se encontró el cbarra en stock
             if($productoStock->producto->marca->id_marca."" !== request('id_marca').""){
-                $output     = 'El código de barras '.request('cbarra').' pertence a la marca: '.$productoStock->producto->marca->marca;
+                $msg        = 'El código de barras '.request('cbarra').' pertence a la marca: '.$productoStock->producto->marca->marca;
+            }else{
+                $producto   = $productoStock->producto;
+                $msg        = 'found_in_stock';
             }
-
-            $producto           = $productoStock->producto;
         }else if($producto){ // se encontró el cbarra en el producto (cuando no maneja stock)
             if($producto->marca->id_marca."" !== request('id_marca').""){
-                $output     = 'El código de barras "'.request('cbarra').'" pertence a la marca: '.$producto->marca->marca;
-            }
-        }          
-
-        if($output === ''){
-            if($producto){
-                $output = $producto;
+                $msg        = 'El código de barras "'.request('cbarra').'" pertence a la marca: '.$producto->marca->marca;
             }else{
-                $output = 'new_producto';
+                $msg        = 'found_without_stock';
             }
-        }
+        }else{
+            $msg = 'new_producto';
+        }       
 
-        return $output;
+        return [
+            'msg'       => $msg,
+            'producto'  => $producto
+        ];
     }
     
     public function insertProducto(){
