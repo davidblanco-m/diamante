@@ -28,9 +28,9 @@
             <thead>
                 <tr>
                     <th>Marca</th>
-                    <th>Nombre del Responsable</th>
                     <th>Fecha Ingreso</th>
                     <th class="text-center">Ajuste</th>
+                    <th style="width: 25%;">Comentarios</th>
                     <th>País</th>
                     <th>Celular</th>
                     <th>Acciones</th>
@@ -38,16 +38,20 @@
             </thead>
             <tbody>
                 <tr v-for="item in marcaList" :key="item.id_marca">
-                    <td>{{item.marca}}</td>
-                    <td>{{item.nombre_responsable}}</td>
+                    <td>
+                        {{item.marca}}
+                        <small style="display: block;" class="grey--text text--darken-1">{{item.nombre_responsable}}</small>
+                    </td>
                     <td>
                         {{item.created_at | date_format}}
                         <small style="display: block;" class="grey--text text--darken-1" v-show="item.plan == 'normal'">Mensualidad: ${{item.mensualidad}}</small>
+                        <small style="display: block;" class="grey--text text--darken-1" v-show="item.plan == 'porcentaje'">Porcentaje: {{item.mensualidad}}%</small>
                     </td>
                     <td class="text-center">
                         <v-icon small color="green" v-show="item.ajuste">check_circle</v-icon>
                         <v-icon small color="red" v-show="!item.ajuste">cancel</v-icon>
                     </td>
+                    <td>{{item.comentarios}}</td>
                     <td>{{item.celular_pais}}</td>
                     <td>{{item.celular}}</td>
                     <td>

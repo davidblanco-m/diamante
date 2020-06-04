@@ -21,7 +21,7 @@ class MarcasController extends Controller{
     }
 
     public function getMarcaList(){
-        return Marca::where('status', request('status'))->orderBy('marca')->get();
+        return Marca::where('status', request('status'))->orderBy('plan', 'desc')->orderBy('marca')->get();
     }
     
     public function insertMarca(){

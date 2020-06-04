@@ -212,6 +212,7 @@
 
                     /* VENTA PD */
 
+                    this.pd_venta           = [];
                     this.pd_total_efectivo   = 0;
                     this.pd_total_tarjeta    = 0;
                     this.pd_total            = 0;
