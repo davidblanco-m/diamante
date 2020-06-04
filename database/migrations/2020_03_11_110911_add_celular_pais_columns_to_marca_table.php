@@ -14,7 +14,7 @@ class AddCelularPaisColumnsToMarcaTable extends Migration
     public function up()
     {
         Schema::table('marca', function (Blueprint $table) {
-            $table->string('celular_pais')->default('+52')->after('lugar_nacimiento');
+            $table->string('celular_pais')->default('52')->after('lugar_nacimiento');
         });
     }
 
