@@ -58,83 +58,43 @@
             </v-col>
 
             <v-col class="grow">
-                <v-btn color="info" class="ma-0" @click="getVentaPorMarca()">Actualizar</v-btn>
+                <v-btn color="info" class="ma-0" @click="getVenta()">Actualizar</v-btn>
             </v-col>
         </v-row>
 
     <!--
     /* ====================================================================== *
-            TABLE
+            VENTA
      * ====================================================================== */
     --> 
 
         <br>
 	
-		<v-data-table 
-	         :headers="[
-	            { text: 'Marca', value: 'marca' },
-	            { text: 'Cantidad', value: 'cantidad', align: 'right' },
-                { text: 'Efectivo', value: 'efectivo', align: 'right' },
-                { text: 'Tarjeta', value: 'tarjeta', align: 'right' },
-	            { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
-	        ]"
-	        :items="venta" 
-	        :sort-by="'efectivo_tarjeta'"
-            :sort-desc="true"
-	        class="elevation-1" 
-	        hide-default-footer
-            disable-pagination
-            :mobile-breakpoint="0"
-	    >
-            <template v-slot:item.marca="{ item }">
-                <a @click="getVentaMarca(item.id_marca, item.marca)">{{ item.marca }}</a>
-            </template>
+		<venta :venta="venta" :total_efectivo="total_efectivo" :total_tarjeta="total_tarjeta" :total="total"></venta>
 
-            <template v-slot:item.efectivo="{ item }">
-                ${{ item.efectivo | number_format }}
-            </template>
+    <!--
+    /* ====================================================================== *
+            VENTA DE PD
+     * ====================================================================== */
+    --> 
 
-            <template v-slot:item.tarjeta="{ item }">
+        <br><br>
 
-                <v-tooltip top>
-                    <template v-slot:activator="{ on }">
-                        <span v-on="on">
-                            ${{ item.tarjeta95 | number_format }}
-                        </span>
-                    </template>
-                    <span>${{ item.tarjeta | number_format }}</span>
-                </v-tooltip>
+         <v-toolbar dark flat>
+            <v-toolbar-title>Marcas de Punto Diamante</v-toolbar-title>
+        </v-toolbar>
+    
+        <venta :venta="pd_venta" :total_efectivo="pd_total_efectivo" :total_tarjeta="pd_total_tarjeta" :total="pd_total"></venta>
 
-            </template>
-
-            <template v-slot:item.efectivo_tarjeta="{ item }">
-                
-                <v-tooltip top>
-                    <template v-slot:activator="{ on }">
-                        <span v-on="on">
-                            ${{ item.efectivo_tarjeta | number_format }}
-                        </span>
-                    </template>
-                    <span>
-                        Marca: {{ item.parte_marca | number_format }}
-                        <br>
-                        PD: {{ item.parte_pd | number_format }}
-                    </span>
-                </v-tooltip>
-                
-            </template>
-
-	        <template v-slot:body.append>
-	            <td colspan="2">
-	                <strong>TOTAL</strong>
-	            </td>
-                <td class="text-right">${{ total_efectivo | number_format }}</td>
-                <td class="text-right">${{ total_tarjeta | number_format }}</td>
-	            <td class="text-right">${{ total | number_format }}</td>
-	        </template>
-	    </v-data-table>
+        <br>
 
 	</div>  
+
+<!--
+/* ====================================================================== *
+        VETNA DE UNA MARCA
+ * ====================================================================== */
+--> 
 
     <div v-show="step == 'single_marca'">
         <venta-marca></venta-marca>
@@ -163,14 +123,24 @@
                 total_tarjeta       : 0,
                 total_efectivo      : 0,
                 total               : 0,
+
+                pd_venta            : [],
+                pd_total_tarjeta    : 0,
+                pd_total_efectivo   : 0,
+                pd_total            : 0,
             }
         },
 
         mounted() {
-            this.getVentaPorMarca();
+            this.getVenta();
 
-            Global.$on('getVentaPorMarca', () => {
-                this.getVentaPorMarca();
+            Global.$on('getVenta', () => {
+                this.getVenta();
+            });
+
+            Global.$on('goToVentaMarca', (id_marca, marca) => {
+                this.step = 'single_marca';
+                Global.$emit('getVentaMarca', this.from_date, this.till_date, id_marca, marca);
             });
         },
 
@@ -179,11 +149,11 @@
                 return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM, YYYY') : '';
             },
 
-            getVentaPorMarca : function(){
+            getVenta : function(){
                 this.step = 'all_marcas';
 
 	            this.$root.block_ui();
-	            axios.post('reporte_ventas/getVentaPorMarca', {
+	            axios.post('reporte_ventas/getVenta', {
                     'from_date' : this.from_date,
                     'till_date' : this.till_date
                 }).then(response => {
@@ -239,18 +209,28 @@
                         this.total_tarjeta    += parseFloat(row.tarjeta95);
                         this.total            += parseFloat(row.efectivo_tarjeta);
                     });
+
+                    /* VENTA PD */
+
+                    this.pd_total_efectivo   = 0;
+                    this.pd_total_tarjeta    = 0;
+                    this.pd_total            = 0;
+                    this.venta.forEach((row) => {
+                        if(row.marca.startsWith("PD ")){
+                            this.pd_venta.push(row);
+
+                            this.pd_total_efectivo   += parseFloat(row.efectivo);
+                            this.pd_total_tarjeta    += parseFloat(row.tarjeta95);
+                            this.pd_total            += parseFloat(row.efectivo_tarjeta);
+                        }
+                    });
+
 	            }).catch(error => {
 	                this.$root.show_message('error', 'Oops! Algo salió mal');
 	            }).then(() => {
 	                this.$root.unblock_ui();
 	            });
 	        },
-
-            getVentaMarca : function(id_marca, marca){
-                this.step = 'single_marca';
-
-                Global.$emit('getVentaMarca', this.from_date, this.till_date, id_marca, marca);
-            },
         },
     }
 </script>        

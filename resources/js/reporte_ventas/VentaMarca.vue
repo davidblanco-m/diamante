@@ -150,7 +150,7 @@
             },
 
             goback : function(){
-                Global.$emit('getVentaPorMarca');
+                Global.$emit('getVenta');
             }
         },
     }

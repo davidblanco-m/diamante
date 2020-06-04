@@ -18,7 +18,7 @@ class ReporteVentasController extends Controller{
         return view('reporte_ventas.reporte_ventas');
     }
 
-    public function getVentaPorMarca(){
+    public function getVenta(){
         $from_date = Carbon::parse(request('from_date'))->startOfDay();
         $till_date = Carbon::parse(request('till_date'))->endOfDay();
 
