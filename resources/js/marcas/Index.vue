@@ -66,6 +66,11 @@
                         </v-btn>
                     </td>
                 </tr>
+                <tr>
+                    <th class="text-right">TOTAL</th>
+                    <th>${{total | number_format}}</th>
+                    <th colspan="99"></th>
+                </tr>
             </tbody>
         </v-simple-table>
     </v-card>
@@ -82,6 +87,7 @@
             return {
                 status          : 1,
                 marcaList       : [],
+                total           : 0,
             }
         },
 
@@ -104,6 +110,13 @@
                     'status' : this.status
                 }).then(response => {
                     this.marcaList = response.data;
+
+                    this.total = 0;
+                    this.marcaList.forEach((row) => {
+                        if(row.plan == 'normal'){
+                            this.total += parseFloat(row.mensualidad);
+                        }
+                    })
                 }).catch(error => {
                     this.$root.show_message('error', 'Oops! Algo salió mal');
                 }).then(() => {

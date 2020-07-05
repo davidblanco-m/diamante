@@ -78,13 +78,15 @@
      * ====================================================================== */
     --> 
 
-        <br><br>
+        <div v-show="pd_venta.length > 0">
+            <br><br>
 
-         <v-toolbar dark flat>
-            <v-toolbar-title>Marcas Premium</v-toolbar-title>
-        </v-toolbar>
-    
-        <venta :venta="pd_venta" :total_efectivo="pd_total_efectivo" :total_tarjeta="pd_total_tarjeta" :total="pd_total"></venta>
+             <v-toolbar dark flat>
+                <v-toolbar-title>Marcas Premium</v-toolbar-title>
+            </v-toolbar>
+        
+            <venta :venta="pd_venta" :total_efectivo="pd_total_efectivo" :total_tarjeta="pd_total_tarjeta" :total="pd_total"></venta>
+        </div>
 
         <br>
 
