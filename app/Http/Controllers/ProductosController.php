@@ -12,6 +12,7 @@ use Excel;
 use DB;
 use Image;
 use Auth;
+use App\Imports\ProductosImport;
 
 class ProductosController extends Controller{
     
@@ -294,17 +295,16 @@ class ProductosController extends Controller{
         try{
             DB::beginTransaction();
 
-            $path = request('excel')->getRealPath();
-            $data = Excel::load($path)->get();
-
-            if($data->count()){
+            $path = request()->file('excel');
+            $data = Excel::toArray(new ProductosImport(), $path)[0]; // [0] -> first sheet
+            if(count($data) > 0){
                 foreach ($data as $row) {
-                    if($row->nombre != null){
+                    if($row[0] != null && $row[2] != 'precio'){ //que en la tercera columna no diga la palabra "precio", osea que se salte la primera fila
                         $new_producto                   = [];                        
                         $new_producto['id_marca']       = request('id_marca');
-                        $new_producto['nombre']         = $row->nombre;
-                        $new_producto['descripcion']    = $row->descripcion;
-                        $new_producto['precio']         = $row->precio;
+                        $new_producto['nombre']         = $row[0];
+                        $new_producto['descripcion']    = $row[1];
+                        $new_producto['precio']         = $row[2];
                         $new_producto['status']         = true;
 
                         Producto::create($new_producto);
