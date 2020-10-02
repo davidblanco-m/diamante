@@ -22,7 +22,16 @@
         </template>
 
         <template v-slot:item.efectivo="{ item }">
-            ${{ item.efectivo | number_format }}
+            
+            <v-tooltip top>
+                <template v-slot:activator="{ on }">
+                    <span v-on="on">
+                        ${{ item.efectivo95 | number_format }}
+                    </span>
+                </template>
+                <span>${{ item.efectivo | number_format }}</span>
+            </v-tooltip>
+
         </template>
 
         <template v-slot:item.tarjeta="{ item }">
@@ -56,12 +65,14 @@
         </template>
 
         <template v-slot:body.append>
-            <td colspan="2">
-                <strong>TOTAL</strong>
-            </td>
-            <td class="text-right">${{ total_efectivo | number_format }}</td>
-            <td class="text-right">${{ total_tarjeta | number_format }}</td>
-            <td class="text-right">${{ total | number_format }}</td>
+            <tr>
+                <td colspan="2">
+                    <strong>TOTAL</strong>
+                </td>
+                <td class="text-right">${{ total_efectivo | number_format }}</td>
+                <td class="text-right">${{ total_tarjeta | number_format }}</td>
+                <td class="text-right">${{ total | number_format }}</td>
+            </tr>
         </template>
     </v-data-table>
 

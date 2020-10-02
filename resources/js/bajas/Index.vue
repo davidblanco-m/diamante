@@ -5,104 +5,102 @@
 
     <br>
 
-	<v-container grid-list-xl pa-0>
-	    <v-row>
-            <v-col cols="12" sm="12" md="7">
+    <v-row>
+        <v-col cols="12" sm="12" md="7">
 
-	        <!--
-	        /* ====================================================================== *
-			        PRODUCTOS
-			 * ====================================================================== */
-			-->
-	            
-				<v-card>
-					<v-container pa-3>
+        <!--
+        /* ====================================================================== *
+		        PRODUCTOS
+		 * ====================================================================== */
+		-->
+            
+			<v-card>
+				<v-container pa-3>
 
-						<v-text-field ref="cbarra" filled hide-details v-model="cbarra" label="Código de Barra" @keyup.enter="addProducto()"></v-text-field>
+					<v-text-field ref="cbarra" filled hide-details v-model="cbarra" label="Código de Barra" @keyup.enter="addProducto()"></v-text-field>
 
-					</v-container>
-					<v-container pa-3 style="min-height: 300px;" class="grey lighten-4">
+				</v-container>
+				<v-container pa-3 style="min-height: 300px;" class="grey lighten-4">
 
-						
-						<template v-for="(row, index) in productoStockList">	
-							<v-list>
-								<v-list-item>
-									<v-list-item-action>
-										<v-btn icon @click="removeProducto(row.id_producto_stock)" class="mr-0 ml-0">
-											<v-icon small>cancel</v-icon>
-										</v-btn>
-									</v-list-item-action>
-									<v-list-item-content>
-										<v-list-item-title>
-											{{row.producto.nombre}}
-										</v-list-item-title>
-										<v-list-item-subtitle>
-											{{row.producto.descripcion}}<span class="marca_producto"> de {{row.producto.marca.marca}}</span>
-										</v-list-item-subtitle>
-									</v-list-item-content>
-									<v-list-item-action>
-										<div>
-											<span>${{ row.producto.precio | number_format }}</span>
-										</div>
-									</v-list-item-action>
-								</v-list-item>
-							</v-list>
-							<v-divider v-if="index + 1 < productoStockList.length"></v-divider>
-						</template>
-
-					</v-container>
-					<v-container py-2 px-0>
-
-						<v-list class="pa-0 ma-0" dense>
+					
+					<template v-for="(row, index) in productoStockList">	
+						<v-list>
 							<v-list-item>
-								<v-list-item-content class="pa-0">
-									<v-list-item-action-text class="font-weight-bold">TOTAL</v-list-item-action-text>
+								<v-list-item-action>
+									<v-btn icon @click="removeProducto(row.id_producto_stock)" class="mr-0 ml-0">
+										<v-icon small>cancel</v-icon>
+									</v-btn>
+								</v-list-item-action>
+								<v-list-item-content>
+									<v-list-item-title>
+										{{row.producto.nombre}}
+									</v-list-item-title>
+									<v-list-item-subtitle>
+										{{row.producto.descripcion}}<span class="marca_producto"> de {{row.producto.marca.marca}}</span>
+									</v-list-item-subtitle>
 								</v-list-item-content>
-								<v-list-item-action class="font-weight-bold ma-0">
-									${{total}}
+								<v-list-item-action>
+									<div>
+										<span>${{ row.producto.precio | number_format }}</span>
+									</div>
 								</v-list-item-action>
 							</v-list-item>
 						</v-list>
+						<v-divider v-if="index + 1 < productoStockList.length"></v-divider>
+					</template>
 
-					</v-container>
-				</v-card>
+				</v-container>
+				<v-container py-2 px-0>
 
-	        </v-col>
-	        <v-col cols="12" sm="12" md="5">
+					<v-list class="pa-0 ma-0" dense>
+						<v-list-item>
+							<v-list-item-content class="pa-0">
+								<v-list-item-action-text class="font-weight-bold">TOTAL</v-list-item-action-text>
+							</v-list-item-content>
+							<v-list-item-action class="font-weight-bold ma-0">
+								${{total}}
+							</v-list-item-action>
+						</v-list-item>
+					</v-list>
 
-	        <!--
-	        /* ====================================================================== *
-			        BAJA
-			 * ====================================================================== */
-			-->
+				</v-container>
+			</v-card>
 
-	        	<v-card>
-	        		<v-toolbar dark>
-						<v-toolbar-title>BAJA</v-toolbar-title>
+        </v-col>
+        <v-col cols="12" sm="12" md="5">
 
-						<v-spacer></v-spacer>
+        <!--
+        /* ====================================================================== *
+		        BAJA
+		 * ====================================================================== */
+		-->
 
-						<v-toolbar-title>${{total}}</v-toolbar-title>
-					</v-toolbar>
+        	<v-card>
+        		<v-toolbar dark>
+					<v-toolbar-title>BAJA</v-toolbar-title>
 
-					<v-container>
-						<v-text-field 
-							filled 
-							hide-details 
-							v-model="motivo" 
-							label="Motivo"
-						>
-						</v-text-field>
+					<v-spacer></v-spacer>
 
-						<br>
+					<v-toolbar-title>${{total}}</v-toolbar-title>
+				</v-toolbar>
 
-						<v-btn block color="red" dark @click="baja()">Dar de baja</v-btn>
-					</v-container>
-	        	</v-card>
+				<v-container>
+					<v-text-field 
+						filled 
+						hide-details 
+						v-model="motivo" 
+						label="Motivo"
+					>
+					</v-text-field>
 
-	        </v-col>
-	    </v-row>
-	</v-container>
+					<br>
+
+					<v-btn block color="red" dark @click="baja()">Dar de baja</v-btn>
+				</v-container>
+        	</v-card>
+
+        </v-col>
+    </v-row>
 
 <!--
 /* ====================================================================== *

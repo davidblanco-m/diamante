@@ -43,13 +43,11 @@
 
             <!-- CONTENT -->
 
-            <v-content>
-                <v-container fluid>
-                    <div class="container">
-                        @yield('content')
-                    </div>
+            <v-main>
+                <v-container fluid :class="{'px-6': $vuetify.breakpoint.smAndDown, 'px-12': $vuetify.breakpoint.mdAndUp}" class="py-6">
+                    @yield('content')
                 </v-container>
-            </v-content>
+            </v-main>
 
             <!-- GLOBAL MESSAGE -->
 

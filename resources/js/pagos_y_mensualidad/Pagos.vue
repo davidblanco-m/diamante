@@ -5,8 +5,8 @@
         :headers="[
             { text: 'Producto', value: 'producto' },
             { text: 'Cantidad', value: 'cantidad', align: 'right' },
-            { text: 'Efectivo', value: 'efectivo', align: 'right' },
-            { text: 'Tarjeta', value: 'tarjeta', align: 'right' },
+            /*{ text: 'Efectivo', value: 'efectivo', align: 'right' },*/
+            /*{ text: 'Tarjeta', value: 'tarjeta', align: 'right' },*/
             { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
         ]"
         :items="venta" 
@@ -23,8 +23,16 @@
             </a>
         </template>
 
+        <!--
         <template v-slot:item.efectivo="{ item }">
-            ${{ item.efectivo | number_format }}
+            <v-tooltip top>
+                <template v-slot:activator="{ on }">
+                    <span v-on="on">
+                        ${{ item.efectivo95 | number_format }}
+                    </span>
+                </template>
+                <span>${{ item.efectivo | number_format }}</span>
+            </v-tooltip>
         </template>
 
         <template v-slot:item.tarjeta="{ item }">
@@ -37,31 +45,36 @@
                 <span>${{ item.tarjeta | number_format }}</span>
             </v-tooltip>
         </template>
+        -->
 
         <template v-slot:item.efectivo_tarjeta="{ item }">
             ${{ item.efectivo_tarjeta | number_format }}
         </template>
 
         <template v-slot:body.append>
-            <td colspan="2">
-                <strong>TOTAL</strong>
-            </td>
-            <td class="text-right">${{ total_efectivo | number_format }}</td>
-            <td class="text-right">${{ total_tarjeta | number_format }}</td>
-            <td class="text-right">
-                <v-tooltip top>
-                    <template v-slot:activator="{ on }">
-                        <span v-on="on">
-                            ${{ total | number_format }}
+            <tr>
+                <td colspan="2">
+                    <strong>TOTAL</strong>
+                </td>
+                <!--
+                <td class="text-right">${{ total_efectivo | number_format }}</td>
+                <td class="text-right">${{ total_tarjeta | number_format }}</td>
+                -->
+                <td class="text-right">
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <span v-on="on">
+                                ${{ total | number_format }}
+                            </span>
+                        </template>
+                        <span>
+                            Marca: {{ total_parte_marca | number_format }}
+                            <br>
+                            PD: {{ total_parte_pd | number_format }}
                         </span>
-                    </template>
-                    <span>
-                        Marca: {{ total_parte_marca | number_format }}
-                        <br>
-                        PD: {{ total_parte_pd | number_format }}
-                    </span>
-                </v-tooltip>
-            </td>
+                    </v-tooltip>
+                </td>
+            </tr>
         </template>
     </v-data-table>
     
@@ -157,7 +170,8 @@
                                 'tarjeta'           : tarjeta,
                                 'tarjeta95'         : tarjeta * 0.95,
                                 'efectivo'          : efectivo,
-                                'efectivo_tarjeta'  : (tarjeta * 0.95) + efectivo
+                                'efectivo95'        : efectivo * 0.95,
+                                'efectivo_tarjeta'  : (tarjeta * 0.95) + (efectivo * 0.95)
                             };
 
                             this.venta.push(new_obj);
@@ -166,7 +180,8 @@
                             found.tarjeta           += tarjeta;
                             found.tarjeta95         += tarjeta * 0.95;
                             found.efectivo          += efectivo;
-                            found.efectivo_tarjeta  += (tarjeta * 0.95) + efectivo;
+                            found.efectivo95        += efectivo * 0.95;
+                            found.efectivo_tarjeta  += (tarjeta * 0.95) + (efectivo * 0.95);
                         }
                     });
 
@@ -174,7 +189,7 @@
                     this.total_tarjeta      = 0;
                     this.total              = 0;
                     this.venta.forEach((row) => {
-                        this.total_efectivo   += parseFloat(row.efectivo);
+                        this.total_efectivo   += parseFloat(row.efectivo95);
                         this.total_tarjeta    += parseFloat(row.tarjeta95);
                         this.total            += parseFloat(row.efectivo_tarjeta);
                     });

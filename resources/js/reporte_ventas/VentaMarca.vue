@@ -30,7 +30,14 @@
         </template>
 
         <template v-slot:item.efectivo="{ item }">
-            ${{ item.efectivo | number_format }}
+            <v-tooltip top>
+                <template v-slot:activator="{ on }">
+                    <span v-on="on">
+                        ${{ item.efectivo95 | number_format }}
+                    </span>
+                </template>
+                <span>${{ item.efectivo | number_format }}</span>
+            </v-tooltip>
         </template>
 
         <template v-slot:item.tarjeta="{ item }">
@@ -49,12 +56,14 @@
         </template>
 
         <template v-slot:body.append>
-            <td colspan="2">
-                <strong>TOTAL</strong>
-            </td>
-            <td class="text-right">${{ total_efectivo | number_format }}</td>
-            <td class="text-right">${{ total_tarjeta | number_format }}</td>
-            <td class="text-right">${{ total | number_format }}</td>
+            <tr>
+                <td colspan="2">
+                    <strong>TOTAL</strong>
+                </td>
+                <td class="text-right">${{ total_efectivo | number_format }}</td>
+                <td class="text-right">${{ total_tarjeta | number_format }}</td>
+                <td class="text-right">${{ total | number_format }}</td>
+            </tr>
         </template>
     </v-data-table>
 
@@ -70,6 +79,7 @@
             	
                 from_date           : '',
                 till_date           : '',
+                tipo                : 'normal',
                 id_marca            : '',
                 marca               : '',
                 
@@ -81,15 +91,16 @@
         },
 
         mounted() {
-            Global.$on('getVentaMarca', (from_date, till_date, id_marca, marca) => {
-                this.getVentaMarca(from_date, till_date, id_marca, marca);
+            Global.$on('getVentaMarca', (from_date, till_date, tipo, id_marca, marca) => {
+                this.getVentaMarca(from_date, till_date, tipo, id_marca, marca);
             });
         },
 
         methods: {
-            getVentaMarca : function(from_date, till_date, id_marca, marca){
+            getVentaMarca : function(from_date, till_date, tipo, id_marca, marca){
                 this.from_date  = from_date;
                 this.till_date  = till_date;
+                this.tipo       = tipo;
                 this.id_marca   = id_marca;
                 this.marca      = marca;
 
@@ -101,6 +112,17 @@
                 }).then(response => {
                     var output          = response.data;                
                     this.venta          = [];
+
+                    var efectivoPorcentaje  = 0.95;
+                    var tarjetaPorcentaje   = 0.95;
+
+                    if(this.tipo == 'sin_reduccion_efectivo'){
+                        efectivoPorcentaje  = 1;
+                    }
+                    if(this.tipo == 'sin_reduccion_efectivo_tarjeta'){
+                        efectivoPorcentaje  = 1;
+                        tarjetaPorcentaje   = 1;   
+                    }
 
                     output.forEach((row) => {
                         var found       = this.venta.filter(obj => obj.id_producto+"" == row.id_producto+"")[0];
@@ -115,18 +137,20 @@
                                 'nombre'            : row.nombre,
                                 'cantidad'          : cantidad,
                                 'tarjeta'           : tarjeta,
-                                'tarjeta95'         : tarjeta * 0.95,
+                                'tarjeta95'         : tarjeta * tarjetaPorcentaje,
                                 'efectivo'          : efectivo,
-                                'efectivo_tarjeta'  : (tarjeta * 0.95) + efectivo
+                                'efectivo95'        : efectivo * efectivoPorcentaje,
+                                'efectivo_tarjeta'  : (tarjeta * tarjetaPorcentaje) + (efectivo * efectivoPorcentaje)
                             };
 
                             this.venta.push(new_obj);
                         }else{
                             found.cantidad          += cantidad;
                             found.tarjeta           += tarjeta;
-                            found.tarjeta95         += tarjeta * 0.95;
+                            found.tarjeta95         += tarjeta * tarjetaPorcentaje;
                             found.efectivo          += efectivo;
-                            found.efectivo_tarjeta  += (tarjeta * 0.95) + efectivo;
+                            found.efectivo95        += efectivo * efectivoPorcentaje;
+                            found.efectivo_tarjeta  += (tarjeta * tarjetaPorcentaje) + (efectivo * efectivoPorcentaje);
                         }
                     });
 
@@ -134,7 +158,7 @@
                     this.total_tarjeta    = 0;
                     this.total            = 0;
                     this.venta.forEach((row) => {
-                        this.total_efectivo   += parseFloat(row.efectivo);
+                        this.total_efectivo   += parseFloat(row.efectivo95);
                         this.total_tarjeta    += parseFloat(row.tarjeta95);
                         this.total            += parseFloat(row.efectivo_tarjeta);
                     });
@@ -146,7 +170,7 @@
 	        },
 
             getVentaMarcaDetalle : function(id_producto){
-                Global.$emit('getVentaMarcaDetalle', this.from_date, this.till_date, this.id_marca, id_producto);
+                Global.$emit('getVentaMarcaDetalle', this.from_date, this.till_date, this.tipo, this.id_marca, id_producto);
             },
 
             goback : function(){

@@ -28,89 +28,87 @@
             </v-col>
         </v-row>
     </v-alert>
-    
-    <v-container grid-list-xl pa-0 v-show="currentCorte!='' && currentCorte!=null">
-        <v-row>
-            <v-col cols="12" sm="12" md="6" class="ventas_por_marca">
 
-            <!--
-            /* ====================================================================== *
-                    VENTA
-             * ====================================================================== */
-            -->
+    <v-row v-show="currentCorte!='' && currentCorte!=null">
+        <v-col cols="12" sm="12" md="6" class="ventas_por_marca">
 
-                <v-toolbar dark flat>
-                    <v-toolbar-title>Venta</v-toolbar-title>
-                </v-toolbar>
+        <!--
+        /* ====================================================================== *
+                VENTA
+         * ====================================================================== */
+        -->
 
-                <v-simple-table class="elevation-1">
-                    <thead>
-                        <tr>
-                            <th class="text-left" style="width: 100%;">Marca</th>
-                            <th class="text-left">Importe</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="2" v-show="venta.length == 0" class="text-center">No se encontraron registros</td>
-                        </tr>
-                        <tr v-for="item in venta" :key="item.marca">
-                            <td>
-                                <a @click="generateVentaDetalle(item.id_marca)">{{ item.marca }}</a>
-                            </td>
-                            <td class="text-right">${{ item.importe - item.descuento }}</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>TOTAL</strong>
-                            </td>
-                            <td class="text-right">${{total_venta}}</td>
-                        </tr>
-                    </tbody>
-                </v-simple-table>
+            <v-toolbar dark flat>
+                <v-toolbar-title>Venta</v-toolbar-title>
+            </v-toolbar>
 
-            </v-col>
-            <v-col cols="12" sm="12" md="6">
+            <v-simple-table class="elevation-1">
+                <thead>
+                    <tr>
+                        <th class="text-left" style="width: 100%;">Marca</th>
+                        <th class="text-left">Importe</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="2" v-show="venta.length == 0" class="text-center">No se encontraron registros</td>
+                    </tr>
+                    <tr v-for="item in venta" :key="item.marca">
+                        <td>
+                            <a @click="generateVentaDetalle(item.id_marca)">{{ item.marca }}</a>
+                        </td>
+                        <td class="text-right">${{ item.importe - item.descuento }}</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>TOTAL</strong>
+                        </td>
+                        <td class="text-right">${{total_venta}}</td>
+                    </tr>
+                </tbody>
+            </v-simple-table>
 
-            <!--
-            /* ====================================================================== *
-                    DINERO
-             * ====================================================================== */
-            -->
+        </v-col>
+        <v-col cols="12" sm="12" md="6">
 
-                <v-toolbar dark flat>
-                    <v-toolbar-title>Dinero</v-toolbar-title>
-                </v-toolbar>
+        <!--
+        /* ====================================================================== *
+                DINERO
+         * ====================================================================== */
+        -->
 
-                <v-simple-table class="elevation-1">
-                    <thead>
-                        <tr>
-                            <th class="text-left" style="width: 100%;">Tipo</th>
-                            <th class="text-left">Importe</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="2" v-show="dinero.length == 0" class="text-center">No se encontraron registros</td>
-                        </tr>
-                        <tr v-for="item in dinero" :key="item.marca">
-                            <td>{{ item.tipo }}</td>
-                            <td class="text-right">${{ item.importe }}</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>TOTAL</strong>
-                            </td>
-                            <td class="text-right">${{total_dinero}}</td>
-                        </tr>
-                    </tbody>
-                </v-simple-table>
+            <v-toolbar dark flat>
+                <v-toolbar-title>Dinero</v-toolbar-title>
+            </v-toolbar>
 
-                <contar-dinero :dinero="dinero"></contar-dinero>
+            <v-simple-table class="elevation-1">
+                <thead>
+                    <tr>
+                        <th class="text-left" style="width: 100%;">Tipo</th>
+                        <th class="text-left">Importe</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="2" v-show="dinero.length == 0" class="text-center">No se encontraron registros</td>
+                    </tr>
+                    <tr v-for="item in dinero" :key="item.marca">
+                        <td>{{ item.tipo }}</td>
+                        <td class="text-right">${{ item.importe }}</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>TOTAL</strong>
+                        </td>
+                        <td class="text-right">${{total_dinero}}</td>
+                    </tr>
+                </tbody>
+            </v-simple-table>
 
-            </v-col>
-        </v-row>
-    </v-container>
+            <contar-dinero :dinero="dinero"></contar-dinero>
+
+        </v-col>
+    </v-row>
 
 <!--
 /* ====================================================================== *

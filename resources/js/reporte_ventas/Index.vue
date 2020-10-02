@@ -28,6 +28,7 @@
                         <v-text-field
                             :value="formattedDate(from_date)"
                             label="Fecha Inicial"
+                            dense
                             outlined
                             readonly
                             v-on="on"
@@ -47,6 +48,7 @@
                         <v-text-field
                             :value="formattedDate(till_date)"
                             label="Fecha Final"
+                            dense
                             outlined
                             readonly
                             v-on="on"
@@ -55,6 +57,22 @@
                     </template>
                     <v-date-picker v-model="till_date" @input="till_date_dialog = false" :show-current="false" locale="es-mx"></v-date-picker>
                 </v-dialog>
+            </v-col>
+
+            <v-col class="grow">
+                <v-select
+                    :items="[
+                        { value: 'normal', text: 'Normal' },
+                        { value: 'sin_reduccion_efectivo', text: 'Sin reducción del 5% en efectivo' },
+                        { value: 'sin_reduccion_efectivo_tarjeta', text: 'Sin reducción del 5% en efectivo y tarjeta' },
+                    ]"
+                    dense
+                    outlined
+                    item-text="text"
+                    item-value="value"
+                    v-model="tipo"
+                    label="Plan"
+                ></v-select>
             </v-col>
 
             <v-col class="grow">
@@ -116,6 +134,7 @@
                 from_date_dialog    : false,
                 till_date           : moment().endOf('month').format("YYYY-MM-DD"),
                 till_date_dialog    : false,
+                tipo                : 'normal',
 
         		step                : 'all_marcas',
 
@@ -142,7 +161,7 @@
 
             Global.$on('goToVentaMarca', (id_marca, marca) => {
                 this.step = 'single_marca';
-                Global.$emit('getVentaMarca', this.from_date, this.till_date, id_marca, marca);
+                Global.$emit('getVentaMarca', this.from_date, this.till_date, this.tipo, id_marca, marca);
             });
         },
 
@@ -159,14 +178,24 @@
                     'from_date' : this.from_date,
                     'till_date' : this.till_date
                 }).then(response => {
-                    var output          = response.data;                
-                    this.venta          = [];
+                    var output              = response.data;                
+                    this.venta              = [];
+                    var efectivoPorcentaje  = 0.95;
+                    var tarjetaPorcentaje   = 0.95;
+
+                    if(this.tipo == 'sin_reduccion_efectivo'){
+                        efectivoPorcentaje  = 1;
+                    }
+                    if(this.tipo == 'sin_reduccion_efectivo_tarjeta'){
+                        efectivoPorcentaje  = 1;
+                        tarjetaPorcentaje   = 1;   
+                    }
 
                     output.forEach((row) => {
                         var found               = this.venta.filter(obj => obj.id_marca+"" == row.id_marca+"")[0];
                         var tarjeta             = row.tarjeta ? parseFloat(row.importe) : 0;
                         var efectivo            = !row.tarjeta ? parseFloat(row.importe) : 0;
-                        var efectivo_tarjeta    = (tarjeta * 0.95) + efectivo;
+                        var efectivo_tarjeta    = (tarjeta * tarjetaPorcentaje) + (efectivo * efectivoPorcentaje);
                         var parte_marca         = efectivo_tarjeta;
                         var parte_pd            = 0;
 
@@ -184,8 +213,9 @@
                                 'plan'              : row.plan,
                                 'cantidad'          : cantidad,
                                 'tarjeta'           : tarjeta,
-                                'tarjeta95'         : tarjeta * 0.95,
+                                'tarjeta95'         : tarjeta * tarjetaPorcentaje,
                                 'efectivo'          : efectivo,
+                                'efectivo95'        : efectivo * efectivoPorcentaje,
                                 'efectivo_tarjeta'  : efectivo_tarjeta,
                                 'parte_marca'       : parte_marca,
                                 'parte_pd'          : parte_pd,
@@ -195,8 +225,9 @@
                         }else{
                             found.cantidad          += cantidad;
                             found.tarjeta           += tarjeta;
-                            found.tarjeta95         += tarjeta * 0.95;
+                            found.tarjeta95         += tarjeta * tarjetaPorcentaje;
                             found.efectivo          += efectivo;
+                            found.efectivo95        += efectivo * efectivoPorcentaje;
                             found.efectivo_tarjeta  += efectivo_tarjeta;
                             found.parte_marca       += parte_marca;
                             found.parte_pd          += parte_pd;
@@ -207,7 +238,7 @@
                     this.total_tarjeta    = 0;
                     this.total            = 0;
                     this.venta.forEach((row) => {
-                        this.total_efectivo   += parseFloat(row.efectivo);
+                        this.total_efectivo   += parseFloat(row.efectivo95);
                         this.total_tarjeta    += parseFloat(row.tarjeta95);
                         this.total            += parseFloat(row.efectivo_tarjeta);
                     });
@@ -222,7 +253,7 @@
                         if(row.marca.startsWith("PD ")){
                             this.pd_venta.push(row);
 
-                            this.pd_total_efectivo   += parseFloat(row.efectivo);
+                            this.pd_total_efectivo   += parseFloat(row.efectivo95);
                             this.pd_total_tarjeta    += parseFloat(row.tarjeta95);
                             this.pd_total            += parseFloat(row.efectivo_tarjeta);
                         }

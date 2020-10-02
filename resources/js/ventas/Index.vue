@@ -11,181 +11,179 @@
 
     <log-cargos></log-cargos>
 
-	<v-container grid-list-xl pa-0 v-show="corte!='' && corte!=null">
-	    <v-row>
-            <v-col cols="12" sm="12" md="7">
+    <v-row v-show="corte!='' && corte!=null">
+        <v-col cols="12" sm="12" md="7">
 
-	        <!--
-	        /* ====================================================================== *
-			        CARGOS
-			 * ====================================================================== */
-			-->
-	            
-				<v-card>
-					<v-container pa-3>
+        <!--
+        /* ====================================================================== *
+		        CARGOS
+		 * ====================================================================== */
+		-->
+            
+			<v-card>
+				<v-container pa-3>
 
-						<v-text-field ref="cbarra" filled hide-details v-model="cbarra" label="Código de Barra" @keyup.enter="addProducto()"></v-text-field>
+					<v-text-field ref="cbarra" filled hide-details v-model="cbarra" label="Código de Barra" @keyup.enter="addProducto()"></v-text-field>
 
-					</v-container>
-					<v-container pa-3 style="min-height: 300px;" class="grey lighten-4">
+				</v-container>
+				<v-container pa-3 style="min-height: 300px;" class="grey lighten-4">
 
-						
-						<template v-for="(row, index) in ventaCargoList">
-							<v-list>
-								<v-list-item>
-									<v-list-item-action>
-										<v-btn icon @click="removeProducto(row.id_venta_cargo)" class="mr-0 ml-0">
-											<v-icon small>cancel</v-icon>
-										</v-btn>
-									</v-list-item-action>
-									<v-list-item-content>
-										<v-list-item-title 
-											@click="getDescuentoList(row.id_venta_cargo, row.marcaDescuentoList)" 
-											v-bind:class="[row.marcaDescuentoList.length>0 ? 'blue--text' : '']"
-											v-bind:style="[row.marcaDescuentoList.length>0 ? {'cursor' : 'pointer'} : {}]"
-										>
-											{{row.nombre}}
-										</v-list-item-title>
-										<v-list-item-subtitle>
-											{{row.descripcion}}<span class="marca_producto"> de {{row.marca}}</span>
-										</v-list-item-subtitle>
-									</v-list-item-content>
-									<v-list-item-action>
-										<div>
-											<v-tooltip top>
-						                        <template v-slot:activator="{ on }">
-						                            <span v-on="on">
-						                                ${{ row.importe | number_format }}
-						                            </span>
-						                        </template>
-						                        <span>${{ row.importe-row.descuento | number_format }}</span>
-						                    </v-tooltip>
-										</div>
-										<small class="red--text" v-show="row.descuento>0">-${{row.descuento | number_format}}</small>
-									</v-list-item-action>
-								</v-list-item>
-							</v-list>
-							<v-divider v-if="index + 1 < ventaCargoList.length"></v-divider>
-						</template>
-
-					</v-container>
-					<v-container py-2 px-0>
-
-						<v-list class="pa-0 ma-0" dense>
+					
+					<template v-for="(row, index) in ventaCargoList">
+						<v-list>
 							<v-list-item>
-								<v-list-item-content class="pa-0">
-									<v-list-item-action-text>Sub Total</v-list-item-action-text>
-								</v-list-item-content>
-								<v-list-item-action class="ma-0">
-									${{subtotal}}
+								<v-list-item-action>
+									<v-btn icon @click="removeProducto(row.id_venta_cargo)" class="mr-0 ml-0">
+										<v-icon small>cancel</v-icon>
+									</v-btn>
 								</v-list-item-action>
-							</v-list-item>
-							<v-list-item pa-0>
-								<v-list-item-content class="pa-0">
-									<v-list-item-action-text>Descuento</v-list-item-action-text>
+								<v-list-item-content>
+									<v-list-item-title 
+										@click="getDescuentoList(row.id_venta_cargo, row.marcaDescuentoList)" 
+										v-bind:class="[row.marcaDescuentoList.length>0 ? 'blue--text' : '']"
+										v-bind:style="[row.marcaDescuentoList.length>0 ? {'cursor' : 'pointer'} : {}]"
+									>
+										{{row.nombre}}
+									</v-list-item-title>
+									<v-list-item-subtitle>
+										{{row.descripcion}}<span class="marca_producto"> de {{row.marca}}</span>
+									</v-list-item-subtitle>
 								</v-list-item-content>
-								<v-list-item-action class="ma-0">
-									-${{total_descuento}}
-								</v-list-item-action>
-							</v-list-item>
-							<v-list-item>
-								<v-list-item-content class="pa-0">
-									<v-list-item-action-text class="font-weight-bold">TOTAL</v-list-item-action-text>
-								</v-list-item-content>
-								<v-list-item-action class="font-weight-bold ma-0">
-									${{total}}
+								<v-list-item-action>
+									<div>
+										<v-tooltip top>
+					                        <template v-slot:activator="{ on }">
+					                            <span v-on="on">
+					                                ${{ row.importe | number_format }}
+					                            </span>
+					                        </template>
+					                        <span>${{ row.importe-row.descuento | number_format }}</span>
+					                    </v-tooltip>
+									</div>
+									<small class="red--text" v-show="row.descuento>0">-${{row.descuento | number_format}}</small>
 								</v-list-item-action>
 							</v-list-item>
 						</v-list>
+						<v-divider v-if="index + 1 < ventaCargoList.length"></v-divider>
+					</template>
 
-					</v-container>
-				</v-card>
+				</v-container>
+				<v-container py-2 px-0>
 
-	        </v-col>
-	        <v-col cols="12" sm="12" md="5">
+					<v-list class="pa-0 ma-0" dense>
+						<v-list-item>
+							<v-list-item-content class="pa-0">
+								<v-list-item-action-text>Sub Total</v-list-item-action-text>
+							</v-list-item-content>
+							<v-list-item-action class="ma-0">
+								${{subtotal}}
+							</v-list-item-action>
+						</v-list-item>
+						<v-list-item pa-0>
+							<v-list-item-content class="pa-0">
+								<v-list-item-action-text>Descuento</v-list-item-action-text>
+							</v-list-item-content>
+							<v-list-item-action class="ma-0">
+								-${{total_descuento}}
+							</v-list-item-action>
+						</v-list-item>
+						<v-list-item>
+							<v-list-item-content class="pa-0">
+								<v-list-item-action-text class="font-weight-bold">TOTAL</v-list-item-action-text>
+							</v-list-item-content>
+							<v-list-item-action class="font-weight-bold ma-0">
+								${{total}}
+							</v-list-item-action>
+						</v-list-item>
+					</v-list>
 
-	        <!--
-	        /* ====================================================================== *
-			        ABONOS
-			 * ====================================================================== */
-			-->
+				</v-container>
+			</v-card>
 
-	        	<v-card>
-	        		<v-toolbar dark>
-						<v-toolbar-title>COBRAR</v-toolbar-title>
+        </v-col>
+        <v-col cols="12" sm="12" md="5">
 
-						<v-spacer></v-spacer>
+        <!--
+        /* ====================================================================== *
+		        ABONOS
+		 * ====================================================================== */
+		-->
 
-						<v-toolbar-title>${{total}}</v-toolbar-title>
-					</v-toolbar>
+        	<v-card>
+        		<v-toolbar dark>
+					<v-toolbar-title>COBRAR</v-toolbar-title>
 
-					<v-container>
-						<v-row dense>
-	        				<v-col cols="12" sm="12" md="8">
-								<v-text-field 
-									prepend-icon="attach_money" 
-									append-icon="save_alt"
-									@click:append="totalEfectivo"
-									filled 
-									hide-details 
-									v-model="efectivo" 
-									label="Efectivo"
-								>
-								</v-text-field>
-								
-								<div class="text-right mt-1">
-									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(20);">20</v-btn>
-									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(50);">50</v-btn>
-									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(100);">100</v-btn>
-									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(200);">200</v-btn>
-									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(300);">300</v-btn>
-									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(400);">400</v-btn>
-									<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(500);">500</v-btn>
-						        </div>
-							</v-col>
-							<v-col cols="12" sm="12" md="4">
-								<v-text-field 
-									filled 
-									hide-details 
-									:value=" (efectivo-total) > 0 ? efectivo-total : 0 " 
-									label="Cambio" 
-									disabled
-								>
-								</v-text-field>
-							</v-col>
-						</v-row>
+					<v-spacer></v-spacer>
 
-						<v-row dense>
-	        				<v-col cols="12" sm="12" md="8">
-								<v-text-field 
-									prepend-icon="credit_card" 
-									append-icon="save_alt"
-									@click:append="totalTarjeta"
-									filled hide-details 
-									v-model="tarjeta" 
-									label="Tarjeta"
-								>
-								</v-text-field>
-							</v-col>
-							<v-col cols="12" sm="12" md="4">
-								<v-text-field 
-									filled hide-details 
-									v-model="tarjeta_referencia" 
-									label="Referencia"
-								>
-								</v-text-field>
-							</v-col>
-						</v-row>
+					<v-toolbar-title>${{total}}</v-toolbar-title>
+				</v-toolbar>
 
-						<br>
+				<v-container>
+					<v-row dense>
+        				<v-col cols="12" sm="12" md="8">
+							<v-text-field 
+								prepend-icon="attach_money" 
+								append-icon="save_alt"
+								@click:append="totalEfectivo"
+								filled 
+								hide-details 
+								v-model="efectivo" 
+								label="Efectivo"
+							>
+							</v-text-field>
+							
+							<div class="text-right mt-1">
+								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(20);">20</v-btn>
+								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(50);">50</v-btn>
+								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(100);">100</v-btn>
+								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(200);">200</v-btn>
+								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(300);">300</v-btn>
+								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(400);">400</v-btn>
+								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(500);">500</v-btn>
+					        </div>
+						</v-col>
+						<v-col cols="12" sm="12" md="4">
+							<v-text-field 
+								filled 
+								hide-details 
+								:value=" (efectivo-total) > 0 ? efectivo-total : 0 " 
+								label="Cambio" 
+								disabled
+							>
+							</v-text-field>
+						</v-col>
+					</v-row>
 
-						<v-btn block dark @click="pagar()">Pagar</v-btn>
-					</v-container>
-	        	</v-card>
+					<v-row dense>
+        				<v-col cols="12" sm="12" md="8">
+							<v-text-field 
+								prepend-icon="credit_card" 
+								append-icon="save_alt"
+								@click:append="totalTarjeta"
+								filled hide-details 
+								v-model="tarjeta" 
+								label="Tarjeta"
+							>
+							</v-text-field>
+						</v-col>
+						<v-col cols="12" sm="12" md="4">
+							<v-text-field 
+								filled hide-details 
+								v-model="tarjeta_referencia" 
+								label="Referencia"
+							>
+							</v-text-field>
+						</v-col>
+					</v-row>
 
-	        </v-col>
-	    </v-row>
-	</v-container>
+					<br>
+
+					<v-btn block dark @click="pagar()">Pagar</v-btn>
+				</v-container>
+        	</v-card>
+
+        </v-col>
+    </v-row>
 
 <!--
 /* ====================================================================== *

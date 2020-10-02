@@ -6,39 +6,35 @@
     <br>
     
     <v-card>
-        <v-card-title class="pa-0">
-
-            <v-container>
-               <v-row dense>
-                    <v-col cols="12" sm="12" md="8">
-                        <v-text-field
-                            v-model.lazy="search"
-                            append-icon="search"
-                            label="Buscar"
-                            single-line
-                            hide-details
-                            filled
-                      ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="12" md="4">
-                       <v-select
-                            filled
-                            hide-details
-                            :items="[
-                                { value: 'activo', text: 'Activos' },
-                                { value: 'entregado', text: 'Entregados' },
-                                { value: 'desactivado', text: 'Desactivados' },
-                            ]"
-                            item-text="text"
-                            item-value="value"
-                            v-model="status"
-                            @change="getData()"
-                            label="Estado"
-                        ></v-select>
-                    </v-col>
-                </v-row>
-            </v-container>
-
+        <v-card-title class="pa-2">
+           <v-row dense>
+                <v-col cols="12" sm="12" md="8">
+                    <v-text-field
+                        v-model.lazy="search"
+                        append-icon="search"
+                        label="Buscar"
+                        single-line
+                        hide-details
+                        filled
+                  ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="12" md="4">
+                   <v-select
+                        filled
+                        hide-details
+                        :items="[
+                            { value: 'activo', text: 'Activos' },
+                            { value: 'entregado', text: 'Entregados' },
+                            { value: 'desactivado', text: 'Desactivados' },
+                        ]"
+                        item-text="text"
+                        item-value="value"
+                        v-model="status"
+                        @change="getData()"
+                        label="Estado"
+                    ></v-select>
+                </v-col>
+            </v-row>
         </v-card-title>
 
         <v-data-table

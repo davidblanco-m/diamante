@@ -14,8 +14,10 @@
                             <th class="text-left">Código de Barra</th>
                             <th class="text-left">Fecha</th>
                             <th class="text-right">Precio</th>
+                            <!--
                             <th class="text-right">Efectivo</th>
                             <th class="text-right">Tarjeta</th>
+                            -->
                             <th class="text-right">Total</th>
                         </tr>
                     </thead>
@@ -34,7 +36,17 @@
                                 </div>
                                 <small class="red--text" v-show="item.descuento>0">-${{ item.descuento | number_format }}</small>
                             </td>
-                            <td class="text-right">${{ item.efectivo | number_format }}</td>
+                            <!--
+                            <td class="text-right">
+                                <v-tooltip top>
+                                    <template v-slot:activator="{ on }">
+                                        <span v-on="on">
+                                            ${{ item.efectivo95 | number_format }}
+                                        </span>
+                                    </template>
+                                    <span>${{ item.efectivo | number_format }}</span>
+                                </v-tooltip>
+                            </td>
                             <td class="text-right">
                                 <v-tooltip top>
                                     <template v-slot:activator="{ on }">
@@ -45,6 +57,7 @@
                                     <span>${{ item.tarjeta | number_format }}</span>
                                 </v-tooltip>
                             </td>
+                            -->
                             <td class="text-right">${{ item.efectivo_tarjeta | number_format }}</td>
                         </tr>
 
@@ -52,8 +65,10 @@
                             <td colspan="4">
                                 <strong>TOTAL</strong>
                             </td>
+                            <!--
                             <td class="text-right">${{ total_efectivo | number_format }}</td>
                             <td class="text-right">${{ total_tarjeta | number_format }}</td>
+                            -->
                             <td class="text-right">${{ total | number_format }}</td>
                         </tr>
                     </tbody>
@@ -122,7 +137,8 @@
                             'tarjeta'           : tarjeta,
                             'tarjeta95'         : tarjeta * 0.95,
                             'efectivo'          : efectivo,
-                            'efectivo_tarjeta'  : (tarjeta * 0.95) + efectivo
+                            'efectivo95'        : efectivo * 0.95,
+                            'efectivo_tarjeta'  : (tarjeta * 0.95) + (efectivo * 0.95)
                         };
 
                         this.venta.push(new_obj);
@@ -132,7 +148,7 @@
                     this.total_tarjeta    = 0;
                     this.total            = 0;
                     this.venta.forEach((row) => {
-                        this.total_efectivo   += parseFloat(row.efectivo);
+                        this.total_efectivo   += parseFloat(row.efectivo95);
                         this.total_tarjeta    += parseFloat(row.tarjeta95);
                         this.total            += parseFloat(row.efectivo_tarjeta);
                     });

@@ -55,36 +55,32 @@
 -->    
 
 	<v-card v-if="currentMarca!='' && currentMarca!=null">
-        <v-card-title class="pa-0">
-            
-            <v-container>
-        	   <v-row dense>
-                    <v-col cols="12" sm="12" md="8">
-                        <v-text-field
-    		                v-model.lazy="search"
-    		                append-icon="search"
-    		                label="Buscar"
-    		                single-line
-    		                hide-details
-    		                filled
-		              ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="12" md="4">
-                    	<v-select
-                    		hide-details
-    		                v-model="status"
-    		                :items="[{value: 1, text: 'Activo'}, {value: 0, text: 'Inactivo'}]"
-    		                item-text="text" 
-    		                item-value="value" 
-    		                label="Status"
-    		                filled
-    		                @change="getProductoList()"
-    		            >
-    		            </v-select>
-                    </v-col>
-                </v-row>
-            </v-container>
-
+        <v-card-title class="pa-2">
+    	   <v-row dense>
+                <v-col cols="12" sm="12" md="8">
+                    <v-text-field
+		                v-model.lazy="search"
+		                append-icon="search"
+		                label="Buscar"
+		                single-line
+		                hide-details
+		                filled
+	              ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="12" md="4">
+                	<v-select
+                		hide-details
+		                v-model="status"
+		                :items="[{value: 1, text: 'Activo'}, {value: 0, text: 'Inactivo'}]"
+		                item-text="text" 
+		                item-value="value" 
+		                label="Status"
+		                filled
+		                @change="getProductoList()"
+		            >
+		            </v-select>
+                </v-col>
+            </v-row>
         </v-card-title>
 
         <v-data-table
