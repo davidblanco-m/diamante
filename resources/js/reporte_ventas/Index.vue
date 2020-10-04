@@ -192,16 +192,17 @@
                     }
 
                     output.forEach((row) => {
+                        var marca_efectivoPorcentaje = efectivoPorcentaje;
+                        if(row.comision_efectivo == 0){
+                            marca_efectivoPorcentaje  = 1;
+                        }
+
                         var found               = this.venta.filter(obj => obj.id_marca+"" == row.id_marca+"")[0];
                         var tarjeta             = row.tarjeta ? parseFloat(row.importe) : 0;
                         var efectivo            = !row.tarjeta ? parseFloat(row.importe) : 0;
-                        var efectivo_tarjeta    = (tarjeta * tarjetaPorcentaje) + (efectivo * efectivoPorcentaje);
+                        var efectivo_tarjeta    = (tarjeta * tarjetaPorcentaje) + (efectivo * marca_efectivoPorcentaje);
                         var parte_marca         = efectivo_tarjeta;
                         var parte_pd            = 0;
-
-                        if(row.comision_efectivo == false){
-                            efectivoPorcentaje  = 1;
-                        }
 
                         if(row.plan == 'porcentaje'){
                             parte_marca     = ( efectivo_tarjeta * (100-parseFloat(row.mensualidad)) ) / 100;
@@ -220,7 +221,7 @@
                                 'tarjeta'           : tarjeta,
                                 'tarjeta95'         : tarjeta * tarjetaPorcentaje,
                                 'efectivo'          : efectivo,
-                                'efectivo95'        : efectivo * efectivoPorcentaje,
+                                'efectivo95'        : efectivo * marca_efectivoPorcentaje,
                                 'efectivo_tarjeta'  : efectivo_tarjeta,
                                 'parte_marca'       : parte_marca,
                                 'parte_pd'          : parte_pd,
@@ -232,7 +233,7 @@
                             found.tarjeta           += tarjeta;
                             found.tarjeta95         += tarjeta * tarjetaPorcentaje;
                             found.efectivo          += efectivo;
-                            found.efectivo95        += efectivo * efectivoPorcentaje;
+                            found.efectivo95        += efectivo * marca_efectivoPorcentaje;
                             found.efectivo_tarjeta  += efectivo_tarjeta;
                             found.parte_marca       += parte_marca;
                             found.parte_pd          += parte_pd;
