@@ -159,9 +159,9 @@
                 this.getVenta();
             });
 
-            Global.$on('goToVentaMarca', (id_marca, marca) => {
+            Global.$on('goToVentaMarca', (id_marca, marca, comision_efectivo) => {
                 this.step = 'single_marca';
-                Global.$emit('getVentaMarca', this.from_date, this.till_date, this.tipo, id_marca, marca);
+                Global.$emit('getVentaMarca', this.from_date, this.till_date, this.tipo, id_marca, marca, comision_efectivo);
             });
         },
 
@@ -199,6 +199,10 @@
                         var parte_marca         = efectivo_tarjeta;
                         var parte_pd            = 0;
 
+                        if(row.comision_efectivo == false){
+                            efectivoPorcentaje  = 1;
+                        }
+
                         if(row.plan == 'porcentaje'){
                             parte_marca     = ( efectivo_tarjeta * (100-parseFloat(row.mensualidad)) ) / 100;
                             parte_pd        = ( efectivo_tarjeta * parseFloat(row.mensualidad) ) / 100;
@@ -210,6 +214,7 @@
                             var new_obj = {
                                 'id_marca'          : row.id_marca,
                                 'marca'             : row.marca,
+                                'comision_efectivo' : row.comision_efectivo,
                                 'plan'              : row.plan,
                                 'cantidad'          : cantidad,
                                 'tarjeta'           : tarjeta,

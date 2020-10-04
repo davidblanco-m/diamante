@@ -95,13 +95,13 @@
         },
 
         mounted() {
-            Global.$on('getVentaMarcaDetalle', (from_date, till_date, tipo, id_marca, id_producto) => {
-                this.getVentaMarcaDetalle(from_date, till_date, tipo, id_marca, id_producto);
+            Global.$on('getVentaMarcaDetalle', (from_date, till_date, tipo, id_marca, comision_efectivo, id_producto) => {
+                this.getVentaMarcaDetalle(from_date, till_date, tipo, id_marca, comision_efectivo, id_producto);
             });
         },
 
         methods: {
-            getVentaMarcaDetalle : function(from_date, till_date, tipo, id_marca, id_producto){
+            getVentaMarcaDetalle : function(from_date, till_date, tipo, id_marca, comision_efectivo, id_producto){
 	            this.$root.block_ui();
 	            axios.post('reporte_ventas/getVentaMarcaDetalle', {
                     'from_date'     : from_date,
@@ -121,6 +121,10 @@
                     if(tipo == 'sin_reduccion_efectivo_tarjeta'){
                         efectivoPorcentaje  = 1;
                         tarjetaPorcentaje   = 1;   
+                    }
+
+                    if(comision_efectivo == false){
+                        efectivoPorcentaje  = 1;   
                     }
 
                     output.forEach((row) => {

@@ -155,6 +155,13 @@
                     var output          = response.data;                
                     this.venta          = [];
 
+                    var efectivoPorcentaje  = 0.95;
+                    var tarjetaPorcentaje   = 0.95;
+
+                    if(this.currentMarca.comision_efectivo == false){
+                        efectivoPorcentaje  = 1;
+                    }
+
                     output.forEach((row) => {
                         var found       = this.venta.filter(obj => obj.id_producto+"" == row.id_producto+"")[0];
                         var tarjeta     = row.tarjeta ? parseFloat(row.importe) : 0;
@@ -168,20 +175,20 @@
                                 'nombre'            : row.nombre,
                                 'cantidad'          : cantidad,
                                 'tarjeta'           : tarjeta,
-                                'tarjeta95'         : tarjeta * 0.95,
+                                'tarjeta95'         : tarjeta * tarjetaPorcentaje,
                                 'efectivo'          : efectivo,
-                                'efectivo95'        : efectivo * 0.95,
-                                'efectivo_tarjeta'  : (tarjeta * 0.95) + (efectivo * 0.95)
+                                'efectivo95'        : efectivo * efectivoPorcentaje,
+                                'efectivo_tarjeta'  : (tarjeta * tarjetaPorcentaje) + (efectivo * efectivoPorcentaje)
                             };
 
                             this.venta.push(new_obj);
                         }else{
                             found.cantidad          += cantidad;
                             found.tarjeta           += tarjeta;
-                            found.tarjeta95         += tarjeta * 0.95;
+                            found.tarjeta95         += tarjeta * tarjetaPorcentaje;
                             found.efectivo          += efectivo;
-                            found.efectivo95        += efectivo * 0.95;
-                            found.efectivo_tarjeta  += (tarjeta * 0.95) + (efectivo * 0.95);
+                            found.efectivo95        += efectivo * efectivoPorcentaje;
+                            found.efectivo_tarjeta  += (tarjeta * tarjetaPorcentaje) + (efectivo * efectivoPorcentaje);
                         }
                     });
 
@@ -208,7 +215,7 @@
             },
 
             getVentaMarcaDetalle : function(id_producto){
-                Global.$emit('getVentaMarcaDetalle', this.currentPago.fecha_inicial, this.currentPago.fecha_final, this.currentMarca.id_marca, id_producto);
+                Global.$emit('getVentaMarcaDetalle', this.currentPago.fecha_inicial, this.currentPago.fecha_final, this.currentMarca.id_marca, this.currentMarca.comision_efectivo, id_producto);
             },
 
             pagar : function(){

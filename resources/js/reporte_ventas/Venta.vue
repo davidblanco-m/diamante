@@ -18,7 +18,7 @@
         :mobile-breakpoint="0"
     >
         <template v-slot:item.marca="{ item }">
-            <a @click="getVentaMarca(item.id_marca, item.marca)">{{ item.marca }}</a>
+            <a @click="getVentaMarca(item.id_marca, item.marca, item.comision_efectivo)">{{ item.marca }}</a>
         </template>
 
         <template v-slot:item.efectivo="{ item }">
@@ -93,8 +93,8 @@
 
         methods: {
 
-            getVentaMarca : function(id_marca, marca){
-                Global.$emit('goToVentaMarca', id_marca, marca);
+            getVentaMarca : function(id_marca, marca, comision_efectivo){
+                Global.$emit('goToVentaMarca', id_marca, marca, comision_efectivo);
             },
 
         },

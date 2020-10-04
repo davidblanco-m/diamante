@@ -82,6 +82,7 @@
                 tipo                : 'normal',
                 id_marca            : '',
                 marca               : '',
+                comision_efectivo   : '',
                 
                 venta               : [],
                 total_tarjeta       : 0,
@@ -91,18 +92,19 @@
         },
 
         mounted() {
-            Global.$on('getVentaMarca', (from_date, till_date, tipo, id_marca, marca) => {
-                this.getVentaMarca(from_date, till_date, tipo, id_marca, marca);
+            Global.$on('getVentaMarca', (from_date, till_date, tipo, id_marca, marca, comision_efectivo) => {
+                this.getVentaMarca(from_date, till_date, tipo, id_marca, marca, comision_efectivo);
             });
         },
 
         methods: {
-            getVentaMarca : function(from_date, till_date, tipo, id_marca, marca){
+            getVentaMarca : function(from_date, till_date, tipo, id_marca, marca, comision_efectivo){
                 this.from_date  = from_date;
                 this.till_date  = till_date;
                 this.tipo       = tipo;
                 this.id_marca   = id_marca;
                 this.marca      = marca;
+                this.comision_efectivo = comision_efectivo;
 
 	            this.$root.block_ui();
 	            axios.post('reporte_ventas/getVentaMarca', {
@@ -122,6 +124,10 @@
                     if(this.tipo == 'sin_reduccion_efectivo_tarjeta'){
                         efectivoPorcentaje  = 1;
                         tarjetaPorcentaje   = 1;   
+                    }
+
+                    if(comision_efectivo == false){
+                        efectivoPorcentaje  = 1;   
                     }
 
                     output.forEach((row) => {
@@ -170,7 +176,7 @@
 	        },
 
             getVentaMarcaDetalle : function(id_producto){
-                Global.$emit('getVentaMarcaDetalle', this.from_date, this.till_date, this.tipo, this.id_marca, id_producto);
+                Global.$emit('getVentaMarcaDetalle', this.from_date, this.till_date, this.tipo, this.id_marca, this.comision_efectivo, id_producto);
             },
 
             goback : function(){

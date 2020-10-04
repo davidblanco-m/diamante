@@ -101,13 +101,13 @@
         },
 
         mounted() {
-            Global.$on('getVentaMarcaDetalle', (from_date, till_date, id_marca, id_producto) => {
-                this.getVentaMarcaDetalle(from_date, till_date, id_marca, id_producto);
+            Global.$on('getVentaMarcaDetalle', (from_date, till_date, id_marca, comision_efectivo, id_producto) => {
+                this.getVentaMarcaDetalle(from_date, till_date, id_marca, comision_efectivo, id_producto);
             });
         },
 
         methods: {
-            getVentaMarcaDetalle : function(from_date, till_date, id_marca, id_producto){
+            getVentaMarcaDetalle : function(from_date, till_date, id_marca, comision_efectivo, id_producto){
 	            this.$root.block_ui();
 	            axios.post('reporte_ventas/getVentaMarcaDetalle', {
                     'from_date'     : from_date,
@@ -117,6 +117,13 @@
                 }).then(response => {
                     var output          = response.data;                
                     this.venta          = [];
+
+                    var efectivoPorcentaje  = 0.95;
+                    var tarjetaPorcentaje   = 0.95;
+
+                    if(comision_efectivo == false){
+                        efectivoPorcentaje  = 1;
+                    }
 
                     output.forEach((row) => {
                         var tarjeta     = row.tarjeta ? parseFloat(row.importe-row.descuento) : 0;
@@ -135,10 +142,10 @@
                             'descuento'         : row.descuento,
                             'naturaleza'        : row.naturaleza,
                             'tarjeta'           : tarjeta,
-                            'tarjeta95'         : tarjeta * 0.95,
+                            'tarjeta95'         : tarjeta * tarjetaPorcentaje,
                             'efectivo'          : efectivo,
-                            'efectivo95'        : efectivo * 0.95,
-                            'efectivo_tarjeta'  : (tarjeta * 0.95) + (efectivo * 0.95)
+                            'efectivo95'        : efectivo * efectivoPorcentaje,
+                            'efectivo_tarjeta'  : (tarjeta * tarjetaPorcentaje) + (efectivo * efectivoPorcentaje)
                         };
 
                         this.venta.push(new_obj);
