@@ -61,7 +61,7 @@ return [
                 'NO_ZERO_IN_DATE',
                 'NO_ZERO_DATE',
                 'ERROR_FOR_DIVISION_BY_ZERO',
-                'NO_AUTO_CREATE_USER',
+                //'NO_AUTO_CREATE_USER', // not supported by mysql 8.0
                 'NO_ENGINE_SUBSTITUTION'
             ],
             'engine' => null,
