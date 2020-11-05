@@ -12,7 +12,7 @@
 -->
     
     <v-row>
-        <v-col md="6" sm="12" cols="12">
+        <v-col md="5" sm="12" cols="12">
             <v-autocomplete 
                 outlined
                 hide-details
@@ -21,11 +21,11 @@
                 item-text="marca" 
                 label="Marca" 
                 :return-object="true"
-                @change="refreshResumen(); refreshTab();"
+                @change="refreshResumen(); setFechasMembresia(); refreshTab();"
             >
             </v-autocomplete>
         </v-col>
-        <v-col md="6" sm="12" cols="12" v-show="currentMarca!='' && currentMarca!=null">
+        <v-col md="7" sm="12" cols="12" v-show="currentMarca!='' && currentMarca!=null">
             <marca-resumen></marca-resumen>
         </v-col>
     </v-row>
@@ -52,6 +52,7 @@
                 <v-tabs v-model="tab" @change="refreshTab()" background-color="grey lighten-4">
                     <v-tab>Pagos</v-tab>
                     <v-tab>Mensualidad</v-tab>
+                    <v-tab>Membresia</v-tab>
                 </v-tabs>
 
             </v-col>
@@ -93,19 +94,41 @@
                 </v-select>
 
             </v-col>
+            <v-col md="4" sm="6" v-show="tab==2">
+
+                <v-select 
+                    class="mt-1"
+                    dense
+                    outlined
+                    hide-details
+                    v-model="currentMembresia" 
+                    :items="membresiaList" 
+                    label="Membresía" 
+                    @change="refreshTab()"
+                >
+                    <template v-slot:selection="data">
+                        {{ formatDate(data.item) }} 
+                    </template>
+                    <template v-slot:item="data">
+                        {{ formatDate(data.item) }} 
+                    </template>
+                </v-select>
+
+            </v-col>
         </v-row>
 
         <br>
 
     <!-- 
     /* ====================================================================== *
-            PAGOS O MENSUALIDAD
+            PAGOS, MENSUALIDAD O MEMBRESIA
      * ====================================================================== */
     -->
 
         <pagos v-show="tab==0"></pagos>
-        <pago v-show="tab==0"></pago>
+        <fechas-de-pago v-show="tab==0"></fechas-de-pago>
         <mensualidad v-show="tab==1"></mensualidad>
+        <membresia v-show="tab==2"></membresia>
 
     </div>
 
@@ -125,6 +148,8 @@
                 pagoList                : [],
                 currentMonth            : '',
                 monthList               : [],
+                currentMembresia        : '',
+                membresiaList           : [],
 
                 pago_marca              : '',
                 venta                   : [],
@@ -148,6 +173,10 @@
         methods: {
             getMonthYear : function(date){
                 return date ? moment(date, 'YYYY-MM-DD').format('MMMM YYYY') : '';
+            },
+
+            formatDate : function(date){
+                return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM YYYY') : '';
             },
 
             getData : function(){
@@ -180,6 +209,23 @@
                 });
             },
 
+            setFechasMembresia : function(){
+                var dates       = [];
+                var startDate   = moment(this.currentMarca.created_at, 'YYYY-MM-DD');
+                var endDate     = moment();
+
+                dates.push(startDate.clone().format('YYYY-MM-DD'));
+                while(startDate.add(6, 'months').diff(endDate) < 0) {
+                    dates.push(startDate.clone().format('YYYY-MM-DD'));
+                }
+
+                this.membresiaList = dates.slice().reverse();
+
+                if(this.membresiaList.length > 0){
+                    this.currentMembresia = this.membresiaList[0];
+                }
+            },
+
             refreshResumen : function(){
                 Global.$emit('getMarcaResumen', this.currentMarca);
             },
@@ -189,6 +235,8 @@
                     Global.$emit('getPagoMarca', this.currentMarca, this.currentPago);
                 }else if(this.tab == 1){
                     Global.$emit('getMensualidad', this.currentMarca, this.currentMonth);
+                }else if(this.tab == 2){
+                    Global.$emit('getMembresia', this.currentMarca, this.currentMembresia);
                 }
             }
 

@@ -45,7 +45,8 @@
         ],
         "files": [
             "app/Helpers/pagos_helper.php",
-            "app/Helpers/mensualidad_helper.php"
+            "app/Helpers/mensualidad_helper.php",
+            "app/Helpers/membresia_helper.php"
         ]
     },
     "autoload-dev": {

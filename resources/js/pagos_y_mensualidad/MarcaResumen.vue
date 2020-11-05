@@ -6,6 +6,7 @@
             <tr>
                 <th class="text-center">Pagos</th>
                 <th class="text-center">Mensualidad</th>
+                <th class="text-center">Membresía</th>
             </tr>
         </thead>
         <tbody>
@@ -60,6 +61,29 @@
                     </div>
 
                 </td>
+                <td class="text-center">
+                
+                    <span v-for="row in membresias.slice().reverse()" :key="row.cont" class="mr-1">
+
+                        <v-tooltip top>
+                            <template v-slot:activator="{ on }">
+                                <span v-on="on">
+
+                                    <v-icon small color="green" v-show="row.status=='pagado'">check_circle</v-icon>
+                                    <v-icon small color="red" v-show="row.status=='no_pagado'" @click="recordatorio_membresia(currentMarca.celular_pais + currentMarca.celular, row.descripcion)">warning</v-icon>
+
+                                </span>
+                            </template>
+                            <span>
+                                {{formatDate(row.descripcion)}}
+                                <br>
+                                {{ row.status=='pagado' ? 'Ya pagó' : (row.status=='aun_no_le_toca' ? 'Aún no le toca pagar' : 'No ha pagado') }}
+                            </span>
+                        </v-tooltip>
+
+                    </span>
+
+                </td>
             </tr>
             <tr v-show="loading">
                 <td class="text-center" colspan="2">Cargando...</td>
@@ -77,6 +101,7 @@
                 currentMarca        : '',
                 pagos               : [],                
                 mensualidades       : [],
+                membresias          : [],
                 loading             : false,
             }
         },
@@ -94,6 +119,10 @@
             getMonthYear : function(date){
                 return date ? moment(date, 'YYYY-MM-DD').format('MMMM YYYY') : '';
             },
+
+            formatDate : function(date){
+                return date ? moment(date, 'YYYY-MM-DD').format('DD MMMM YYYY') : '';
+            },
         	
             getMarcaResumen : function(){
                 if(this.currentMarca == '' || this.currentMarca == null) return;
@@ -104,6 +133,7 @@
                 }).then(response => {
                     this.pagos          = response.data.pagos;
                     this.mensualidades  = response.data.mensualidades;
+                    this.membresias     = response.data.membresias;
                 }).catch(error => {
                     this.$root.show_message('error', 'Oops! Algo salió mal');
                 }).then(() => {
@@ -128,6 +158,16 @@
                 }
 
                 var texto       = "Hola, nos gustaría recordarte que está pendiente el pago de la mensualidad de *"+ this.getMonthYear(mes) +"* \n\n ¡Muchas gracias! ";
+                window.open(WhatsAppUrl+"?phone="+celular+"&text="+window.encodeURIComponent(texto), '_blank')
+            },
+
+            recordatorio_membresia : function(celular, mes){
+                var WhatsAppUrl = 'https://web.whatsapp.com/send';
+                if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
+                    WhatsAppUrl = 'https://api.whatsapp.com/send'; 
+                }
+
+                var texto       = "Hola, nos gustaría recordarte que está pendiente el pago de la membresía de *"+ this.formatDate(mes) +"* \n\n ¡Muchas gracias! ";
                 window.open(WhatsAppUrl+"?phone="+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             },
 

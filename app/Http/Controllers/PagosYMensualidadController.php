@@ -7,6 +7,7 @@ use App\Pago;
 use App\Marca;
 use App\PagoMarca;
 use App\Mensualidad;
+use App\Membresia;
 use DB;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -82,11 +83,31 @@ class PagosYMensualidadController extends Controller{
             $mensualidades[] = mensualidad_hlpr_get_mensualidad($cont, $id_marca, $marca['created_at'], $month, $mensualidadList);
         }
 
+    /* TRAER MEMBRESIAS */    
+
+        $months_membresia   = membresia_hlpr_get_months($marca['created_at']); // trae los últimos 5 membresias
+        $membresiaList      = Membresia::
+                                whereIn('fecha', $months_membresia)
+                                ->whereHas('marca', function($q) use($id_marca) { 
+                                    $q->where('id_marca', '=', $id_marca); 
+                                })
+                                ->with('marca')
+                                ->get(); // trae todos las mensualidades realizadas en los ultimos 5 meses
+        
+        $cont               = 0;
+        $membresias      = [];
+        foreach ($months_membresia as $month) {
+            $cont++;
+
+            $membresias[] = membresia_hlpr_get_membresia($cont, $id_marca, $marca['created_at'], $month, $membresiaList);
+        }    
+
     /* RETURN */
 
         return [
             'pagos'             => $pagos,
-            'mensualidades'     => $mensualidades
+            'mensualidades'     => $mensualidades,
+            'membresias'        => $membresias,
         ];
     }
 
@@ -193,5 +214,33 @@ class PagosYMensualidadController extends Controller{
             }
         }
     }
+
+/* ====================================================================== *
+        MEMBRESIA
+ * ====================================================================== */    
+
+    public function getMembresia(){
+        $membresia = Membresia::where('fecha', request('fecha'))->where('id_marca', request('id_marca'))->with('marca')->first();
+
+        if(!$membresia){ // revisar si el pago ya existe
+            $membresia = '';
+        }
+
+         return [
+            'membresia'   => $membresia,
+            'marca'         => Marca::find(request('id_marca'))
+        ];
+    }
+
+    public function pagarMembresia(){
+        $membresia = request('membresia');
+
+        $test = Membresia::where('fecha', request('fecha'))->where('id_marca', $membresia['id_marca'])->first();
+        if($test){ // revisar si el pago ya existe
+            return "Este pagó ya fue realizado anteriormente";
+        }else{
+            Membresia::create($membresia);
+        }
+    }    
 
 }

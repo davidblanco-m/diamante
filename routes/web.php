@@ -112,6 +112,8 @@ Route::post('pagos_y_mensualidad/insertPago', 'PagosYMensualidadController@inser
 Route::post('pagos_y_mensualidad/pagar', 'PagosYMensualidadController@pagar');
 Route::post('pagos_y_mensualidad/getMensualidad', 'PagosYMensualidadController@getMensualidad');
 Route::post('pagos_y_mensualidad/pagarMensualidad', 'PagosYMensualidadController@pagarMensualidad');
+Route::post('pagos_y_mensualidad/getMembresia', 'PagosYMensualidadController@getMembresia');
+Route::post('pagos_y_mensualidad/pagarMembresia', 'PagosYMensualidadController@pagarMembresia');
 
 /* REPORTE MARCAS */
 

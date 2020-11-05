@@ -7,6 +7,7 @@ use App\Marca;
 use App\Pago;
 use App\PagoMarca;
 use App\Mensualidad;
+use App\Membresia;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use DB;
@@ -45,21 +46,20 @@ class ReporteMarcasController extends Controller{
 
     /* AGREGAR MENSUALIDADES A LA LISTA DE MARCAS */    
 
-    $months             = mensualidad_hlpr_get_months(); // trae los últimos 5 meses
-    $mensualidadList    = Mensualidad::whereIn('fecha', $months)->with('marca')->get(); // trae todos las mensualidades realizadas en los ultimos 5 meses
-    $cont               = 0;
+        $months             = mensualidad_hlpr_get_months(); // trae los últimos 5 meses
+        $mensualidadList    = Mensualidad::whereIn('fecha', $months)->with('marca')->get(); // trae todos las mensualidades realizadas en los ultimos 5 meses
+        $cont               = 0;
 
-    foreach ($months as $month) {
-        
-        foreach ($marcaList as $row_marca) {
-            $cont++;
+        foreach ($months as $month) {
+            
+            foreach ($marcaList as $row_marca) {
+                $cont++;
 
-            $mensualidades              = isset($row_marca->mensualidades) ? $row_marca->mensualidades : [];
-            $mensualidades[]            = mensualidad_hlpr_get_mensualidad($cont, $row_marca->id_marca, $row_marca->created_at, $month, $mensualidadList);
-            $row_marca->mensualidades   = $mensualidades;
+                $mensualidades              = isset($row_marca->mensualidades) ? $row_marca->mensualidades : [];
+                $mensualidades[]            = mensualidad_hlpr_get_mensualidad($cont, $row_marca->id_marca, $row_marca->created_at, $month, $mensualidadList);
+                $row_marca->mensualidades   = $mensualidades;
+            }
         }
-
-    }
 
     /* RETURN */
 
@@ -69,7 +69,7 @@ class ReporteMarcasController extends Controller{
 /* ====================================================================== *
         FUNCIONES PARA AGREGAR PAGOS A LAS MARCAS
  * ====================================================================== */   
-
+/*
     public function get_marcas_con_venta($from, $till){
         $from_date = Carbon::parse($from)->startOfDay();
         $till_date = Carbon::parse($till)->endOfDay();
@@ -109,11 +109,11 @@ class ReporteMarcasController extends Controller{
 
         return $found;
     }
-
+*/
 /* ====================================================================== *
         FUNCIONES PARA AGREGAR LAS MENSUALIDADES A LAS MARCAS
  * ====================================================================== */       
-
+/*
     public function get_months(){
         $months = [];
         
@@ -159,6 +159,6 @@ class ReporteMarcasController extends Controller{
 
         return $output;
     }
-
+*/
 }
 
