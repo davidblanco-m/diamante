@@ -126,7 +126,10 @@
                         tarjetaPorcentaje   = 1;   
                     }
 
-                    if(comision_efectivo == false){
+                    if(comision_efectivo == false){ // si la marca no tiene comision en efectivo activado, entonces no aplica
+                        efectivoPorcentaje  = 1;   
+                    }
+                    if(this.id_marca == null){ // no aplica en otras ventas
                         efectivoPorcentaje  = 1;   
                     }
 
@@ -140,7 +143,7 @@
                         if(found == undefined){
                             var new_obj = {
                                 'id_producto'       : row.id_producto,
-                                'nombre'            : row.nombre,
+                                'nombre'            : row.id_producto == null ? 'Otras Ventas ' : row.nombre,
                                 'cantidad'          : cantidad,
                                 'tarjeta'           : tarjeta,
                                 'tarjeta95'         : tarjeta * tarjetaPorcentaje,
@@ -176,7 +179,7 @@
 	        },
 
             getVentaMarcaDetalle : function(id_producto){
-                Global.$emit('getVentaMarcaDetalle', this.from_date, this.till_date, this.tipo, this.id_marca, this.comision_efectivo, id_producto);
+                Global.$emit('getVentaMarcaDetalle', this.from_date, this.till_date, this.tipo, this.comision_efectivo, id_producto);
             },
 
             goback : function(){

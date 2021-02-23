@@ -56,7 +56,7 @@
                     'corte' : this.corte
                 }).then(response => {
                     this.dialog  = false;
-                    Global.$emit('getCorte');
+                    Global.$emit('getInitData');
 
                     this.$root.show_message('success', 'El corte fue guardado correctamente');
                 }).catch(error => {

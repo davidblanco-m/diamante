@@ -49,22 +49,41 @@ class ReporteVentasController extends Controller{
         $from_date = Carbon::parse(request('from_date'))->startOfDay();
         $till_date = Carbon::parse(request('till_date'))->endOfDay();
 
-        $output = DB::select("
-            select 
-                p.id_producto,
-                vc.nombre,
-                exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
-                /*count(*) as cantidad,*/
-                sum( if(vc.naturaleza='C', 1, -1) * (cantidad) ) as cantidad,
-                sum( if(vc.naturaleza='C', 1, -1) * (importe-descuento) ) as importe
-            from 
-                venta_cargo vc
-                left join producto p        on p.id_producto = vc.id_producto
-                left join venta v           on v.id_venta = vc.id_venta
-            where v.fecha between ? and ?
-            and p.id_marca = ?
-            group by id_producto, tarjeta
-        ", [$from_date, $till_date, request('id_marca')]);
+        if(request('id_marca') == null){ // Otras ventas
+            $output = DB::select("
+                select 
+                    p.id_producto,
+                    vc.nombre,
+                    exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
+                    /*count(*) as cantidad,*/
+                    sum( if(vc.naturaleza='C', 1, -1) * (cantidad) ) as cantidad,
+                    sum( if(vc.naturaleza='C', 1, -1) * (importe-descuento) ) as importe
+                from 
+                    venta_cargo vc
+                    left join producto p        on p.id_producto = vc.id_producto
+                    left join venta v           on v.id_venta = vc.id_venta
+                where v.fecha between ? and ?
+                and p.id_marca is null
+                group by tarjeta
+            ", [$from_date, $till_date]);
+        }else{
+            $output = DB::select("
+                select 
+                    p.id_producto,
+                    vc.nombre,
+                    exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
+                    /*count(*) as cantidad,*/
+                    sum( if(vc.naturaleza='C', 1, -1) * (cantidad) ) as cantidad,
+                    sum( if(vc.naturaleza='C', 1, -1) * (importe-descuento) ) as importe
+                from 
+                    venta_cargo vc
+                    left join producto p        on p.id_producto = vc.id_producto
+                    left join venta v           on v.id_venta = vc.id_venta
+                where v.fecha between ? and ?
+                and p.id_marca = ?
+                group by id_producto, tarjeta
+            ", [$from_date, $till_date, request('id_marca')]);
+        }
 
         return $output;
     }
@@ -73,40 +92,47 @@ class ReporteVentasController extends Controller{
         $from_date = Carbon::parse(request('from_date'))->startOfDay();
         $till_date = Carbon::parse(request('till_date'))->endOfDay();
 
-        $output = DB::select("
-            select 
-                p.id_producto,
-                vc.nombre,
-                vc.descripcion,
-                exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
-                vc.cantidad,
-                vc.naturaleza,
-                vc.importe,
-                vc.descuento,
-                vc.cbarra,
-                v.fecha
-            from 
-                venta_cargo vc
-                left join producto p        on p.id_producto = vc.id_producto
-                left join venta v           on v.id_venta = vc.id_venta
-            where v.fecha between ? and ?
-            and p.id_marca = ?
-            and p.id_producto = ?
-        ", [$from_date, $till_date, request('id_marca'), request('id_producto')]);
-
-        /*
-        return VentaCargo::
-                whereHas('producto', function($q) { 
-                    $q->where('id_marca', '=', request('id_marca')); 
-                    $q->where('id_producto', '=', request('id_producto')); 
-                })
-                ->whereHas('venta', function($q) use($from_date, $till_date) { 
-                    $q->whereBetween('fecha', [$from_date, $till_date]);
-                })
-                ->with('venta')
-                ->with('producto')
-                ->get();    
-        */
+        if(request('id_producto') == null){ // Otras Ventas
+            $output = DB::select("
+                select 
+                    p.id_producto,
+                    vc.nombre,
+                    vc.descripcion,
+                    exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
+                    vc.cantidad,
+                    vc.naturaleza,
+                    vc.importe,
+                    vc.descuento,
+                    vc.cbarra,
+                    v.fecha
+                from 
+                    venta_cargo vc
+                    left join producto p        on p.id_producto = vc.id_producto
+                    left join venta v           on v.id_venta = vc.id_venta
+                where v.fecha between ? and ?
+                and p.id_producto is null
+            ", [$from_date, $till_date]);
+        }else{
+            $output = DB::select("
+                select 
+                    p.id_producto,
+                    vc.nombre,
+                    vc.descripcion,
+                    exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
+                    vc.cantidad,
+                    vc.naturaleza,
+                    vc.importe,
+                    vc.descuento,
+                    vc.cbarra,
+                    v.fecha
+                from 
+                    venta_cargo vc
+                    left join producto p        on p.id_producto = vc.id_producto
+                    left join venta v           on v.id_venta = vc.id_venta
+                where v.fecha between ? and ?
+                and p.id_producto = ?
+            ", [$from_date, $till_date, request('id_producto')]);
+        }
 
         return $output;
     }

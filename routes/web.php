@@ -74,6 +74,7 @@ Route::post('apartados/deleteApartado', 'ApartadosController@deleteApartado');
 /* CORTE */
 
 Route::get('corte', 'CorteController@corte')->name('corte');
+Route::post('corte/getInitData', 'CorteController@getInitData');
 Route::post('corte/getData', 'CorteController@getData');
 Route::post('corte/insertCorte', 'CorteController@insertCorte');
 Route::post('corte/cerrarCorte', 'CorteController@cerrarCorte');

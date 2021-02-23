@@ -86,8 +86,9 @@
         <v-data-table
             :headers="[
                 { text: 'ID', value: 'id_producto' },
-                { text: 'Nombre', value: 'nombre', width: '25%' },
-                { text: 'Descripción', value: 'descripcion', width: '35%' },
+                { text: 'Nombre', value: 'nombre', width: '20%' },
+                { text: 'Descripción', value: 'descripcion', width: '25%' },
+                { text: 'Creación', value: 'created_at', width: '15%' },
                 { text: 'Precio', value: 'precio' },
                 { text: '¿Maneja Stock?', value: 'maneja_stock', align: 'center'},
                 { text: 'Existencia', value: 'existencia', align: 'center' },

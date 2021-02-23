@@ -23,12 +23,18 @@
 			<v-card>
 				<v-container pa-3>
 
-					<v-text-field ref="cbarra" filled hide-details v-model="cbarra" label="Código de Barra" @keyup.enter="addProducto()"></v-text-field>
+					<v-row>
+						<v-col class="grow">
+							<v-text-field ref="cbarra" filled hide-details v-model="cbarra" label="Código de Barra" @keyup.enter="addProducto()"></v-text-field>
+						</v-col>
+						<v-col class="grow shrink text-right">
+							<v-btn fab x-sm dark @click="otrasventas()"><v-icon>launch</v-icon></v-btn>
+						</v-col>
+					</v-row>
 
 				</v-container>
 				<v-container pa-3 style="min-height: 300px;" class="grey lighten-4">
 
-					
 					<template v-for="(row, index) in ventaCargoList">
 						<v-list>
 							<v-list-item>
@@ -46,7 +52,7 @@
 										{{row.nombre}}
 									</v-list-item-title>
 									<v-list-item-subtitle>
-										{{row.descripcion}}<span class="marca_producto"> de {{row.marca}}</span>
+										{{row.descripcion}}<span class="marca_producto" v-show="row.marca != null"> de {{row.marca}}</span>
 									</v-list-item-subtitle>
 								</v-list-item-content>
 								<v-list-item-action>
@@ -282,6 +288,54 @@
          </v-card>
     </v-dialog>  
 
+<!--
+/* ====================================================================== *
+        OTRAS VENTAS
+ * ====================================================================== */
+-->	
+
+	<v-dialog v-model="dialogOtrasventas" width="600px">
+        <v-card>
+            <v-card-title class="grey lighten-4 py-4 title">Otras Ventas</v-card-title>
+            
+            <v-container>
+
+            	<v-form ref="otrasventasForm">
+	            	<v-row>
+	            		<v-col cols="12" sm="12" md="8">
+							<v-text-field 
+								filled 
+								hide-details 
+								label="Descripción" 
+								v-model="otrasventas_descripcion"
+								:rules="[required]" 
+								ref="otrasventas_descripcion"
+							>
+							</v-text-field>
+						</v-col>
+						<v-col cols="12" sm="12" md="4">
+							<v-text-field 
+								filled 
+								hide-details 
+								label="Importe" 
+								v-model="otrasventas_importe"
+								:rules="[required, number]" 
+							>
+							</v-text-field>
+						</v-col>
+					</v-row>
+				</v-form>
+
+            </v-container>
+
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn text color="primary" @click="dialogOtrasventas = false;">Cerrar</v-btn>
+                <v-btn text @click="agregarOtrasventas()">Agregar</v-btn>
+            </v-card-actions>
+         </v-card>
+    </v-dialog>      
+
 </div>
 </template>
 
@@ -312,6 +366,17 @@
                 dialogDescuento 				: false,
                 dialogDescuento_id_venta_cargo 	: '',
                 dialogDescuento_descuentoList 	: [],
+
+                /* Dialog Otras Ventas */
+
+                dialogOtrasventas  		: false,
+                otrasventas_descripcion : '',
+                otrasventas_importe 	: '',
+
+                /* Form rules */
+
+                required            : v => !!v || 'Este campo es obligatorio',
+                number              : v => !!v && ( !isNaN(v-parseFloat(v)) ) || 'Solo puedes ingresar números',
             }
         },
 
@@ -540,6 +605,45 @@
 		 		this.$forceUpdate();
 
 		 		this.dialogDescuento = false;
+		 	},
+
+		/* ====================================================================== *
+		        DESCUENTO
+		 * ====================================================================== */
+		 
+		 	otrasventas : function(){
+		 		setTimeout(() => { this.$refs.otrasventasForm.resetValidation(); }, 1);
+		 		setTimeout(()=>{ this.$refs.otrasventas_descripcion.focus(); }, 200)
+
+		 		this.dialogOtrasventas 			= true;
+		 		this.otrasventas_descripcion 	= '';
+                this.otrasventas_importe 		= '';
+		 	},
+
+		 	agregarOtrasventas : function(){
+			 	if (this.$refs.otrasventasForm.validate()) {
+
+			 		var new_cargo = {
+			 			id_venta_cargo 		: this.current_id_venta_cargo * -1, // this one is not set
+		            	id_producto_stock  : 0,
+		                id_log_cargo       : null,
+		                marca              : null,
+		                id_producto        : null,
+		                cbarra             : null,
+		                nombre             : this.otrasventas_descripcion,
+		                descripcion        : 'Otras Ventas',
+		                cantidad           : 1,
+		                importe            : this.otrasventas_importe,
+		                descuento          : 0,
+		                naturaleza         : 'C',
+		                marcaDescuentoList : [],
+			 		};
+
+	                this.ventaCargoList.unshift(new_cargo);
+	                this.current_id_venta_cargo++;
+
+	                this.dialogOtrasventas 			= false;
+	            }
 		 	},
 
         }

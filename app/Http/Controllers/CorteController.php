@@ -22,13 +22,20 @@ class CorteController extends Controller{
         return view('corte.corte');
     }
 
-    public function getData(){
-        //$corte      = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
-        $corte      = Corte::whereNull('fecha_cerrar')->first();
-        $id_corte   = $corte ? $corte->id_corte : '';
+    public function getInitData(){
+        $corteList = Corte::orderBy('id_corte', 'desc')->take(40)->get();
 
         return [
-            'corte'             => $corte,
+            'corteAbierto'      => Corte::whereNull('fecha_cerrar')->first(),
+            'currentCorte'      => count($corteList) > 0 ? $corteList[0] : '',
+            'corteList'         => $corteList,
+        ];
+    }
+
+    public function getData(){
+        $id_corte = request('id_corte');
+        
+        return [
             'ventaCargoList'    => VentaCargo
                                     ::whereHas('venta', function($q) use($id_corte) { 
                                         $q->where('id_corte', '=', $id_corte); 
@@ -58,7 +65,7 @@ class CorteController extends Controller{
 
     public function cerrarCorte(){
         //$corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
-        $corte = Corte::whereNull('fecha_cerrar')->first();
+        $corte = Corte::where('id_corte', request('id_corte'))->first();
 
         $corte->fecha_cerrar = Carbon::now();
 

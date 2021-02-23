@@ -95,18 +95,17 @@
         },
 
         mounted() {
-            Global.$on('getVentaMarcaDetalle', (from_date, till_date, tipo, id_marca, comision_efectivo, id_producto) => {
-                this.getVentaMarcaDetalle(from_date, till_date, tipo, id_marca, comision_efectivo, id_producto);
+            Global.$on('getVentaMarcaDetalle', (from_date, till_date, tipo, comision_efectivo, id_producto) => {
+                this.getVentaMarcaDetalle(from_date, till_date, tipo, comision_efectivo, id_producto);
             });
         },
 
         methods: {
-            getVentaMarcaDetalle : function(from_date, till_date, tipo, id_marca, comision_efectivo, id_producto){
+            getVentaMarcaDetalle : function(from_date, till_date, tipo, comision_efectivo, id_producto){
 	            this.$root.block_ui();
 	            axios.post('reporte_ventas/getVentaMarcaDetalle', {
                     'from_date'     : from_date,
                     'till_date'     : till_date,
-                    'id_marca' 		: id_marca,
                     'id_producto' 	: id_producto,
                 }).then(response => {
                     var output          = response.data;                
@@ -123,8 +122,11 @@
                         tarjetaPorcentaje   = 1;   
                     }
 
-                    if(comision_efectivo == false){
+                    if(comision_efectivo == false){ // si la marca no tiene comision en efectivo activado, entonces no aplica
                         efectivoPorcentaje  = 1;   
+                    }
+                    if(id_producto == null){ // no aplica en otras ventas
+                        efectivoPorcentaje  = 1;      
                     }
 
                     output.forEach((row) => {
@@ -137,6 +139,7 @@
                         var new_obj = {
                             'id_producto'       : row.id_producto,
                             'nombre'            : row.nombre,
+                            'descripcion'       : row.descripcion,
                             'cantidad'          : row.cantidad,
                             'fecha'             : row.fecha,
                             'cbarra'            : row.cbarra,

@@ -131,7 +131,9 @@ class VentasController extends Controller{
                 $productoStock      = ProductoStock::where('cbarra', $row['cbarra'])->with('producto')->first();
                 $producto           = Producto::where('cbarra', $row['cbarra'])->first();
 
-                if($productoStock){ // tiene stock
+                if($row['cbarra'] == null){
+                    // do nothing, es una venta de algo sin codigo de barras
+                }else if($productoStock){ // tiene stock
                     $this->log($productoStock->id_producto, 'Venta', 'Se vendió en el corte '.$corte->id_corte, $productoStock->cbarra);
 
                     $productoStock->delete();
@@ -146,7 +148,9 @@ class VentasController extends Controller{
             /* BORRAR DE LOG_CARGO */
 
             foreach (request('ventaCargoList') as $row) {
-                LogCargo::where('id_log_cargo', $row['id_log_cargo'])->first()->delete();
+                if($row['id_log_cargo'] != null){ // no aplica para otras ventas (no se registra un log de eso)
+                    LogCargo::where('id_log_cargo', $row['id_log_cargo'])->first()->delete();
+                }
             }
 
             if($msg != ''){

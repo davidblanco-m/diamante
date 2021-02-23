@@ -4,30 +4,44 @@
     <h1>Corte</h1>
 
     <br>
-	
-	<v-alert :value="true" color="info" icon="info" outlined v-show="currentCorte=='' || currentCorte==null">
-        No tienes un corte abierto
-    </v-alert>
 
-    <abrir-corte v-show="currentCorte=='' || currentCorte==null"></abrir-corte>
-    <cerrar-corte v-show="currentCorte!='' && currentCorte!=null"></cerrar-corte>
+    <abrir-corte v-show="corteAbierto=='' || corteAbierto==null"></abrir-corte>
+    <cerrar-corte></cerrar-corte>
 
 <!--
 /* ====================================================================== *
         CORTE
  * ====================================================================== */
 -->    
-
-    <v-alert :value="true" color="success" icon="check_circle" outlined v-if="currentCorte!='' && currentCorte!=null">
-        <v-row no-gutters>
-            <v-col class="grow">
-                Corte {{currentCorte.id_corte}}
-            </v-col>
-            <v-col class="shrink text-no-wrap">
-                Fecha Apertura: {{currentCorte.fecha_abrir}}
-            </v-col>
-        </v-row>
-    </v-alert>
+    <v-row>
+        <v-col rows="12" sm="2">
+            <v-select 
+                dense
+                outlined
+                hide-details
+                v-model="currentCorte" 
+                :items="corteList" 
+                label="Corte" 
+                @change="getData()"
+                return-object
+                item-text="id_corte" 
+            >
+            </v-select>
+        </v-col>
+        <v-col rows="12" sm="10">
+            <v-alert class="pa-2 ma-0" :value="true" :color="currentCorte.fecha_cerrar!=null ? 'error' : 'success'" outlined v-if="currentCorte!='' && currentCorte!=null">
+                <v-row no-gutters>
+                    <v-col class="text-no-wrap">
+                        Fecha Apertura: {{currentCorte.fecha_abrir}}
+                    </v-col>
+                     <v-col class="text-right text-no-wrap">
+                        <div v-show="currentCorte.fecha_cerrar!=null">Fecha Cierre: {{currentCorte.fecha_cerrar}}</div>
+                        <v-btn v-show="currentCorte.fecha_cerrar==null" outlined x-small class="error" dark @click="cerrarCorte()">Cerrar Corte</v-btn>
+                    </v-col>
+                </v-row>
+            </v-alert>
+        </v-col>
+    </v-row>
 
     <v-row v-show="currentCorte!='' && currentCorte!=null">
         <v-col cols="12" sm="12" md="6" class="ventas_por_marca">
@@ -174,6 +188,9 @@
     export default {
         data(){
             return {
+                corteList           : [],
+                id_corte            : 0,
+                corteAbierto        : {},
                 currentCorte        : {},
                 ventaCargoList      : [],
                 ventaAbonoList      : [],
@@ -191,18 +208,40 @@
         },
 
         mounted() {
-            this.getCorte();
+            this.getInitData();
 
-            Global.$on('getCorte', () => {
-                this.getCorte();
+            Global.$on('getInitData', () => {
+                this.getInitData();
+            });
+
+            Global.$on('getData', () => {
+                this.getData();
             });
         },
 
         methods: {
-            getCorte : function(){
+            getInitData : function(){
+                this.$root.block_ui();
+                axios.post('corte/getInitData').then(response => {
+                    this.corteAbierto      = response.data.corteAbierto;
+                    this.currentCorte      = response.data.currentCorte;
+                    this.corteList         = response.data.corteList;
+                    
+                    this.getData();
+                }).catch(error => {
+                    this.$root.show_message('error', 'Oops! Algo salió mal');
+                }).then(() => {
+                    this.$root.unblock_ui();
+                });
+            },
+
+            getData : function(){
+                if(this.currentCorte == '') return;
+
 	            this.$root.block_ui();
-	            axios.post('corte/getData').then(response => {
-	                this.currentCorte      = response.data.corte;
+	            axios.post('corte/getData', {
+                    'id_corte' : this.currentCorte.id_corte
+                }).then(response => {
                     this.ventaCargoList    = response.data.ventaCargoList;
                     this.ventaAbonoList    = response.data.ventaAbonoList;
 
@@ -221,7 +260,7 @@
                 this.venta          = [];
                 this.total_venta    = 0;
                 this.ventaCargoList.forEach((row) => {
-                    var check       = this.venta.filter((obj) => { return obj.id_marca+"" === row.producto.marca.id_marca+""; })[0];
+                    var check       = this.venta.filter((obj) => { return obj.id_marca+"" === (row.producto == null ? null : row.producto.marca.id_marca)+""; })[0];
                     var importe     = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
                     var descuento   = row.naturaleza == 'A' ? parseFloat(row.descuento*-1) : parseFloat(row.descuento);
 
@@ -230,8 +269,8 @@
                         check.descuento = check.descuento + descuento;
                     }else{
                         this.venta.push({ 
-                            id_marca    : row.producto.marca.id_marca,
-                            marca       : row.producto.marca.marca,
+                            id_marca    : row.producto != null ? row.producto.marca.id_marca : null,
+                            marca       : row.producto != null ? row.producto.marca.marca : 'Otras Ventas',
                             importe     : importe,
                             descuento   : descuento
                         });
@@ -274,7 +313,7 @@
                 this.venta_detalle          = [];
                 this.total_venta_detalle    = 0;
                 this.ventaCargoList.forEach((row) => {
-                    if(row.producto.marca.id_marca == id_marca){
+                    if( (row.producto==null ? null : row.producto.marca.id_marca) == id_marca){
                         var importe     = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
                         var descuento   = row.naturaleza == 'A' ? parseFloat(row.descuento*-1) : parseFloat(row.descuento);
 
@@ -294,6 +333,10 @@
                 });
 
                 this.dialog                 = true;
+            },
+
+            cerrarCorte : function(){
+                Global.$emit('cerrarCorte', this.currentCorte.id_corte);
             },
 
         },

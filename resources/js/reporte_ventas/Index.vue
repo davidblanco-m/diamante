@@ -19,7 +19,7 @@
     --> 
         
         <v-row>
-            <v-col class="grow">
+            <v-col cols="12" sm="3">
                 <v-dialog
                     v-model="from_date_dialog"
                     width="290px"
@@ -39,7 +39,7 @@
                 </v-dialog>
             </v-col>
 
-            <v-col class="grow">
+            <v-col cols="12" sm="3">
                 <v-dialog
                     v-model="till_date_dialog"
                     width="290px"
@@ -59,7 +59,7 @@
                 </v-dialog>
             </v-col>
 
-            <v-col class="grow">
+            <v-col cols="12" sm="3">
                 <v-select
                     :items="[
                         { value: 'normal', text: 'Normal' },
@@ -72,10 +72,11 @@
                     item-value="value"
                     v-model="tipo"
                     label="Plan"
+                    hide-details
                 ></v-select>
             </v-col>
 
-            <v-col class="grow">
+            <v-col cols="12" sm="3">
                 <v-btn color="info" class="ma-0" @click="getVenta()">Actualizar</v-btn>
             </v-col>
         </v-row>
@@ -193,8 +194,11 @@
 
                     output.forEach((row) => {
                         var marca_efectivoPorcentaje = efectivoPorcentaje;
-                        if(row.comision_efectivo == 0){
+                        if(row.comision_efectivo == 0){ // si la marca no tiene comision en efectivo activado, entonces no aplica
                             marca_efectivoPorcentaje  = 1;
+                        }
+                        if(row.marca == null){ // no aplica en otras ventas
+                            marca_efectivoPorcentaje  = 1;   
                         }
 
                         var found               = this.venta.filter(obj => obj.id_marca+"" == row.id_marca+"")[0];
@@ -214,7 +218,7 @@
                         if(found == undefined){
                             var new_obj = {
                                 'id_marca'          : row.id_marca,
-                                'marca'             : row.marca,
+                                'marca'             : row.marca == null ? 'Otras Ventas' : row.marca,
                                 'comision_efectivo' : row.comision_efectivo,
                                 'plan'              : row.plan,
                                 'cantidad'          : cantidad,
