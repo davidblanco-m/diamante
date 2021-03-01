@@ -8,7 +8,7 @@ use DateTimeInterface;
 class Venta extends Model{
     protected $table 		= 'venta';
 	protected $primaryKey 	= 'id_venta';
-    protected $fillable 	= ['id_corte', 'id_user', 'fecha', 'devuelta', 'id_venta_devuelta'];
+    protected $fillable 	= ['id_corte', 'id_usuario', 'fecha', 'tipo', 'id_mensualidad', 'id_membresia', 'devuelta', 'id_venta_devuelta'];
 
     protected function serializeDate(DateTimeInterface $date){
         return $date->format('Y-m-d H:i:s');
@@ -18,8 +18,8 @@ class Venta extends Model{
         return $this->belongsTo('App\Corte', 'id_corte', 'id_corte');
     }
 
-    public function user(){
-        return $this->belongsTo('App\User', 'id_user', 'id');
+    public function usuario(){
+        return $this->belongsTo('App\Usuario', 'id_usuario', 'id_usuario');
     }
 
     public function venta_cargo_list(){

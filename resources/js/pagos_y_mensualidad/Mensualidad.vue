@@ -1,6 +1,12 @@
 <template>
 <div>
 
+<!--
+/* ====================================================================== *
+        PAGAR
+ * ====================================================================== */
+-->    
+
     <v-card v-if="mensualidad == ''">
 		<v-container class="text-center pa-10">
 			<v-btn color="red" fab dark>
@@ -59,9 +65,34 @@
     		<div class="body-1">{{currentMarca.comentarios}}</div>
     		<br><br>
 
-    		<v-btn color="success" @click="pagar()">Pagar</v-btn>
+            <v-row dense style="max-width: 500px; margin: auto;">
+                <v-col cols="6" sm="6" md="6">
+                    <v-select
+                        :items="[
+                            { value: 'efectivo', text: 'Efectivo' },
+                            { value: 'tarjeta', text: 'Tarjeta' },
+                            { value: 'transferencia', text: 'Transferencia' },
+                        ]"
+                        item-text="text"
+                        item-value="value"
+                        v-model="tipo"
+                        label="Tipo"
+                        outlined
+                        dense
+                    ></v-select>
+                </v-col>
+                <v-col cols="6" sm="6" md="6" class="text-left">
+                    <v-btn block color="success" @click="pagar()">Pagar</v-btn>
+                </v-col>
+            </v-row>
 		</v-container>		
 	</v-card>
+
+<!--
+/* ====================================================================== *
+        PAGADO
+ * ====================================================================== */
+-->        
 
 	<v-card v-if="mensualidad != ''">
 		<v-container class="text-center pa-10">
@@ -105,6 +136,7 @@
                 currentMonth            : '',
 
                 mensualidad 			: '',
+                tipo                    : 'efectivo',
 
                 ajuste_mensualidad      : 0,
                 ajuste_costo_diario     : 0,
@@ -187,7 +219,8 @@
 
                     this.$root.block_ui();
                     axios.post('pagos_y_mensualidad/pagarMensualidad',{
-                        mensualidad   : mensualidad,
+                        mensualidad     : mensualidad,
+                        tipo            : this.tipo
                     }).then(response => {
                         if(response.data == ''){ // no errors
                             this.$root.show_message('success', 'Se guardó el pago correctamente');

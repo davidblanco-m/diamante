@@ -8,7 +8,7 @@ use DateTimeInterface;
 class LogCargo extends Model{
     protected $table 		= 'log_cargo';
 	protected $primaryKey 	= 'id_log_cargo';
-    protected $fillable 	= ['id_log_cargo', 'id_corte', 'id_producto_stock', 'id_producto', 'cbarra', 'nombre', 'descripcion', 'precio', 'id_user'];
+    protected $fillable 	= ['id_log_cargo', 'id_corte', 'id_producto_stock', 'id_producto', 'cbarra', 'nombre', 'descripcion', 'precio', 'id_usuario'];
 
     protected function serializeDate(DateTimeInterface $date){
         return $date->format('Y-m-d H:i:s');
@@ -22,7 +22,7 @@ class LogCargo extends Model{
         return $this->belongsTo('App\Producto', 'id_producto', 'id_producto');
     }
 
-    public function user(){
-        return $this->belongsTo('App\User', 'id_user', 'id');
+    public function usuario(){
+        return $this->belongsTo('App\Usuario', 'id_usuario', 'id_usuario');
     }
 }

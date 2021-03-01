@@ -8,7 +8,7 @@ use DateTimeInterface;
 class LogStock extends Model{
 	protected $table 		= 'log_stock';
 	protected $primaryKey 	= 'id_log_stock';
-    protected $fillable 	= ['id_producto', 'id_user', 'transaccion', 'descripcion', 'cbarra'];
+    protected $fillable 	= ['id_producto', 'id_usuario', 'transaccion', 'descripcion', 'cbarra'];
 
     protected function serializeDate(DateTimeInterface $date){
         return $date->format('Y-m-d H:i:s');
@@ -18,7 +18,7 @@ class LogStock extends Model{
         return $this->belongsTo('App\Producto', 'id_producto', 'id_producto');
     }
 
-    public function user(){
-        return $this->belongsTo('App\User', 'id_user', 'id');
+    public function usuario(){
+        return $this->belongsTo('App\Usuario', 'id_usuario', 'id_usuario');
     }
 }

@@ -72,7 +72,9 @@
                         <v-col cols="12" sm="10" md="10">
                             {{item2.nombre}}
                             <br>
-                            <div class="marca_producto">[{{item2.cbarra}}] de {{item2.marca}}</div>
+                            <div class="marca_producto" v-show="item2.cargo_tipo == 'producto'">[{{item2.cbarra}}] de {{item2.marca}}</div>
+                            <div class="marca_producto" v-show="item2.cargo_tipo == 'otras_ventas'">{{item2.cargo_tipo}}</div>
+                            <div class="marca_producto" v-show="item2.cargo_tipo == 'mensualidad' || item2.cargo_tipo == 'membresia'">{{item2.cargo_descripcion}}</div>
                         </v-col>
                         <v-col cols="12" sm="2" md="2" class="text-right">
                             ${{item2.importe}} 
@@ -80,7 +82,7 @@
                     </v-row>
                 </td>
                 <td class="text-right">
-                    <v-btn class="boton_devolver" v-show="item.devuelta==0 && item.id_venta_devuelta==null" x-small dark @click="openDevolver(item.id_venta)">Devolver</v-btn>
+                    <v-btn class="boton_devolver" v-show="item.devuelta==0 && item.id_venta_devuelta==null && item.venta_tipo!='pagosymensualidad'" x-small dark @click="openDevolver(item.id_venta)">Devolver</v-btn>
                     <span v-show="item.id_venta_devuelta>0">Devolución de {{item.id_venta_devuelta}}</span>
                     <span v-show="item.devuelta==1">Ya fue devuelta</span>
                 </td>
@@ -160,6 +162,7 @@
                             output.push({
                                 id_venta            : row.id_venta,
                                 venta_fecha         : row.venta_fecha,
+                                venta_tipo          : row.venta_tipo,
                                 abono_tipo          : row.abono_tipo,
                                 abono_descripcion   : row.abono_descripcion,
                                 abono_importe       : row.abono_importe,

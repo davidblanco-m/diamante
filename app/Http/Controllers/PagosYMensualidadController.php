@@ -8,6 +8,9 @@ use App\Marca;
 use App\PagoMarca;
 use App\Mensualidad;
 use App\Membresia;
+use App\Corte;
+use App\Venta;
+use Auth;
 use DB;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -16,7 +19,7 @@ class PagosYMensualidadController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin');
+        $this->middleware('role:super,admin,ventas-admin');
     }
     
     public function pagos_y_mensualidad(){
@@ -200,18 +203,63 @@ class PagosYMensualidadController extends Controller{
     public function pagarMensualidad(){
         $mensualidad = request('mensualidad');
 
-        $test = Mensualidad::where('fecha', request('fecha'))->where('id_marca', $mensualidad['id_marca'])->first();
-        if($test){ // revisar si el pago ya existe
-            return "Este pagó ya fue realizado anteriormente";
-        }else{
-            Mensualidad::create($mensualidad);
+        $marca              = Marca::where('id_marca', $mensualidad['id_marca']);
+        $corte              = Corte::whereNull('fecha_cerrar')->first();
+        $existeMensualidad  = Mensualidad::where('fecha', request('fecha'))->where('id_marca', $mensualidad['id_marca'])->first();
 
-            // Se debe hacer el ajuste al pagar la mensualidad 
-            $marca = Marca::find($mensualidad['id_marca']);
-            if(!$marca->ajuste){
-                $marca->ajuste = true;
-                $marca->save();
-            }
+        if($existeMensualidad){ // revisar si el pago ya existe
+            return "Este pagó ya fue realizado anteriormente";
+        }else if(!$corte){
+            return "Para acreditar una mensualidad debe de haber un corte abierto";
+        }else{
+
+            DB::transaction(function () use ($mensualidad, $corte) {
+
+                // Crear mensualidad
+                $new_mensualidad = Mensualidad::create($mensualidad);
+
+                // Se debe hacer el ajuste al pagar la mensualidad 
+                $marca = Marca::find($mensualidad['id_marca']);
+                if(!$marca->ajuste){
+                    $marca->ajuste = true;
+                    $marca->save();
+                }
+
+                /* new cargos */
+                $new_cargos = [
+                    array(
+                        'tipo'          => 'mensualidad',
+                        'nombre'        => 'Mensualidad de '.$marca->marca,
+                        'descripcion'   => "En ".request('tipo')." de ".$mensualidad['fecha'],
+                        'cantidad'      => 1,
+                        'importe'       => $mensualidad['mensualidad'],
+                        'descuento'     => 0,
+                        'naturaleza'    => 'C'
+                    )
+                ];
+
+                /* new abonos */
+                $new_abonos = [
+                    array(
+                        'tipo'          => request('tipo'),
+                        'importe'       => $mensualidad['mensualidad'],
+                        'naturaleza'    => 'A',
+                    )
+                ];
+
+                /* new venta */
+                $new_venta          = Venta::create([
+                                        'id_usuario'        => Auth::id(),
+                                        'id_corte'          => $corte->id_corte,
+                                        'fecha'             => Carbon::now(),
+                                        'tipo'              => 'pagosymensualidad',
+                                        'id_mensualidad'    => $new_mensualidad->id_mensualidad
+                                    ]);
+                $new_venta->venta_cargo_list()->createMany($new_cargos);
+                $new_venta->venta_abono_list()->createMany($new_abonos);
+
+            });
+
         }
     }
 
@@ -233,13 +281,60 @@ class PagosYMensualidadController extends Controller{
     }
 
     public function pagarMembresia(){
-        $membresia = request('membresia');
+        $membresia  = request('membresia');
 
-        $test = Membresia::where('fecha', request('fecha'))->where('id_marca', $membresia['id_marca'])->first();
-        if($test){ // revisar si el pago ya existe
+        $corte              = Corte::whereNull('fecha_cerrar')->first();
+        $existeMembresia    = Membresia::where('fecha', request('fecha'))->where('id_marca', $membresia['id_marca'])->first();
+        
+        if($existeMembresia){ // revisar si el pago ya existe
             return "Este pagó ya fue realizado anteriormente";
+        }else if(!$corte){
+            return "Para acreditar una membresía debe de haber un corte abierto";
         }else{
-            Membresia::create($membresia);
+
+            DB::transaction(function () use ($membresia, $corte) {
+
+                // Crear membresia
+                $new_membresia = Membresia::create($membresia);
+
+                // Traer marca
+                $marca = Marca::find($membresia['id_marca']);
+
+                /* new cargos */
+                $new_cargos = [
+                    array(
+                        'tipo'          => 'membresia',
+                        'nombre'        => 'Membresia de '.$marca->marca,
+                        'descripcion'   => "En ".request('tipo')." de ".$membresia['fecha'],
+                        'cantidad'      => 1,
+                        'importe'       => $membresia['membresia'],
+                        'descuento'     => 0,
+                        'naturaleza'    => 'C'
+                    )
+                ];
+
+                /* new abonos */
+                $new_abonos = [
+                    array(
+                        'tipo'          => request('tipo'),
+                        'importe'       => $membresia['membresia'],
+                        'naturaleza'    => 'A',
+                    )
+                ];
+
+                /* new venta */
+                $new_venta          = Venta::create([
+                                        'id_usuario'        => Auth::id(),
+                                        'id_corte'          => $corte->id_corte,
+                                        'fecha'             => Carbon::now(),
+                                        'tipo'              => 'pagosymensualidad',
+                                        'id_membresia'      => $new_membresia->id_membresia
+                                    ]);
+                $new_venta->venta_cargo_list()->createMany($new_cargos);
+                $new_venta->venta_abono_list()->createMany($new_abonos);
+
+            });
+
         }
     }    
 

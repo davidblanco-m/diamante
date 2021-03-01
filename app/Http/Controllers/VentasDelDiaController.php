@@ -16,7 +16,7 @@ class VentasDelDiaController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin,cajero,cajero-admin');
+        $this->middleware('role:super,admin,ventas-admin,ventas');
     }
 
     public function ventas_del_dia(){
@@ -31,8 +31,9 @@ class VentasDelDiaController extends Controller{
             select 
                 vc.id_venta_cargo,
                 vc.cbarra,
-                p.id_producto,
-                p.nombre,
+                vc.nombre,
+                vc.descripcion as cargo_descripcion,
+                vc.tipo as cargo_tipo,
                 if(vc.naturaleza='C', 1, -1) * (vc.importe-vc.descuento) as importe,
                 (select marca from marca where id_marca=p.id_marca) as marca,
 
@@ -43,7 +44,8 @@ class VentasDelDiaController extends Controller{
                 v.fecha as venta_fecha,
                 v.id_venta,
                 v.devuelta,
-                v.id_venta_devuelta
+                v.id_venta_devuelta,
+                v.tipo as venta_tipo
             from 
                 venta_cargo vc
                 left join producto p        on p.id_producto = vc.id_producto
@@ -94,10 +96,11 @@ class VentasDelDiaController extends Controller{
             /* NEW VENTA */
 
             $new_venta          = Venta::create([
-                                    'id_user'           => Auth::id(),
+                                    'id_usuario'        => Auth::id(),
                                     'id_corte'          => $corte->id_corte,
                                     'fecha'             => Carbon::now(),
-                                    'id_venta_devuelta' => $venta->id_venta
+                                    'id_venta_devuelta' => $venta->id_venta,
+                                    'tipo'              => 'venta'
                                 ]);
 
             $new_venta->venta_cargo_list()->createMany($new_cargos);
@@ -109,7 +112,7 @@ class VentasDelDiaController extends Controller{
             foreach ($venta->venta_cargo_list->toArray() as $row) {
                 $producto = Producto::where('id_producto', $row['id_producto'])->first();
 
-                if($producto->maneja_stock){ // regresar existencia solo si el producto tiene stock, si no, pues no se hace nada
+                if($producto && $producto->maneja_stock){ // regresar existencia solo si el producto tiene stock, si no, pues no se hace nada
 
                     // check if cbarra already exists in another product
 
@@ -151,7 +154,7 @@ class VentasDelDiaController extends Controller{
     private function log($id_producto, $transaccion, $descripcion, $cbarras){
         LogStock::create([
             'id_producto'       => $id_producto,
-            'id_user'           => Auth::id(),
+            'id_usuario'        => Auth::id(),
             'transaccion'       => $transaccion,
             'descripcion'       => $descripcion,
             'cbarra'            => $cbarras

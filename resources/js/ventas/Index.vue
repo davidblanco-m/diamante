@@ -52,7 +52,8 @@
 										{{row.nombre}}
 									</v-list-item-title>
 									<v-list-item-subtitle>
-										{{row.descripcion}}<span class="marca_producto" v-show="row.marca != null"> de {{row.marca}}</span>
+										{{row.descripcion}}
+										<span v-show="row.tipo == 'producto'"> de {{row.marca}}</span>
 									</v-list-item-subtitle>
 								</v-list-item-content>
 								<v-list-item-action>
@@ -608,7 +609,7 @@
 		 	},
 
 		/* ====================================================================== *
-		        DESCUENTO
+		        OTRAS VENTAS
 		 * ====================================================================== */
 		 
 		 	otrasventas : function(){
@@ -625,18 +626,19 @@
 
 			 		var new_cargo = {
 			 			id_venta_cargo 		: this.current_id_venta_cargo * -1, // this one is not set
-		            	id_producto_stock  : 0,
-		                id_log_cargo       : null,
-		                marca              : null,
-		                id_producto        : null,
-		                cbarra             : null,
-		                nombre             : this.otrasventas_descripcion,
-		                descripcion        : 'Otras Ventas',
-		                cantidad           : 1,
-		                importe            : this.otrasventas_importe,
-		                descuento          : 0,
-		                naturaleza         : 'C',
-		                marcaDescuentoList : [],
+		            	id_producto_stock  	: 0,
+		                id_log_cargo       	: null,
+		                marca              	: null,
+		                id_producto        	: null,
+		                cbarra             	: null,
+		                tipo 				: 'otras ventas',
+		                nombre             	: this.otrasventas_descripcion,
+		                descripcion        	: 'Otras Ventas',
+		                cantidad           	: 1,
+		                importe            	: this.otrasventas_importe,
+		                descuento          	: 0,
+		                naturaleza         	: 'C',
+		                marcaDescuentoList 	: [],
 			 		};
 
 	                this.ventaCargoList.unshift(new_cargo);

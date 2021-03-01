@@ -11,6 +11,7 @@
     "/js/productos.js": "/js/productos.js",
     "/js/reporte_marcas.js": "/js/reporte_marcas.js",
     "/js/reporte_ventas.js": "/js/reporte_ventas.js",
+    "/js/usuarios.js": "/js/usuarios.js",
     "/js/ventas.js": "/js/ventas.js",
     "/js/ventas_del_dia.js": "/js/ventas_del_dia.js",
     "/css/app.css": "/css/app.css"

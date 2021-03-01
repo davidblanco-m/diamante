@@ -20,7 +20,7 @@ class VentasController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin,cajero,cajero-admin');
+        $this->middleware('role:super,admin,ventas-admin,ventas');
     }
     
     public function ventas(){
@@ -76,7 +76,7 @@ class VentasController extends Controller{
                 'nombre'            => $producto->nombre,
                 'descripcion'       => $producto->descripcion,
                 'precio'            => $producto->precio,
-                'id_user'           => Auth::id(),
+                'id_usuario'        => Auth::id(),
             ]);
 
             $output = [
@@ -85,6 +85,7 @@ class VentasController extends Controller{
                 'id_producto'           => $producto->id_producto,
                 'cbarra'                => $cbarra,
                 'nombre'                => $producto->nombre,
+                'tipo'                  => 'producto',
                 'descripcion'           => $producto->descripcion,
                 'marca'                 => $producto->marca->marca,
                 'cantidad'              => 1,
@@ -116,9 +117,10 @@ class VentasController extends Controller{
             /* VENTA */
 
             $venta = Venta::create([
-                'id_user'   => Auth::id(),
-                'id_corte'  => $corte->id_corte,
-                'fecha'     => Carbon::now()
+                'id_usuario'    => Auth::id(),
+                'id_corte'      => $corte->id_corte,
+                'fecha'         => Carbon::now(),
+                'tipo'          => 'venta'
             ]);
 
             $venta->venta_cargo_list()->createMany(request('ventaCargoList'));
@@ -131,8 +133,8 @@ class VentasController extends Controller{
                 $productoStock      = ProductoStock::where('cbarra', $row['cbarra'])->with('producto')->first();
                 $producto           = Producto::where('cbarra', $row['cbarra'])->first();
 
-                if($row['cbarra'] == null){
-                    // do nothing, es una venta de algo sin codigo de barras
+                if($row['tipo'] != 'producto'){
+                    // do nothing, no es una venta de algun producto (puede ser otras ventas)
                 }else if($productoStock){ // tiene stock
                     $this->log($productoStock->id_producto, 'Venta', 'Se vendió en el corte '.$corte->id_corte, $productoStock->cbarra);
 
@@ -168,7 +170,7 @@ class VentasController extends Controller{
     private function log($id_producto, $transaccion, $descripcion, $cbarras){
         LogStock::create([
             'id_producto'       => $id_producto,
-            'id_user'           => Auth::id(),
+            'id_usuario'        => Auth::id(),
             'transaccion'       => $transaccion,
             'descripcion'       => $descripcion,
             'cbarra'            => $cbarras

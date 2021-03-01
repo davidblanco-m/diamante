@@ -11,7 +11,7 @@ class ReporteVentasController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin');
+        $this->middleware('role:super,admin');
     }
 
     public function reporte_ventas(){
@@ -39,6 +39,7 @@ class ReporteVentasController extends Controller{
                 left join marca m           on m.id_marca = p.id_marca
                 left join venta v           on v.id_venta = vc.id_venta
             where v.fecha between ? and ?
+            and v.tipo = 'venta'
             group by id_marca, tarjeta
         ", [$from_date, $till_date]);
 
@@ -49,7 +50,7 @@ class ReporteVentasController extends Controller{
         $from_date = Carbon::parse(request('from_date'))->startOfDay();
         $till_date = Carbon::parse(request('till_date'))->endOfDay();
 
-        if(request('id_marca') == null){ // Otras ventas
+        if(request('id_marca') == null){ // Otras ventas (sin marca)
             $output = DB::select("
                 select 
                     p.id_producto,
@@ -63,6 +64,7 @@ class ReporteVentasController extends Controller{
                     left join producto p        on p.id_producto = vc.id_producto
                     left join venta v           on v.id_venta = vc.id_venta
                 where v.fecha between ? and ?
+                and v.tipo = 'venta'
                 and p.id_marca is null
                 group by tarjeta
             ", [$from_date, $till_date]);
@@ -80,6 +82,7 @@ class ReporteVentasController extends Controller{
                     left join producto p        on p.id_producto = vc.id_producto
                     left join venta v           on v.id_venta = vc.id_venta
                 where v.fecha between ? and ?
+                and v.tipo = 'venta'
                 and p.id_marca = ?
                 group by id_producto, tarjeta
             ", [$from_date, $till_date, request('id_marca')]);
@@ -92,7 +95,7 @@ class ReporteVentasController extends Controller{
         $from_date = Carbon::parse(request('from_date'))->startOfDay();
         $till_date = Carbon::parse(request('till_date'))->endOfDay();
 
-        if(request('id_producto') == null){ // Otras Ventas
+        if(request('id_producto') == null){ // Otras Ventas (sin marca)
             $output = DB::select("
                 select 
                     p.id_producto,
@@ -110,6 +113,7 @@ class ReporteVentasController extends Controller{
                     left join producto p        on p.id_producto = vc.id_producto
                     left join venta v           on v.id_venta = vc.id_venta
                 where v.fecha between ? and ?
+                and v.tipo = 'venta'
                 and p.id_producto is null
             ", [$from_date, $till_date]);
         }else{
@@ -130,6 +134,7 @@ class ReporteVentasController extends Controller{
                     left join producto p        on p.id_producto = vc.id_producto
                     left join venta v           on v.id_venta = vc.id_venta
                 where v.fecha between ? and ?
+                and v.tipo = 'venta'
                 and p.id_producto = ?
             ", [$from_date, $till_date, request('id_producto')]);
         }

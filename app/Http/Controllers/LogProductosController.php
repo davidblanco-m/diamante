@@ -12,7 +12,7 @@ class LogProductosController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin');
+        $this->middleware('role:super,admin');
     }
     
     public function log_productos(){

@@ -44,7 +44,7 @@
     </v-row>
 
     <v-row v-show="currentCorte!='' && currentCorte!=null">
-        <v-col cols="12" sm="12" md="6" class="ventas_por_marca">
+        <v-col cols="12" sm="12" md="6">
 
         <!--
         /* ====================================================================== *
@@ -53,7 +53,7 @@
         -->
 
             <v-toolbar dark flat>
-                <v-toolbar-title>Venta</v-toolbar-title>
+                <v-toolbar-title>Marcas</v-toolbar-title>
             </v-toolbar>
 
             <v-simple-table class="elevation-1">
@@ -67,9 +67,11 @@
                     <tr>
                         <td colspan="2" v-show="venta.length == 0" class="text-center">No se encontraron registros</td>
                     </tr>
-                    <tr v-for="item in venta" :key="item.marca">
+                    <tr v-for="item in venta" :key="item.id_venta">
                         <td>
-                            <a @click="generateVentaDetalle(item.id_marca)">{{ item.marca }}</a>
+                            <a @click="generateVentaDetalle(item.tipo, item.id_marca)">
+                                {{ item.tipo == 'producto' ? item.marca : item.tipo }}
+                            </a>
                         </td>
                         <td class="text-right">${{ item.importe - item.descuento }}</td>
                     </tr>
@@ -106,7 +108,7 @@
                     <tr>
                         <td colspan="2" v-show="dinero.length == 0" class="text-center">No se encontraron registros</td>
                     </tr>
-                    <tr v-for="item in dinero" :key="item.marca">
+                    <tr v-for="item in dinero" :key="item.id_venta">
                         <td>{{ item.tipo }}</td>
                         <td class="text-right">${{ item.importe }}</td>
                     </tr>
@@ -119,7 +121,18 @@
                 </tbody>
             </v-simple-table>
 
-            <contar-dinero :dinero="dinero"></contar-dinero>
+            <br>
+
+            <v-row dense>
+                <v-col cols="12" sm="8" md="8" style="font-size: 18px;">
+                    Corte: <strong>${{ efectivoCorte }}</strong>
+                    &nbsp;&nbsp;
+                    Rentas: <strong>${{ efectivoRentas }}</strong>
+                </v-col>
+                <v-col cols="12" sm="4" md="4">
+                    <contar-dinero :dinero="dinero"></contar-dinero>
+                </v-col>
+            </v-row>
 
         </v-col>
     </v-row>
@@ -192,12 +205,18 @@
                 id_corte            : 0,
                 corteAbierto        : {},
                 currentCorte        : {},
+
                 ventaCargoList      : [],
                 ventaAbonoList      : [],
+
                 venta               : [],
                 total_venta         : 0,
+
                 dinero              : [],
                 total_dinero        : 0,
+
+                efectivoCorte       : 0,
+                efectivoRentas      : 0,
 
                 /* Detalles de la venta */
 
@@ -220,6 +239,11 @@
         },
 
         methods: {
+
+        /* ====================================================================== *
+                CORTE
+         * ====================================================================== */    
+
             getInitData : function(){
                 this.$root.block_ui();
                 axios.post('corte/getInitData').then(response => {
@@ -248,6 +272,7 @@
                     if(this.currentCorte!='' && this.currentCorte!=null){
                         this.generateVenta();
                         this.generateDinero();
+                        this.generateEfectivo();
                     }
 	            }).catch(error => {
 	                this.$root.show_message('error', 'Oops! Algo salió mal');
@@ -256,11 +281,25 @@
 	            });
 	        },
 
+            cerrarCorte : function(){
+                Global.$emit('cerrarCorte', this.currentCorte.id_corte);
+            },
+
+        /* ====================================================================== *
+                GENERAR VENTA
+         * ====================================================================== */    
+
             generateVenta : function(){
                 this.venta          = [];
                 this.total_venta    = 0;
                 this.ventaCargoList.forEach((row) => {
-                    var check       = this.venta.filter((obj) => { return obj.id_marca+"" === (row.producto == null ? null : row.producto.marca.id_marca)+""; })[0];
+                    var check       = this.venta.filter((obj) => { 
+                                        if(row.tipo == 'producto'){
+                                            return obj.id_marca+"" === row.producto.marca.id_marca+""; 
+                                        }else{
+                                            return obj.tipo+"" === row.tipo+"";
+                                        }
+                                    })[0];
                     var importe     = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
                     var descuento   = row.naturaleza == 'A' ? parseFloat(row.descuento*-1) : parseFloat(row.descuento);
 
@@ -269,8 +308,9 @@
                         check.descuento = check.descuento + descuento;
                     }else{
                         this.venta.push({ 
-                            id_marca    : row.producto != null ? row.producto.marca.id_marca : null,
-                            marca       : row.producto != null ? row.producto.marca.marca : 'Otras Ventas',
+                            id_marca    : row.tipo == 'producto' ? row.producto.marca.id_marca : null,
+                            marca       : row.tipo == 'producto' ? row.producto.marca.marca : row.tipo,
+                            tipo        : row.tipo,
                             importe     : importe,
                             descuento   : descuento
                         });
@@ -281,6 +321,40 @@
 
                 this.venta.sort((a,b) => { return (b.importe-b.descuento) - (a.importe-a.descuento); });
             },
+
+        /* ====================================================================== *
+                GENERATE EL DETALLE DE VENTAS
+         * ====================================================================== */    
+
+            generateVentaDetalle : function(tipo, id_marca){
+                this.venta_detalle          = [];
+                this.total_venta_detalle    = 0;
+                this.ventaCargoList.forEach((row) => {
+                    if( row.tipo===tipo && (row.producto==null ? null : row.producto.marca.id_marca) == id_marca){
+                        var importe     = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
+                        var descuento   = row.naturaleza == 'A' ? parseFloat(row.descuento*-1) : parseFloat(row.descuento);
+
+                        this.venta_detalle.push({
+                            nombre      : row.nombre,
+                            descripcion : row.descripcion,
+                            naturaleza  : row.naturaleza,
+                            producto    : row.producto,
+                            cbarra      : row.cbarra,
+                            importe     : importe,
+                            descuento   : descuento,
+                            fecha       : row.venta.fecha
+                        });
+
+                        this.total_venta_detalle += (importe-descuento);
+                    }
+                });
+
+                this.dialog                 = true;
+            },    
+
+        /* ====================================================================== *
+                GENERATE DINERO
+         * ====================================================================== */    
 
             generateDinero : function(){
                 this.dinero          = [];
@@ -309,34 +383,25 @@
                 });
             },
 
-            generateVentaDetalle : function(id_marca){
-                this.venta_detalle          = [];
-                this.total_venta_detalle    = 0;
-                this.ventaCargoList.forEach((row) => {
-                    if( (row.producto==null ? null : row.producto.marca.id_marca) == id_marca){
-                        var importe     = row.naturaleza == 'A' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
-                        var descuento   = row.naturaleza == 'A' ? parseFloat(row.descuento*-1) : parseFloat(row.descuento);
+         /* ====================================================================== *
+                GENERATE EFECTIVO CORTE Y RENTAS
+         * ====================================================================== */   
 
-                        this.venta_detalle.push({
-                            nombre      : row.nombre,
-                            descripcion : row.descripcion,
-                            naturaleza  : row.naturaleza,
-                            producto    : row.producto,
-                            cbarra      : row.cbarra,
-                            importe     : importe,
-                            descuento   : descuento,
-                            fecha       : row.venta.fecha
-                        });
+            generateEfectivo : function(){
+                this.efectivoCorte  = 0;
+                this.efectivoRentas = 0;
 
-                        this.total_venta_detalle += (importe-descuento);
+                this.ventaAbonoList.forEach((row) => {
+                    if(row.tipo == 'efectivo'){
+                        var importe = row.naturaleza == 'C' ? parseFloat(row.importe*-1) : parseFloat(row.importe);
+                        
+                        if(row.venta.tipo == 'pagosymensualidad'){
+                            this.efectivoRentas += importe;
+                        }else{
+                            this.efectivoCorte += importe;
+                        }
                     }
                 });
-
-                this.dialog                 = true;
-            },
-
-            cerrarCorte : function(){
-                Global.$emit('cerrarCorte', this.currentCorte.id_corte);
             },
 
         },

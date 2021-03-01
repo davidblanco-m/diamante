@@ -11,7 +11,7 @@ class ApartadosController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin,cajero,cajero-admin');
+        $this->middleware('role:super,admin,ventas-admin,ventas');
     }
 
     public function apartados(){
@@ -20,14 +20,14 @@ class ApartadosController extends Controller{
 
     public function getData(){
         return [
-        	'apartadoList' 	=> Apartado::where('status', request('status'))->orderBy('id_apartado')->with('marca')->with('user')->get(),
+        	'apartadoList' 	=> Apartado::where('status', request('status'))->orderBy('id_apartado')->with('marca')->with('usuario')->get(),
         	'marcaList' 	=> Marca::where('status', true)->orderBy('marca')->get()
         ];
     }
     
     public function insertApartado(){
-        $apartado               = request('apartado');
-        $apartado['id_user']    = Auth::id();
+        $apartado                   = request('apartado');
+        $apartado['id_usuario']     = Auth::id();
 
         Apartado::create($apartado);
     }

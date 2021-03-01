@@ -15,7 +15,7 @@ class CorteController extends Controller{
 
     public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin,cajero,cajero-admin');
+        $this->middleware('role:super,admin,ventas-admin,ventas');
     }
     
     public function corte(){
@@ -47,24 +47,25 @@ class CorteController extends Controller{
                                     ::whereHas('venta', function($q) use($id_corte) { 
                                         $q->where('id_corte', '=', $id_corte); 
                                     })
+                                    ->with('venta')
                                     ->get()
         ];
     }
 
     public function insertCorte(){
-        //$corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+        //$corte = Corte::where('id_usuario', Auth::id())->whereNull('fecha_cerrar')->first();
         $corte = Corte::whereNull('fecha_cerrar')->first();
 
         if(!$corte){
             $corte                  = request('corte');
-            $corte['id_user']       = Auth::id();
+            $corte['id_usuario']       = Auth::id();
             $corte['fecha_abrir']   = Carbon::now();
             Corte::create($corte);
         }
     }
 
     public function cerrarCorte(){
-        //$corte = Corte::where('id_user', Auth::id())->whereNull('fecha_cerrar')->first();
+        //$corte = Corte::where('id_usuario', Auth::id())->whereNull('fecha_cerrar')->first();
         $corte = Corte::where('id_corte', request('id_corte'))->first();
 
         $corte->fecha_cerrar = Carbon::now();

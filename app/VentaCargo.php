@@ -8,7 +8,7 @@ use DateTimeInterface;
 class VentaCargo extends Model{
     protected $table 		= 'venta_cargo';
 	protected $primaryKey 	= 'id_venta_cargo';
-    protected $fillable 	= ['id_venta', 'id_producto', 'cbarra', 'nombre', 'descripcion', 'descripcion_descuento', 'cantidad', 'importe', 'descuento', 'naturaleza'];
+    protected $fillable 	= ['id_venta', 'id_producto', 'tipo', 'cbarra', 'nombre', 'descripcion', 'descripcion_descuento', 'cantidad', 'importe', 'descuento', 'naturaleza'];
 
     protected function serializeDate(DateTimeInterface $date){
         return $date->format('Y-m-d H:i:s');

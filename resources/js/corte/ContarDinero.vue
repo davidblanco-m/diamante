@@ -2,8 +2,7 @@
 <div>
 
 	<div class="text-right">
-        <br>
-        <v-btn @click.stop="dialog = true; abrirConteo();" color="info" small text-right>
+        <v-btn block @click.stop="dialog = true; abrirConteo();" color="info" small text-right>
             Contar dinero
         </v-btn>
     </div>

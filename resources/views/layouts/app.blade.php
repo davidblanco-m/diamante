@@ -20,13 +20,15 @@
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"> 
     
     @auth
-        @if (Auth::user()->role == 'cajero' || Auth::user()->role == 'cajero-admin')
+        @if (Auth::user()->role == 'ventas' || Auth::user()->role == 'ventas-admin')
             <style scoped>
+                /*
                 .marca_producto,
                 .ventas_por_marca,
                 .boton_devolver{
                     display: none !important;
                 }
+                */
             </style>
         @endif
     @endauth

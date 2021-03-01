@@ -19,6 +19,15 @@ Auth::routes(['register' => false, 'reset' => false, 'confirm' => false, 'verify
 
 Route::get('/', 'IndexController@index');
 
+/* USUARIOS ROUTES */
+
+Route::get('usuarios', 'UsuariosController@usuarios')->name('usuarios');
+Route::post('usuarios/getList', 'UsuariosController@getList');
+Route::post('usuarios/insert', 'UsuariosController@insert');
+Route::post('usuarios/get', 'UsuariosController@get');
+Route::post('usuarios/update', 'UsuariosController@update');
+Route::post('usuarios/delete', 'UsuariosController@delete');
+
 /* MARCAS ROUTES */
 
 Route::get('marcas', 'MarcasController@marcas')->name('marcas');

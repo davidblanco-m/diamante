@@ -16,6 +16,7 @@ mix
 	.js('resources/js/login/login.js', 'public/js/')
 	.js('resources/js/index/index.js', 'public/js/')
 
+	.js('resources/js/usuarios/usuarios.js', 'public/js/')
 	.js('resources/js/marcas/marcas.js', 'public/js/')
 	.js('resources/js/productos/productos.js', 'public/js/')
 	.js('resources/js/log_productos/log_productos.js', 'public/js/')

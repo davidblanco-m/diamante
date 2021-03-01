@@ -7,9 +7,9 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use DateTimeInterface;
 
-class User extends Authenticatable
-{
-    use Notifiable;
+class Usuario extends Authenticatable{
+    protected $table        = 'usuario';
+    protected $primaryKey   = 'id_usuario';
 
     /**
      * The attributes that are mass assignable.
@@ -17,7 +17,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name', 'email', 'password', 'username', 'role'
+        'name', 'email', 'password', 'username', 'role', 'status'
     ];
 
     /**

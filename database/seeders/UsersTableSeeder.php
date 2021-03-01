@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use Illuminate\Database\Seeder;
 
 class UsersTableSeeder extends Seeder
@@ -16,7 +18,7 @@ class UsersTableSeeder extends Seeder
             'email' 	=> 'ale_bailey@hotmail.com',
             'username' 	=> 'bailey',
             'password' 	=> bcrypt('alejandra'),
-            'role'      => 'cajero',
+            'role'      => 'ventas',
         ]);
 
         // David Blanco - admin - diamantin

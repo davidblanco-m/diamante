@@ -16,7 +16,7 @@ class ReporteMarcasController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin');
+        $this->middleware('role:super,admin');
     }
 
     public function reporte_marcas(){

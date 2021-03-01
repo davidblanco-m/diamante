@@ -18,7 +18,7 @@ class ProductosController extends Controller{
     
 	public function __construct(){
         $this->middleware('auth');
-        $this->middleware('role:admin,cajero-admin');
+        $this->middleware('role:super,admin,ventas-admin,ventas');
     }
 
     public function productos(){
@@ -240,7 +240,7 @@ class ProductosController extends Controller{
     private function log($id_producto, $transaccion, $descripcion, $cbarras){
         LogStock::create([
             'id_producto'       => $id_producto,
-            'id_user'           => Auth::id(),
+            'id_usuario'        => Auth::id(),
             'transaccion'       => $transaccion,
             'descripcion'       => $descripcion,
             'cbarra'            => $cbarras
