@@ -77,7 +77,7 @@
 
             <template v-slot:item.created_at="{ item }">
                 <div>{{item.created_at | date_format}}</div>
-                <small class="grey--text text--darken-1">por: {{item.user.username}}</small>
+                <small class="grey--text text--darken-1">por: {{item.usuario.username}}</small>
             </template>
 
             <template v-slot:item.tipo="{ item }">
