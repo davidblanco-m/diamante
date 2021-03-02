@@ -33,7 +33,7 @@ class ProductosController extends Controller{
         $query  = Marca::where('status', true);
 
         if(Auth::user()->role !== 'admin'){
-            $query->whereNotIn('id_marca', [1, 2, 111, 54, 39, 116, 120, 76, 140, 141, 142, 143, 144]); // Da Accesorios, Lantana, Ambar, Planti, Elle, Lentes de sol, Folen, PD Lantana, PD o'clock, PD Hair&Body, PD Elle, PD Planti
+            //$query->whereNotIn('id_marca', [1, 2, 111, 54, 39, 116, 120, 76, 140, 141, 142, 143, 144]); // Da Accesorios, Lantana, Ambar, Planti, Elle, Lentes de sol, Folen, PD Lantana, PD o'clock, PD Hair&Body, PD Elle, PD Planti
         }
 
         return [

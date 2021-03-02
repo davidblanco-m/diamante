@@ -26,7 +26,7 @@
             <v-subheader class="grey--text text--darken-1">MARCAS Y PRODUCTOS</v-subheader>
         @endif
         
-        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin')
+        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin')
             <v-list-item onclick="window.location.href = 'marcas';" @click="">
                 <v-list-item-action><v-icon>loyalty</v-icon></v-list-item-action>
                 <v-list-item-content>
