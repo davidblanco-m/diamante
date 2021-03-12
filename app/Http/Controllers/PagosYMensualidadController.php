@@ -33,7 +33,7 @@ class PagosYMensualidadController extends Controller{
         }
 
         return [
-            'marcaList'         => Marca::where('status', true)->orderBy('marca', 'ASC')->get(),
+            'marcaList'         => Marca::where('status', true)->where('puntodiamante', false)->orderBy('marca', 'ASC')->get(),
             'pagoList'          => Pago::orderBy('fecha_inicial', 'DESC')->get(),
             'monthList'         => $months,
         ];

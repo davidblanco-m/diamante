@@ -8,10 +8,6 @@
     >
 
     <v-list dense>
-
-        @if (Auth::user()->role == 'super')
-            <v-subheader class="grey--text text--darken-1">CONFIGURACIÓN</v-subheader>
-        @endif
         
         @if (Auth::user()->role == 'super')
             <v-list-item onclick="window.location.href = 'usuarios';" @click="">
@@ -132,6 +128,8 @@
                 </v-list-item-content>
             </v-list-item>
         @endif
+
+        <br><br>
 
     </v-list>
 </v-navigation-drawer>

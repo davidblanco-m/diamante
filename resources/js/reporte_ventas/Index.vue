@@ -229,6 +229,7 @@
                                 'efectivo_tarjeta'  : efectivo_tarjeta,
                                 'parte_marca'       : parte_marca,
                                 'parte_pd'          : parte_pd,
+                                'puntodiamante'     : row.puntodiamante,
                             };
 
                             this.venta.push(new_obj);
@@ -260,7 +261,7 @@
                     this.pd_total_tarjeta    = 0;
                     this.pd_total            = 0;
                     this.venta.forEach((row) => {
-                        if(row.marca.startsWith("PD ")){
+                        if(row.puntodiamante){
                             this.pd_venta.push(row);
 
                             this.pd_total_efectivo   += parseFloat(row.efectivo95);

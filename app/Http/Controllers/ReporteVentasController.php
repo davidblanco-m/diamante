@@ -26,6 +26,7 @@ class ReporteVentasController extends Controller{
             select 
                 m.id_marca,
                 m.marca,
+                m.puntodiamante,
                 m.plan,
                 m.mensualidad,
                 m.comision_efectivo,

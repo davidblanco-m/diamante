@@ -7,7 +7,7 @@ use DateTimeInterface;
 
 class Mensualidad extends Model{
     protected $table 		= 'mensualidad';
-	protected $primaryKey 	= 'id_mensualida';
+	protected $primaryKey 	= 'id_mensualidad';
     protected $fillable 	= ['id_marca', 'plan', 'mensualidad', 'fecha'];
 
     protected function serializeDate(DateTimeInterface $date){

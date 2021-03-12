@@ -24,7 +24,7 @@ class ReporteMarcasController extends Controller{
     }
 
     public function getMarcaList(){
-        $marcaList      = Marca::where('status', true)->orderBy('marca')->get();
+        $marcaList      = Marca::where('status', true)->where('puntodiamante', false)->orderBy('marca')->get();
 
     /* AGREGAR PAGOS A LA LISTA DE MARCAS */
 

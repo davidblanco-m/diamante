@@ -81,6 +81,8 @@
     <venta-marca-detalle></venta-marca-detalle>
 
     <div v-show="venta.length > 0">
+        <v-btn color="info" @click="enviar_venta()" small class="float-left">Enviar venta</v-btn>
+
         <div class="text-right mt-5" v-show="pago_marca == ''">
             <v-btn color="success" @click="pagar()" small>Pagar</v-btn>
         </div>
@@ -249,6 +251,31 @@
                     });
 
                 }
+            },
+
+            enviar_venta : function(){
+                var WhatsAppUrl = 'https://web.whatsapp.com/send';
+                if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
+                    WhatsAppUrl = 'https://api.whatsapp.com/send'; 
+                }
+
+                var responsable = this.pago_marca.marca.nombre_responsable;
+                var celular     = this.pago_marca.marca.celular_pais + this.pago_marca.marca.celular;
+                var finicial    = this.formattedDateWithoutYear(this.pago_marca.pago.fecha_inicial);
+                var ffinal      = Vue.filter('date_format')(this.pago_marca.pago.fecha_final);
+                var total       = Vue.filter('number_format')(this.pago_marca.total);
+                var productos   = "";
+
+                this.venta.forEach(function(row){
+                    productos   += "```"+row.nombre+" ("+row.cantidad+")``` *$"+( Vue.filter('number_format')(row.efectivo_tarjeta) )+"* \n";
+                });
+
+                var texto       =   "En la quincena del *"+finicial+"* al *"+ffinal+"* vendiste un total de *$"+total+"*\n\n"+
+                                    "Estos fueron los productos vendidos: \n"+productos;
+
+                console.log(texto); // ordernar del que tenga mayor venta al menor, quitar productos que esten en 0 (osea que se devolvieron)
+
+                window.open(WhatsAppUrl+"?phone="+celular+"&text="+window.encodeURIComponent(texto), '_blank')
             },
 
             enviar_comprobante : function(){

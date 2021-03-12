@@ -105,15 +105,19 @@
                             ></v-text-field>
                         </v-col>
 
-                        <v-col cols="12" sm="12" md="4">
+                        <v-col cols="12" sm="12" md="6">
                             <v-switch v-model="marca.status" label="Estado"></v-switch>
                         </v-col>
 
-                        <v-col cols="12" sm="12" md="4">
+                        <v-col cols="12" sm="12" md="6">
+                            <v-switch v-model="marca.puntodiamante" label="Punto diamante"></v-switch>
+                        </v-col>
+
+                        <v-col cols="12" sm="12" md="6">
                             <v-switch v-model="marca.ajuste" label="Ajuste de Mensualidad"></v-switch>
                         </v-col>
 
-                        <v-col cols="12" sm="12" md="4">
+                        <v-col cols="12" sm="12" md="6">
                             <v-switch v-model="marca.comision_efectivo" label="Comisión en venta con efectivo"></v-switch>
                         </v-col>
 
