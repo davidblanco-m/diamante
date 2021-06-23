@@ -21,6 +21,8 @@
             <a @click="getVentaMarcaDetalle(item.id_producto)">
                 {{ item.nombre }}
             </a>
+            <br>
+            <small>{{ item.descripcion }}</small>
         </template>
 
         <!--
@@ -81,7 +83,7 @@
     <venta-marca-detalle></venta-marca-detalle>
 
     <div v-show="venta.length > 0">
-        <v-btn color="info" @click="enviar_venta()" small class="float-left">Enviar venta</v-btn>
+        <!--<v-btn color="info" @click="enviar_venta()" small class="float-left">Enviar venta</v-btn>-->
 
         <div class="text-right mt-5" v-show="pago_marca == ''">
             <v-btn color="success" @click="pagar()" small>Pagar</v-btn>
@@ -175,6 +177,7 @@
                             var new_obj = {
                                 'id_producto'       : row.id_producto,
                                 'nombre'            : row.nombre,
+                                'descripcion'       : row.descripcion,
                                 'cantidad'          : cantidad,
                                 'tarjeta'           : tarjeta,
                                 'tarjeta95'         : tarjeta * tarjetaPorcentaje,

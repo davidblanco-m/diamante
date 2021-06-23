@@ -8,6 +8,23 @@
     >
 
     <v-list dense>
+
+        <!--
+        <v-list-group no-action color="">
+            <template v-slot:activator>
+                <v-list-item-action><v-icon>person</v-icon></v-list-item-action>
+                <v-list-item-content>
+                    <v-list-item-title>Titulo</v-list-item-title>
+                </v-list-item-content>
+            </template>
+
+            <v-list-item>
+                <v-list-item-content>
+                    <v-list-item-title>Prueba</v-list-item-title>
+                </v-list-item-content>
+            </v-list-item>
+        </v-list-group>
+        -->
         
         @if (Auth::user()->role == 'super')
             <v-list-item onclick="window.location.href = 'usuarios';" @click="">
@@ -17,6 +34,12 @@
                 </v-list-item-content>
             </v-list-item>
         @endif
+
+<!--
+    /* ====================================================================== *
+          MARCAS Y PRODUCTOS
+     * ====================================================================== */    
+ -->        
 
         @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
             <v-subheader class="grey--text text--darken-1">MARCAS Y PRODUCTOS</v-subheader>
@@ -58,6 +81,16 @@
             </v-list-item>
         @endif
 
+<!--
+    /* ====================================================================== *
+          VENTAS
+     * ====================================================================== */    
+ -->        
+
+        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
+            <v-subheader class="grey--text text--darken-1">VENTAS</v-subheader>
+        @endif
+
         @if (Auth::user()->role == 'super' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas') 
             <v-list-item onclick="window.location.href = 'apartados';" @click="">
                 <v-list-item-action><v-icon>assignment_turned_in</v-icon></v-list-item-action>
@@ -65,10 +98,6 @@
                     <v-list-item-title>Apartados</v-list-item-title>
                 </v-list-item-content>
             </v-list-item>
-        @endif
-
-        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
-            <v-subheader class="grey--text text--darken-1">VENTAS</v-subheader>
         @endif
 
         @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
@@ -90,16 +119,41 @@
         @endif
 
         @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
-            <v-subheader class="grey--text text--darken-1">REPORTES</v-subheader>
-        @endif
-
-        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
             <v-list-item onclick="window.location.href = 'ventas_del_dia';" @click="">
                 <v-list-item-action><v-icon>today</v-icon></v-list-item-action>
                 <v-list-item-content>
                     <v-list-item-title>Ventas del Día</v-list-item-title>
                 </v-list-item-content>
             </v-list-item>
+        @endif
+
+<!--
+    /* ====================================================================== *
+          PERSONAL
+     * ====================================================================== */    
+ -->
+<!--
+        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
+            <v-subheader class="grey--text text--darken-1">PERSONAL</v-subheader>
+        @endif
+
+        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
+            <v-list-item onclick="window.location.href = 'actividades';" @click="">
+                <v-list-item-action><v-icon>fact_check</v-icon></v-list-item-action>
+                <v-list-item-content>
+                    <v-list-item-title>Actividades</v-list-item-title>
+                </v-list-item-content>
+            </v-list-item>
+        @endif
+-->
+<!--
+    /* ====================================================================== *
+          REPORTES
+     * ====================================================================== */    
+ -->
+
+        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
+            <v-subheader class="grey--text text--darken-1">REPORTES</v-subheader>
         @endif
 
         @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin')
@@ -120,7 +174,7 @@
             </v-list-item>
         @endif
 
-        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin')
+        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin')
             <v-list-item onclick="window.location.href = 'reporte_marcas';" @click="">
                 <v-list-item-action><v-icon>bar_chart</v-icon></v-list-item-action>
                 <v-list-item-content>
@@ -129,7 +183,7 @@
             </v-list-item>
         @endif
 
-        <br><br>
+        <br><br><br><br>
 
     </v-list>
 </v-navigation-drawer>

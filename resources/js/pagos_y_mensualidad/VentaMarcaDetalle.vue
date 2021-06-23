@@ -135,6 +135,7 @@
                         var new_obj = {
                             'id_producto'       : row.id_producto,
                             'nombre'            : row.nombre,
+                            'descripcion'       : row.descripcion,
                             'cantidad'          : row.cantidad,
                             'fecha'             : row.fecha,
                             'cbarra'            : row.cbarra,

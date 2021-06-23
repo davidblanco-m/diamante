@@ -130,6 +130,16 @@ Route::post('pagos_y_mensualidad/pagarMembresia', 'PagosYMensualidadController@p
 Route::get('reporte_marcas', 'ReporteMarcasController@reporte_marcas')->name('reporte_marcas');
 Route::post('reporte_marcas/getMarcaList', 'ReporteMarcasController@getMarcaList');
 
+/* ACTIVIDADES */
+
+Route::get('actividades', 'ActividadesController@actividades')->name('actividades');
+Route::post('actividades/getInitData', 'ActividadesController@getInitData');
+Route::post('actividades/getData', 'ActividadesController@getData');
+Route::post('actividades/insertActividad', 'ActividadesController@insertActividad');
+Route::post('actividades/getActividad', 'ActividadesController@getActividad');
+Route::post('actividades/updateActividad', 'ActividadesController@updateActividad');
+Route::post('actividades/deleteActividad', 'ActividadesController@deleteActividad');
+
 
 
 
