@@ -199,7 +199,7 @@
 
             newApartado : function(){
                 this.searchMarca    = '';
-	            this.apartado      = { celular_pais : '+52', status : 'activo', tipo : 'apartado', };
+	            this.apartado      = { celular_pais : '521', status : 'activo', tipo : 'apartado', };
 	            this.dialog        = true;
 	            this.saveUrl       = 'apartados/insertApartado';
 
