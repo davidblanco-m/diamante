@@ -70,7 +70,7 @@
                         <v-col cols="12" sm="12" md="2">
                            <v-select
                                 :items="[
-                                    { value: '52', text: 'MX' },
+                                    { value: '521', text: 'MX' },
                                     { value: '1', text: 'USA' },
                                 ]"
                                 item-text="text"
