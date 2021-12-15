@@ -63,7 +63,13 @@
                         {{ item.abono_descripcion }}
                     </div>
                 </td>
-                <td>{{ item.abono_tipo }}</td>
+                <td>
+                    {{ item.abono_tipo }}
+                    <br>
+                    <div class="abono_descripcion" v-show="item.usuario_atencion != null">
+                        Atención: {{item.usuario_atencion}}
+                    </div>
+                </td>
                 <td class="text-right">
                     ${{ item.abono_importe | number_format }}
                 </td>
@@ -160,6 +166,7 @@
 
                         if(found === undefined){
                             output.push({
+                                usuario_atencion    : row.usuario_atencion,
                                 id_venta            : row.id_venta,
                                 venta_fecha         : row.venta_fecha,
                                 venta_tipo          : row.venta_tipo,

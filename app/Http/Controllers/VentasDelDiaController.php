@@ -45,12 +45,15 @@ class VentasDelDiaController extends Controller{
                 v.id_venta,
                 v.devuelta,
                 v.id_venta_devuelta,
-                v.tipo as venta_tipo
+                v.tipo as venta_tipo,
+
+                ua.name as usuario_atencion
             from 
                 venta_cargo vc
                 left join producto p        on p.id_producto = vc.id_producto
                 left join venta v           on v.id_venta = vc.id_venta
                 left join venta_abono va    on v.id_venta = va.id_venta
+                left join usuario ua        on ua.id_usuario = v.id_usuario_atencion
             where v.fecha between ? and ?
             /*and va.naturaleza = 'A'*/
             order by v.fecha desc

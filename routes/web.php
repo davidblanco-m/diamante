@@ -91,7 +91,7 @@ Route::post('corte/cerrarCorte', 'CorteController@cerrarCorte');
 /* VENTAS */
 
 Route::get('ventas', 'VentasController@ventas')->name('ventas');
-Route::post('ventas/getCorte', 'VentasController@getCorte');
+Route::post('ventas/getData', 'VentasController@getData');
 Route::post('ventas/getCargo', 'VentasController@getCargo');
 Route::post('ventas/saveVenta', 'VentasController@saveVenta');
 Route::post('ventas/getLogCargoList', 'VentasController@getLogCargoList');
@@ -139,8 +139,3 @@ Route::post('actividades/insertActividad', 'ActividadesController@insertActivida
 Route::post('actividades/getActividad', 'ActividadesController@getActividad');
 Route::post('actividades/updateActividad', 'ActividadesController@updateActividad');
 Route::post('actividades/deleteActividad', 'ActividadesController@deleteActividad');
-
-
-
-
-

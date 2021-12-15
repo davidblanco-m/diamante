@@ -19,7 +19,7 @@
 		        CARGOS
 		 * ====================================================================== */
 		-->
-            
+
 			<v-card>
 				<v-container pa-3>
 
@@ -44,8 +44,8 @@
 									</v-btn>
 								</v-list-item-action>
 								<v-list-item-content>
-									<v-list-item-title 
-										@click="getDescuentoList(row.id_venta_cargo, row.marcaDescuentoList)" 
+									<v-list-item-title
+										@click="getDescuentoList(row.id_venta_cargo, row.marcaDescuentoList)"
 										v-bind:class="[row.marcaDescuentoList.length>0 ? 'blue--text' : '']"
 										v-bind:style="[row.marcaDescuentoList.length>0 ? {'cursor' : 'pointer'} : {}]"
 									>
@@ -128,17 +128,17 @@
 				<v-container>
 					<v-row dense>
         				<v-col cols="12" sm="12" md="8">
-							<v-text-field 
-								prepend-icon="attach_money" 
+							<v-text-field
+								prepend-icon="attach_money"
 								append-icon="save_alt"
 								@click:append="totalEfectivo"
-								filled 
-								hide-details 
-								v-model="efectivo" 
+								filled
+								hide-details
+								v-model="efectivo"
 								label="Efectivo"
 							>
 							</v-text-field>
-							
+
 							<div class="text-right mt-1">
 								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(20);">20</v-btn>
 								<v-btn small class="ma-0 pa-0" fab text @click="setEfectivo(50);">50</v-btn>
@@ -150,11 +150,11 @@
 					        </div>
 						</v-col>
 						<v-col cols="12" sm="12" md="4">
-							<v-text-field 
-								filled 
-								hide-details 
-								:value=" (efectivo-total) > 0 ? efectivo-total : 0 " 
-								label="Cambio" 
+							<v-text-field
+								filled
+								hide-details
+								:value=" (efectivo-total) > 0 ? efectivo-total : 0 "
+								label="Cambio"
 								disabled
 							>
 							</v-text-field>
@@ -163,20 +163,20 @@
 
 					<v-row dense>
         				<v-col cols="12" sm="12" md="8">
-							<v-text-field 
-								prepend-icon="credit_card" 
+							<v-text-field
+								prepend-icon="credit_card"
 								append-icon="save_alt"
 								@click:append="totalTarjeta"
-								filled hide-details 
-								v-model="tarjeta" 
+								filled hide-details
+								v-model="tarjeta"
 								label="Tarjeta"
 							>
 							</v-text-field>
 						</v-col>
 						<v-col cols="12" sm="12" md="4">
-							<v-text-field 
-								filled hide-details 
-								v-model="tarjeta_referencia" 
+							<v-text-field
+								filled hide-details
+								v-model="tarjeta_referencia"
 								label="Referencia"
 							>
 							</v-text-field>
@@ -184,6 +184,15 @@
 					</v-row>
 
 					<br>
+
+                    <v-select
+                        :items="usuarioList"
+                        item-text="name"
+                        item-value="id_usuario"
+                        label="Atendido por"
+                        filled
+                        v-model="id_usuario_atencion"
+                    ></v-select>
 
 					<v-btn block dark @click="pagar()">Pagar</v-btn>
 				</v-container>
@@ -198,7 +207,7 @@
  * ====================================================================== */
 -->
 
-	<v-dialog v-model="dialog" max-width="290">		
+	<v-dialog v-model="dialog" max-width="290">
 		<v-card>
 			<v-container class="text-center pa-10">
 				<v-btn color="purple" fab dark>
@@ -206,7 +215,7 @@
         		</v-btn>
 				<br><br>
         		<div class="headline">Pago Exitoso</div>
-			</v-container>			
+			</v-container>
 			<v-container py-2 px-0>
 
 				<v-list class="pa-0 ma-0" dense>
@@ -249,12 +258,12 @@
 /* ====================================================================== *
         DESCUENTOS
  * ====================================================================== */
--->	
+-->
 
 	<v-dialog v-model="dialogDescuento" width="600px">
         <v-card>
             <v-card-title class="grey lighten-4 py-4 title">Descuentos Actuales</v-card-title>
-            
+
             <v-container>
 
 				<v-simple-table>
@@ -287,40 +296,40 @@
                 <v-btn text color="primary" @click="dialogDescuento = false;">Cerrar</v-btn>
             </v-card-actions>
          </v-card>
-    </v-dialog>  
+    </v-dialog>
 
 <!--
 /* ====================================================================== *
         OTRAS VENTAS
  * ====================================================================== */
--->	
+-->
 
 	<v-dialog v-model="dialogOtrasventas" width="600px">
         <v-card>
             <v-card-title class="grey lighten-4 py-4 title">Otras Ventas</v-card-title>
-            
+
             <v-container>
 
             	<v-form ref="otrasventasForm">
 	            	<v-row>
 	            		<v-col cols="12" sm="12" md="8">
-							<v-text-field 
-								filled 
-								hide-details 
-								label="Descripción" 
+							<v-text-field
+								filled
+								hide-details
+								label="Descripción"
 								v-model="otrasventas_descripcion"
-								:rules="[required]" 
+								:rules="[required]"
 								ref="otrasventas_descripcion"
 							>
 							</v-text-field>
 						</v-col>
 						<v-col cols="12" sm="12" md="4">
-							<v-text-field 
-								filled 
-								hide-details 
-								label="Importe" 
+							<v-text-field
+								filled
+								hide-details
+								label="Importe"
 								v-model="otrasventas_importe"
-								:rules="[required, number]" 
+								:rules="[required, number]"
 							>
 							</v-text-field>
 						</v-col>
@@ -335,7 +344,7 @@
                 <v-btn text @click="agregarOtrasventas()">Agregar</v-btn>
             </v-card-actions>
          </v-card>
-    </v-dialog>      
+    </v-dialog>
 
 </div>
 </template>
@@ -345,6 +354,7 @@
         data(){
             return {
             	corte 					: '',
+                usuarioList             : [],
             	cbarra 					: '',
             	current_id_venta_cargo 	: 1,
                 ventaCargoList 			: [],
@@ -354,6 +364,7 @@
                 efectivo 				: '',
                 tarjeta 				: '',
                 tarjeta_referencia 		: '',
+                id_usuario_atencion     : null,
 
                 /* Dialog */
 
@@ -382,7 +393,7 @@
         },
 
         mounted() {
-        	this.getCorte();
+        	this.getData();
             setTimeout(()=>{ this.$refs.cbarra.focus(); }, 200)
         },
 
@@ -408,10 +419,13 @@
 		        CARGOS
 		 * ====================================================================== */
 
-		 	getCorte : function(){
+		 	getData : function(){
 		 		this.$root.block_ui();
-	            axios.post('ventas/getCorte').then(response => {
-	                this.corte = response.data;
+	            axios.post('ventas/getData').then(response => {
+                    this.usuarioList = response.data['usuarioList'];
+                    this.usuarioList.unshift({ name : 'Nadie', id_usuario : null  });
+
+	                this.corte = response.data['corte'];
 	            }).catch(error => {
 	                this.$root.show_message('error', 'Oops! Algo salió mal');
 	            }).then(() => {
@@ -461,7 +475,7 @@
 
         /* ====================================================================== *
 		        ABONOS
-		 * ====================================================================== */	
+		 * ====================================================================== */
 
 		 	setEfectivo : function(importe){
 		 		this.efectivo = importe;
@@ -477,7 +491,7 @@
 
 		 /* ====================================================================== *
 		        PAGAR
-		 * ====================================================================== */	
+		 * ====================================================================== */
 
 		 	pagar : function(){
 
@@ -495,12 +509,12 @@
 
 		 		if(efectivo+tarjeta < this.total){
 		 			this.$root.show_message('error', 'Debes agregar una forma de pago que cubra el total');
-		 			return;	
+		 			return;
 		 		}
 
 		 		if(efectivo > 0 && tarjeta > 0){
 		 			this.$root.show_message('error', 'Solo puedes pagar con una forma de pago, no puedes mezclar tarjeta con efectivo');
-		 			return;		
+		 			return;
 		 		}
 
 		 		if(efectivo+tarjeta > this.total){
@@ -534,6 +548,7 @@
                 axios.post('ventas/saveVenta', {
                     'ventaCargoList' 		: this.ventaCargoList,
                     'ventaAbonoList' 		: ventaAbonoList,
+                    'id_usuario_atencion'   : this.id_usuario_atencion,
                 }).then(response => {
                 	if(response.data == ''){ // no errors
                     	this.pagado();
@@ -562,6 +577,7 @@
                 this.efectivo 			= '';
                 this.tarjeta 			= '';
                 this.tarjeta_referencia = '';
+                this.id_usuario_atencion = null;
 
                 /* show dialog */
 
@@ -611,7 +627,7 @@
 		/* ====================================================================== *
 		        OTRAS VENTAS
 		 * ====================================================================== */
-		 
+
 		 	otrasventas : function(){
 		 		setTimeout(() => { this.$refs.otrasventasForm.resetValidation(); }, 1);
 		 		setTimeout(()=>{ this.$refs.otrasventas_descripcion.focus(); }, 200)
@@ -650,4 +666,4 @@
 
         }
     }
-</script>     
+</script>

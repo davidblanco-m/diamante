@@ -2,40 +2,48 @@
 
 namespace App\Http\Controllers;
 
+use App\Corte;
+use App\LogCargo;
+use App\LogStock;
+use App\MarcaDescuento;
 use App\Producto;
 use App\ProductoStock;
-use App\Corte;
+use App\Usuario;
 use App\Venta;
-use App\VentaCargo;
 use App\VentaAbono;
-use App\LogStock;
-use App\LogCargo;
-use App\MarcaDescuento;
-use Illuminate\Http\Request;
+use App\VentaCargo;
 use Auth;
-use DB;
 use Carbon\Carbon;
+use DB;
+use Illuminate\Http\Request;
 
-class VentasController extends Controller{
-    
-	public function __construct(){
+class VentasController extends Controller
+{
+    public function __construct()
+    {
         $this->middleware('auth');
         $this->middleware('role:super,admin,ventas-admin,ventas');
     }
-    
-    public function ventas(){
+
+    public function ventas()
+    {
         return view('ventas.ventas');
     }
 
-    public function getCorte(){
-        return Corte::whereNull('fecha_cerrar')->first();
+    public function getData()
+    {
+        return [
+            'corte' => Corte::whereNull('fecha_cerrar')->first(),
+            'usuarioList' => Usuario::whereNotIn('role', ['super'])->where('status', 1)->get()
+        ];
     }
 
-/* ====================================================================== *
-        GET CARGO
- * ====================================================================== */    
+    /* ====================================================================== *
+            GET CARGO
+     * ====================================================================== */
 
-    public function getCargo(){
+    public function getCargo()
+    {
         $output             = '';
         $found              = false;
         $id_producto_stock  = null;
@@ -50,18 +58,18 @@ class VentasController extends Controller{
                             ->with('marca')
                             ->first();
 
-        if($productoStock){ // se encontró el cbarra en stock
+        if ($productoStock) { // se encontró el cbarra en stock
             $found              = true;
             $producto           = $productoStock->producto;
             $id_producto_stock  = $productoStock->id_producto_stock;
             $cbarra             = $productoStock->cbarra;
-        }else if($producto){ // se encontró el cbarra en el producto (cuando no maneja stock)
+        } elseif ($producto) { // se encontró el cbarra en el producto (cuando no maneja stock)
             $found              = true;
             $id_producto_stock  = 0;
             $cbarra             = $producto->cbarra;
         }
 
-        if($found){
+        if ($found) {
 
             // Descuentos de la marca
             $marcaDescuentoList = MarcaDescuento::where('id_marca', $producto->id_marca)->get();
@@ -94,20 +102,20 @@ class VentasController extends Controller{
                 'naturaleza'            => 'C',
                 'marcaDescuentoList'    => $marcaDescuentoList,
             ];
-
-        }else{
+        } else {
             $output = 'No se encontró existencia de: '.request('cbarra');
         }
 
         return $output;
     }
 
-/* ====================================================================== *
-        VENTA
- * ====================================================================== */    
+    /* ====================================================================== *
+            VENTA
+     * ====================================================================== */
 
-    public function saveVenta(){
-        try{
+    public function saveVenta()
+    {
+        try {
             DB::beginTransaction();
 
             /* GET CORTE */
@@ -120,7 +128,8 @@ class VentasController extends Controller{
                 'id_usuario'    => Auth::id(),
                 'id_corte'      => $corte->id_corte,
                 'fecha'         => Carbon::now(),
-                'tipo'          => 'venta'
+                'tipo'          => 'venta',
+                'id_usuario_atencion' => request('id_usuario_atencion'),
             ]);
 
             $venta->venta_cargo_list()->createMany(request('ventaCargoList'));
@@ -133,15 +142,15 @@ class VentasController extends Controller{
                 $productoStock      = ProductoStock::where('cbarra', $row['cbarra'])->with('producto')->first();
                 $producto           = Producto::where('cbarra', $row['cbarra'])->first();
 
-                if($row['tipo'] != 'producto'){
+                if ($row['tipo'] != 'producto') {
                     // do nothing, no es una venta de algun producto (puede ser otras ventas)
-                }else if($productoStock){ // tiene stock
+                } elseif ($productoStock) { // tiene stock
                     $this->log($productoStock->id_producto, 'Venta', 'Se vendió en el corte '.$corte->id_corte, $productoStock->cbarra);
 
                     $productoStock->delete();
-                }else if($producto){ // no tiene stock, asi que no se disminuye la existencia
+                } elseif ($producto) { // no tiene stock, asi que no se disminuye la existencia
                     $this->log($producto->id_producto, 'Venta', 'Se vendió en el corte '.$corte->id_corte, $producto->cbarra);
-                }else{
+                } else {
                     $msg = 'No se encontró existencia de: '.$row['cbarra'];
                     break;
                 }
@@ -150,24 +159,25 @@ class VentasController extends Controller{
             /* BORRAR DE LOG_CARGO */
 
             foreach (request('ventaCargoList') as $row) {
-                if($row['id_log_cargo'] != null){ // no aplica para otras ventas (no se registra un log de eso)
+                if ($row['id_log_cargo'] != null) { // no aplica para otras ventas (no se registra un log de eso)
                     LogCargo::where('id_log_cargo', $row['id_log_cargo'])->first()->delete();
                 }
             }
 
-            if($msg != ''){
+            if ($msg != '') {
                 DB::rollback();
                 return $msg;
             }
 
             DB::commit();
-        }catch(\Exception $e){       
+        } catch (\Exception $e) {
             DB::rollback();
             abort(500, $e->getMessage());
         }
     }
 
-    private function log($id_producto, $transaccion, $descripcion, $cbarras){
+    private function log($id_producto, $transaccion, $descripcion, $cbarras)
+    {
         LogStock::create([
             'id_producto'       => $id_producto,
             'id_usuario'        => Auth::id(),
@@ -177,18 +187,16 @@ class VentasController extends Controller{
         ]);
     }
 
-/* ====================================================================== *
-        GET LOG CARGO
- * ====================================================================== */    
+    /* ====================================================================== *
+            GET LOG CARGO
+     * ====================================================================== */
 
-    public function getLogCargoList(){
-
+    public function getLogCargoList()
+    {
         $corte = Corte::whereNull('fecha_cerrar')->first();
 
-        return LogCargo::
-            where('id_corte', $corte->id_corte)
+        return LogCargo::where('id_corte', $corte->id_corte)
             ->orderBy('created_at', 'DESC')
             ->get();
     }
-
 }
