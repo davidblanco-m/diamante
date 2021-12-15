@@ -34,7 +34,7 @@ class VentasController extends Controller
     {
         return [
             'corte' => Corte::whereNull('fecha_cerrar')->first(),
-            'usuarioList' => Usuario::whereNotIn('role', ['super'])->where('status', 1)->get()
+            'usuarioList' => Usuario::whereNotIn('role', ['super'])->where('status', 1)->orderBy('name')->get()
         ];
     }
 
