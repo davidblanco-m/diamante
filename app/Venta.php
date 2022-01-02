@@ -26,6 +26,11 @@ class Venta extends Model
         return $this->belongsTo('App\Usuario', 'id_usuario', 'id_usuario');
     }
 
+    public function usuario_atencion()
+    {
+        return $this->belongsTo('App\Usuario', 'id_usuario_atencion', 'id_usuario');
+    }
+
     public function venta_cargo_list()
     {
         return $this->hasMany('App\VentaCargo', 'id_venta', 'id_venta');

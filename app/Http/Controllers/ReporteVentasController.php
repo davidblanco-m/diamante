@@ -30,6 +30,8 @@ class ReporteVentasController extends Controller{
                 m.plan,
                 m.mensualidad,
                 m.comision_efectivo,
+                u.name as usuario_atencion,
+                v.id_usuario_atencion,
                 exists(select tipo from venta_abono where id_venta = vc.id_venta and tipo = 'tarjeta' limit 1) as tarjeta,
                 /*count(*) as cantidad,*/
                 sum( if(vc.naturaleza='C', 1, -1) * (cantidad) ) as cantidad,
@@ -39,6 +41,7 @@ class ReporteVentasController extends Controller{
                 left join producto p        on p.id_producto = vc.id_producto
                 left join marca m           on m.id_marca = p.id_marca
                 left join venta v           on v.id_venta = vc.id_venta
+                left join usuario u         on u.id_usuario = v.id_usuario_atencion
             where v.fecha between ? and ?
             and v.tipo = 'venta'
             group by id_marca, tarjeta

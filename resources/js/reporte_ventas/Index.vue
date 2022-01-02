@@ -109,7 +109,52 @@
 
         <br>
 
-	</div>  
+    <!--
+    /* ====================================================================== *
+            ATENCION
+     * ====================================================================== */
+    --> 
+
+        <div v-show="pd_atencion.length > 0">
+            <br><br>
+
+             <v-toolbar dark flat>
+                <v-toolbar-title>Atención</v-toolbar-title>
+            </v-toolbar>
+        
+            <v-data-table 
+                 :headers="[
+                    { text: 'Usuario', value: 'usuario_atencion' },
+                    { text: 'Total', value: 'efectivo_tarjeta', align: 'right' },
+                ]"
+                :items="pd_atencion" 
+                :sort-by="'efectivo_tarjeta'"
+                :sort-desc="true"
+                class="elevation-1" 
+                hide-default-footer
+                disable-pagination
+                :mobile-breakpoint="0"
+            >
+                <template v-slot:item.efectivo_tarjeta="{ item }">
+                    
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on }">
+                            <span v-on="on">
+                                ${{ item.efectivo_tarjeta | number_format }}
+                            </span>
+                        </template>
+                        <span>
+                            porcentaje: {{ item.efectivo_tarjeta_5 | number_format }}
+                        </span>
+                    </v-tooltip>
+                    
+                </template>
+            </v-data-table>
+        </div>
+
+        <br>
+
+    </div>  
 
 <!--
 /* ====================================================================== *
@@ -150,6 +195,7 @@
                 pd_total_tarjeta    : 0,
                 pd_total_efectivo   : 0,
                 pd_total            : 0,
+                pd_atencion         : [],
             }
         },
 
@@ -181,6 +227,7 @@
                 }).then(response => {
                     var output              = response.data;                
                     this.venta              = [];
+                    this.pd_atencion        = [];
                     var efectivoPorcentaje  = 0.95;
                     var tarjetaPorcentaje   = 0.95;
 
@@ -243,6 +290,25 @@
                             found.parte_marca       += parte_marca;
                             found.parte_pd          += parte_pd;
                         }
+
+                        // atencion
+
+                        if(row.puntodiamante){
+                            var found = this.pd_atencion.filter(obj => obj.id_usuario_atencion+"" == row.id_usuario_atencion+"")[0];
+                            if(found == undefined){
+                                var new_obj = {
+                                    'id_usuario_atencion'   : row.id_usuario_atencion,
+                                    'usuario_atencion'      : row.usuario_atencion,
+                                    'efectivo_tarjeta'      : parseFloat(efectivo_tarjeta),
+                                    'efectivo_tarjeta_5'    : parseFloat(efectivo_tarjeta) * .05,
+                                };
+
+                                this.pd_atencion.push(new_obj);
+                            }else{
+                                found.efectivo_tarjeta      += parseFloat(efectivo_tarjeta);
+                                found.efectivo_tarjeta_5    += parseFloat(efectivo_tarjeta) * .05;
+                            }
+                        }
                     });
 
                     this.total_efectivo   = 0;
@@ -257,9 +323,9 @@
                     /* VENTA PD */
 
                     this.pd_venta           = [];
-                    this.pd_total_efectivo   = 0;
-                    this.pd_total_tarjeta    = 0;
-                    this.pd_total            = 0;
+                    this.pd_total_efectivo  = 0;
+                    this.pd_total_tarjeta   = 0;
+                    this.pd_total           = 0;
                     this.venta.forEach((row) => {
                         if(row.puntodiamante){
                             this.pd_venta.push(row);

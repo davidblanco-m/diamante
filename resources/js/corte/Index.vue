@@ -84,6 +84,49 @@
                 </tbody>
             </v-simple-table>
 
+         <!--
+        /* ====================================================================== *
+                ATENCION
+         * ====================================================================== */
+        -->
+
+            <br>
+
+            <v-toolbar dark flat>
+                <v-toolbar-title>Atención</v-toolbar-title>
+            </v-toolbar>
+
+            <v-simple-table class="elevation-1">
+                <thead>
+                    <tr>
+                        <th class="text-left" style="width: 100%;">Usuario</th>
+                        <th class="text-left">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="2" v-show="pd_atencion.length == 0" class="text-center">No se encontraron registros</td>
+                    </tr>
+                    <tr v-for="item in pd_atencion" :key="item.id_usuario_atencion">
+                        <td>
+                            {{ item.usuario_atencion }}
+                        </td>
+                        <td class="text-right">
+                            <v-tooltip top>
+                                <template v-slot:activator="{ on }">
+                                    <span v-on="on">
+                                        ${{ item.efectivo_tarjeta }}
+                                    </span>
+                                </template>
+                                <span>
+                                    porcentaje: {{ item.efectivo_tarjeta_5 | number_format }}
+                                </span>
+                            </v-tooltip>
+                        </td>
+                    </tr>
+                </tbody>
+            </v-simple-table>
+
         </v-col>
         <v-col cols="12" sm="12" md="6">
 
@@ -211,6 +254,7 @@
 
                 venta               : [],
                 total_venta         : 0,
+                pd_atencion         : [],
 
                 dinero              : [],
                 total_dinero        : 0,
@@ -292,6 +336,7 @@
             generateVenta : function(){
                 this.venta          = [];
                 this.total_venta    = 0;
+                this.pd_atencion    = [];
                 this.ventaCargoList.forEach((row) => {
                     var check       = this.venta.filter((obj) => { 
                                         if(row.tipo == 'producto'){
@@ -317,6 +362,25 @@
                     }
 
                     this.total_venta += (importe-descuento);
+
+                    // atencion
+
+                    if(row.producto != null && row.producto.marca.puntodiamante && row.venta.id_usuario_atencion != null){
+                        var found = this.pd_atencion.filter(obj => obj.id_usuario_atencion+"" == row.venta.id_usuario_atencion+"")[0];
+                        if(found == undefined){
+                            var new_obj = {
+                                'id_usuario_atencion'   : row.venta.id_usuario_atencion,
+                                'usuario_atencion'      : row.venta.usuario_atencion.name,
+                                'efectivo_tarjeta'      : parseFloat((importe-descuento)),
+                                'efectivo_tarjeta_5'    : parseFloat((importe-descuento)) * .05,
+                            };
+
+                            this.pd_atencion.push(new_obj);
+                        }else{
+                            found.efectivo_tarjeta      += parseFloat((importe-descuento));
+                            found.efectivo_tarjeta_5    += parseFloat((importe-descuento)) * .05;
+                        }
+                    }
                 });
 
                 this.venta.sort((a,b) => { return (b.importe-b.descuento) - (a.importe-a.descuento); });
