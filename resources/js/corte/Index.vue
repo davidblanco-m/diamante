@@ -384,6 +384,7 @@
                 });
 
                 this.venta.sort((a,b) => { return (b.importe-b.descuento) - (a.importe-a.descuento); });
+                this.pd_atencion.sort((a,b) => { return (b.efectivo_tarjeta) - (a.efectivo_tarjeta); });
             },
 
         /* ====================================================================== *
