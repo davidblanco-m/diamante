@@ -90,42 +90,45 @@
          * ====================================================================== */
         -->
 
-            <br>
+            <div v-show="pd_atencion.length > 0">
+                <br>
 
-            <v-toolbar dark flat>
-                <v-toolbar-title>Atención</v-toolbar-title>
-            </v-toolbar>
+                <v-toolbar dark flat>
+                    <v-toolbar-title>Atención</v-toolbar-title>
+                </v-toolbar>
 
-            <v-simple-table class="elevation-1">
-                <thead>
-                    <tr>
-                        <th class="text-left" style="width: 100%;">Usuario</th>
-                        <th class="text-left">Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="2" v-show="pd_atencion.length == 0" class="text-center">No se encontraron registros</td>
-                    </tr>
-                    <tr v-for="item in pd_atencion" :key="item.id_usuario_atencion">
-                        <td>
-                            {{ item.usuario_atencion }}
-                        </td>
-                        <td class="text-right">
-                            <v-tooltip top>
-                                <template v-slot:activator="{ on }">
-                                    <span v-on="on">
-                                        ${{ item.efectivo_tarjeta }}
+                <v-simple-table class="elevation-1">
+                    <thead>
+                        <tr>
+                            <th class="text-left" style="width: 100%;">Usuario</th>
+                            <th class="text-left">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="2" v-show="pd_atencion.length == 0" class="text-center">No se encontraron registros</td>
+                        </tr>
+                        <tr v-for="item in pd_atencion" :key="item.id_usuario_atencion">
+                            <td>
+                                {{ item.usuario_atencion }}
+                            </td>
+                            <td class="text-right">
+                                <v-tooltip top>
+                                    <template v-slot:activator="{ on }">
+                                        <span v-on="on">
+                                            ${{ item.efectivo_tarjeta }}
+                                        </span>
+                                    </template>
+                                    <span>
+                                        porcentaje: {{ item.efectivo_tarjeta_5 | number_format }}
                                     </span>
-                                </template>
-                                <span>
-                                    porcentaje: {{ item.efectivo_tarjeta_5 | number_format }}
-                                </span>
-                            </v-tooltip>
-                        </td>
-                    </tr>
-                </tbody>
-            </v-simple-table>
+                                </v-tooltip>
+                            </td>
+                        </tr>
+                    </tbody>
+                </v-simple-table>
+
+            </div>
 
         </v-col>
         <v-col cols="12" sm="12" md="6">

@@ -44,7 +44,7 @@ class ReporteVentasController extends Controller{
                 left join usuario u         on u.id_usuario = v.id_usuario_atencion
             where v.fecha between ? and ?
             and v.tipo = 'venta'
-            group by id_marca, tarjeta
+            group by id_marca, tarjeta, v.id_usuario_atencion
         ", [$from_date, $till_date]);
 
         return $output;
