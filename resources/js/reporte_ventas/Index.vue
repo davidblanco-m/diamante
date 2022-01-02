@@ -293,7 +293,7 @@
 
                         // atencion
 
-                        if(row.puntodiamante){
+                        if(row.puntodiamante && row.id_usuario_atencion != null){
                             var found = this.pd_atencion.filter(obj => obj.id_usuario_atencion+"" == row.id_usuario_atencion+"")[0];
                             if(found == undefined){
                                 var new_obj = {
