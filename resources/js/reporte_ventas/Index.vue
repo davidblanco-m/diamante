@@ -144,7 +144,7 @@
                             </span>
                         </template>
                         <span>
-                            porcentaje: {{ item.efectivo_tarjeta_5 | number_format }}
+                            <!--porcentaje: {{ item.efectivo_tarjeta_5 | number_format }}-->
                         </span>
                     </v-tooltip>
                     
