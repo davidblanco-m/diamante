@@ -127,6 +127,15 @@
             </v-list-item>
         @endif
 
+        @if (Auth::user()->role == 'super' || Auth::user()->role == 'admin' || Auth::user()->role == 'ventas-admin' || Auth::user()->role == 'ventas')
+            <v-list-item onclick="window.location.href = 'comprobantes';" @click="">
+                <v-list-item-action><v-icon>send</v-icon></v-list-item-action>
+                <v-list-item-content>
+                    <v-list-item-title>Comprobantes Enviados</v-list-item-title>
+                </v-list-item-content>
+            </v-list-item>
+        @endif
+
 <!--
     /* ====================================================================== *
           PERSONAL

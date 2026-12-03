@@ -9,7 +9,7 @@ class Venta extends Model
 {
     protected $table 		= 'venta';
     protected $primaryKey 	= 'id_venta';
-    protected $fillable 	= ['id_corte', 'id_usuario', 'fecha', 'tipo', 'id_mensualidad', 'id_membresia', 'devuelta', 'id_venta_devuelta', 'id_usuario_atencion'];
+    protected $fillable 	= ['id_corte', 'id_usuario', 'fecha', 'tipo', 'id_mensualidad', 'id_membresia', 'devuelta', 'id_venta_devuelta', 'id_usuario_atencion', 'telefono_cliente'];
 
     protected function serializeDate(DateTimeInterface $date)
     {

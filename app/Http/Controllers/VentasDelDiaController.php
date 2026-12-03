@@ -46,6 +46,8 @@ class VentasDelDiaController extends Controller{
                 v.devuelta,
                 v.id_venta_devuelta,
                 v.tipo as venta_tipo,
+                v.telefono_cliente,
+                (select count(*) from comprobante_envio ce where ce.id_venta = v.id_venta) as comprobantes_enviados,
 
                 ua.name as usuario_atencion
             from 

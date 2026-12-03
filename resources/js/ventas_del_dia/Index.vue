@@ -88,6 +88,12 @@
                     </v-row>
                 </td>
                 <td class="text-right">
+                    <v-btn x-small dark color="#25D366" class="mb-1" @click="$refs.enviarComprobante.open(item.id_venta)">
+                        <v-icon x-small left>send</v-icon> Comprobante
+                    </v-btn>
+                    <div class="abono_descripcion mb-2" v-show="item.comprobantes_enviados > 0">
+                        Enviado {{item.comprobantes_enviados}} {{item.comprobantes_enviados == 1 ? 'vez' : 'veces'}} a {{item.telefono_cliente}}
+                    </div>
                     <v-btn class="boton_devolver" v-show="item.devuelta==0 && item.id_venta_devuelta==null && item.venta_tipo!='pagosymensualidad'" x-small dark @click="openDevolver(item.id_venta)">Devolver</v-btn>
                     <span v-show="item.id_venta_devuelta>0">Devolución de {{item.id_venta_devuelta}}</span>
                     <span v-show="item.devuelta==1">Ya fue devuelta</span>
@@ -120,6 +126,8 @@
             </v-card-actions>
         </v-card>
     </v-dialog>
+
+    <enviar-comprobante ref="enviarComprobante" @enviado="getVentaAbonoList()"></enviar-comprobante>
 
 </div>
 </template>
@@ -175,6 +183,8 @@
                                 abono_importe       : row.abono_importe,
                                 devuelta            : row.devuelta,
                                 id_venta_devuelta   : row.id_venta_devuelta,
+                                telefono_cliente    : row.telefono_cliente,
+                                comprobantes_enviados : row.comprobantes_enviados,
                                 productoList        : response.data.filter(obj => obj.id_venta+'' === row.id_venta+'')
                             })
                         }

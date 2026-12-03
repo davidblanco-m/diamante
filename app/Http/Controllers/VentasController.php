@@ -170,6 +170,8 @@ class VentasController extends Controller
             }
 
             DB::commit();
+
+            return ['id_venta' => $venta->id_venta];
         } catch (\Exception $e) {
             DB::rollback();
             abort(500, $e->getMessage());

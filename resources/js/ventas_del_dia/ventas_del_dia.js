@@ -1,5 +1,7 @@
 Vue.component('index', require('./Index.vue').default);
 
+Vue.component('enviar-comprobante', require('../components/EnviarComprobante.vue').default);
+
 new Vue({
     el: '#app',
 
