@@ -29,5 +29,6 @@ mix
 	.js('resources/js/pagos_y_mensualidad/pagos_y_mensualidad.js', 'public/js/')
 	.js('resources/js/reporte_marcas/reporte_marcas.js', 'public/js/')
 	.js('resources/js/actividades/actividades.js', 'public/js/')
+	.js('resources/js/comprobantes/comprobantes.js', 'public/js/')
 	
    	.styles('resources/css/app.css', 'public/css/app.css');

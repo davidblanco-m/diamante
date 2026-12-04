@@ -247,12 +247,20 @@
 
 			</v-container>
 
+			<v-container class="text-center pt-0">
+				<v-btn dark color="#25D366" @click="$refs.enviarComprobante.open(dialog_id_venta)">
+					<v-icon left>send</v-icon> Enviar comprobante
+				</v-btn>
+			</v-container>
+
 			<v-card-actions>
 				<v-spacer></v-spacer>
 				<v-btn text color="primary" @click="cerrarPagoExitoso()">Cerrar</v-btn>
 			</v-card-actions>
 		</v-card>
 	</v-dialog>
+
+	<enviar-comprobante ref="enviarComprobante" @enviado="cerrarPagoExitoso()"></enviar-comprobante>
 
 <!--
 /* ====================================================================== *
@@ -372,6 +380,7 @@
                 dialog_total 			: 0,
                 dialog_entregado 		: 0,
                 dialog_cambio 			: 0,
+                dialog_id_venta 		: null,
 
                 /* Dialog Descuento */
 
@@ -550,8 +559,8 @@
                     'ventaAbonoList' 		: ventaAbonoList,
                     'id_usuario_atencion'   : this.id_usuario_atencion,
                 }).then(response => {
-                	if(response.data == ''){ // no errors
-                    	this.pagado();
+                	if(response.data && response.data.id_venta){ // no errors
+                    	this.pagado(response.data.id_venta);
 	                }else{ // errors found :(
 	                	this.$root.show_message('error', response.data);
 	                }
@@ -562,10 +571,11 @@
                 });
 		 	},
 
-		 	pagado : function(){
+		 	pagado : function(id_venta){
 
 		 		/* dialog vars */
 
+		 		this.dialog_id_venta 		= id_venta;
 		 		this.dialog_total 			= this.total;
                 this.dialog_entregado 		= this.efectivo + this.tarjeta;
                 this.dialog_cambio 			= (this.efectivo-this.total) > 0 ? this.efectivo-this.total : 0;

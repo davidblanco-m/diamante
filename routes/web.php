@@ -102,6 +102,13 @@ Route::get('ventas_del_dia', 'VentasDelDiaController@ventas_del_dia')->name('ven
 Route::post('ventas_del_dia/getVentaAbonoList', 'VentasDelDiaController@getVentaAbonoList');
 Route::post('ventas_del_dia/devolver', 'VentasDelDiaController@devolver');
 
+/* COMPROBANTES (WHATSAPP) */
+
+Route::get('comprobantes', 'ComprobantesController@comprobantes')->name('comprobantes');
+Route::post('comprobantes/getComprobante', 'ComprobantesController@getComprobante');
+Route::post('comprobantes/registrarEnvio', 'ComprobantesController@registrarEnvio');
+Route::post('comprobantes/getEnvioList', 'ComprobantesController@getEnvioList');
+
 /* REPORTE VENTAS */
 
 Route::get('reporte_ventas', 'ReporteVentasController@reporte_ventas')->name('reporte_ventas');
